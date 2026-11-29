@@ -1,5 +1,5 @@
 # 规则名称: ChinaIP
-# 规则统计: 12110
+# 规则统计: 12111
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0
 # 来源:
 #   - https://ruleset.skk.moe/List/ip/china_ip.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2598,6 +2598,7 @@ ip_cidr_set:
   - '112.224.0.0/11'
   - '112.64.0.0/14'
   - '112.73.222.0/24'
+  - '112.73.96.0/19'
   - '112.74.0.0/15'
   - '112.74.0.0/16'
   - '112.80.0.0/12'
