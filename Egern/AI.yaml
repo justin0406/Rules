@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 613
+# 规则统计: 614
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -11,6 +11,7 @@
 no_resolve: true
 domain_set:
   - '7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe'
+  - '7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
   - 'agentrouter.org'
   - 'ai-gateway.helicone.ai'
   - 'ai-gateway.vercel.sh'

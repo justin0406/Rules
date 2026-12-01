@@ -1,12 +1,12 @@
 # 规则名称: GFW
-# 规则统计: 8308
+# 规则统计: 8309
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/CC BY-SA 4.0/GPL-3.0
 # 来源:
 #   - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list (CC BY-SA 4.0)
 #   - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt (GPL-3.0)
 #   - https://ruleset.skk.moe/List/non_ip/global.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 
-HOST,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe,GFW
+HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,GFW
 HOST,ai.google.dev,GFW
 HOST,aistudio.google.com,GFW
 HOST,api.githubcopilot.com,GFW
@@ -5594,6 +5594,7 @@ HOST-SUFFIX,producthunt.com,GFW
 HOST-SUFFIX,project-syndicate.org,GFW
 HOST-SUFFIX,prometheus.io,GFW
 HOST-SUFFIX,prompthero.com,GFW
+HOST-SUFFIX,propertyguru.com,GFW
 HOST-SUFFIX,proporn.com,GFW
 HOST-SUFFIX,prosciana.com,GFW
 HOST-SUFFIX,prosiben.de,GFW
