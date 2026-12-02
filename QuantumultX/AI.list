@@ -8,7 +8,6 @@
 #   - https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list (MIT)
 #   - https://git.repcz.link/kelee.one/Tool/Loon/Lsr/AI.lsr (未声明)
 
-HOST,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe,AI
 HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,AI
 HOST,agentrouter.org,AI
 HOST,ai-gateway.helicone.ai,AI
@@ -568,6 +567,7 @@ HOST-SUFFIX,sillylittleguy.org,AI
 HOST-SUFFIX,smoot.apple.com,AI
 HOST-SUFFIX,sora.com,AI
 HOST-SUFFIX,sourcegraph.com,AI
+HOST-SUFFIX,spacexsi.com,AI
 HOST-SUFFIX,spicywriter.com,AI
 HOST-SUFFIX,sso.amazonaws.com,AI
 HOST-SUFFIX,stability.ai,AI
