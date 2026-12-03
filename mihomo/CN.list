@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 875
+# 规则统计: 878
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -13,6 +13,7 @@ DOMAIN,assets1.xboxlive.cn
 DOMAIN,assets2.xboxlive.cn
 DOMAIN,b23.tv
 DOMAIN,cdnstatic.tencentcs.com
+DOMAIN,challenges.cloudflare-cn.com
 DOMAIN,cn.download.nvidia.com
 DOMAIN,comet.jianguoyun.com
 DOMAIN,config.ubnt.com
@@ -391,6 +392,7 @@ DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,gitee.io
 DOMAIN-SUFFIX,godic.net
 DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,goproxy.cn
 DOMAIN-SUFFIX,gorouter.info
 DOMAIN-SUFFIX,gotokeep.com
 DOMAIN-SUFFIX,gov.cn
@@ -692,6 +694,7 @@ DOMAIN-SUFFIX,sankuai.com
 DOMAIN-SUFFIX,saxyit.com
 DOMAIN-SUFFIX,segmentfault.com
 DOMAIN-SUFFIX,sevencdn.com
+DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,sharepoint.cn
 DOMAIN-SUFFIX,shifen.com
 DOMAIN-SUFFIX,shyhhema.com

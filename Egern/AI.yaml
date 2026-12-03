@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 614
+# 规则统计: 615
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -16,11 +16,9 @@ domain_set:
   - 'ai-gateway.vercel.sh'
   - 'ai.developer.meta.com'
   - 'ai.google.dev'
-  - 'ai.meta.com'
   - 'ai.zenifra.com'
   - 'aicode.googleapis.com'
   - 'aida.googleapis.com'
-  - 'aidemos.meta.com'
   - 'aiplatform.googleapis.com'
   - 'aisandbox-pa.googleapis.com'
   - 'aistudio.google.com'
@@ -295,9 +293,11 @@ domain_suffix_set:
   - 'ai.cloudflare.com'
   - 'ai.com'
   - 'ai.google.dev'
+  - 'ai.meta.com'
   - 'ai.studio'
   - 'aicode.googleapis.com'
   - 'aida.googleapis.com'
+  - 'aidemos.meta.com'
   - 'aisandbox-pa.googleapis.com'
   - 'aistudio.google.com'
   - 'algolia.net'
@@ -598,6 +598,7 @@ domain_suffix_set:
   - 'udio.com'
   - 'v0.app'
   - 'v0.dev'
+  - 'vibes.ai'
   - 'voyageai.com'
   - 'windsurf.build'
   - 'windsurf.com'

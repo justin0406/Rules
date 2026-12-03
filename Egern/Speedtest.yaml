@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19320
+# 规则统计: 19323
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -127,6 +127,7 @@ domain_set:
   - 'ams-eq6-tptest1.31173.se'
   - 'ams-speedtest.isp.htb.systems'
   - 'ams.speedtest.clouvider.net'
+  - 'ams.speedtest.flavius.cloud'
   - 'ams.speedtest.rustbanned.net'
   - 'ams.speedtest.serverside.com'
   - 'ams.speedtest.warian.net'
@@ -3130,6 +3131,7 @@ domain_set:
   - 'qld.speedtest.exetel.com.au'
   - 'qld.speedtest.leaptel.com.au'
   - 'qnm-speedtest.viettelidc.com.vn'
+  - 'qoeookla-albq-01.sys.comcast.net'
   - 'qoeookla-dnvr-01.sys.comcast.net'
   - 'qoeookla-mimi-01.sys.comcast.net'
   - 'qoeookla-ncst-01.sys.comcast.net'
@@ -10370,6 +10372,7 @@ domain_set:
   - 'speedtest.lik.net.br'
   - 'speedtest.likenetpe.net.br'
   - 'speedtest.likenettelecom.com.br'
+  - 'speedtest.lilypawdigital.net'
   - 'speedtest.lim.pe.pit.net'
   - 'speedtest.lima1.mifibra.pe'
   - 'speedtest.limericknetworks.com'

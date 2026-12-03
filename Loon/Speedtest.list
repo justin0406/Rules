@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19320
+# 规则统计: 19323
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -125,6 +125,7 @@ DOMAIN,ammon-st.sumofiber.com
 DOMAIN,ams-eq6-tptest1.31173.se
 DOMAIN,ams-speedtest.isp.htb.systems
 DOMAIN,ams.speedtest.clouvider.net
+DOMAIN,ams.speedtest.flavius.cloud
 DOMAIN,ams.speedtest.rustbanned.net
 DOMAIN,ams.speedtest.serverside.com
 DOMAIN,ams.speedtest.warian.net
@@ -3128,6 +3129,7 @@ DOMAIN,qld-speedtest.spirit.com.au
 DOMAIN,qld.speedtest.exetel.com.au
 DOMAIN,qld.speedtest.leaptel.com.au
 DOMAIN,qnm-speedtest.viettelidc.com.vn
+DOMAIN,qoeookla-albq-01.sys.comcast.net
 DOMAIN,qoeookla-dnvr-01.sys.comcast.net
 DOMAIN,qoeookla-mimi-01.sys.comcast.net
 DOMAIN,qoeookla-ncst-01.sys.comcast.net
@@ -10368,6 +10370,7 @@ DOMAIN,speedtest.ligointernet.com.br
 DOMAIN,speedtest.lik.net.br
 DOMAIN,speedtest.likenetpe.net.br
 DOMAIN,speedtest.likenettelecom.com.br
+DOMAIN,speedtest.lilypawdigital.net
 DOMAIN,speedtest.lim.pe.pit.net
 DOMAIN,speedtest.lima1.mifibra.pe
 DOMAIN,speedtest.limericknetworks.com

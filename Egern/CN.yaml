@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 878
+# 规则统计: 881
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -15,6 +15,7 @@ domain_set:
   - 'assets2.xboxlive.cn'
   - 'b23.tv'
   - 'cdnstatic.tencentcs.com'
+  - 'challenges.cloudflare-cn.com'
   - 'cn.download.nvidia.com'
   - 'comet.jianguoyun.com'
   - 'config.ubnt.com'
@@ -394,6 +395,7 @@ domain_suffix_set:
   - 'gitee.io'
   - 'godic.net'
   - 'goofish.com'
+  - 'goproxy.cn'
   - 'gorouter.info'
   - 'gotokeep.com'
   - 'gov.cn'
@@ -695,6 +697,7 @@ domain_suffix_set:
   - 'saxyit.com'
   - 'segmentfault.com'
   - 'sevencdn.com'
+  - 'shangri-la.com'
   - 'sharepoint.cn'
   - 'shifen.com'
   - 'shyhhema.com'

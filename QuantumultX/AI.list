@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 613
+# 规则统计: 614
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -14,11 +14,9 @@ HOST,ai-gateway.helicone.ai,AI
 HOST,ai-gateway.vercel.sh,AI
 HOST,ai.developer.meta.com,AI
 HOST,ai.google.dev,AI
-HOST,ai.meta.com,AI
 HOST,ai.zenifra.com,AI
 HOST,aicode.googleapis.com,AI
 HOST,aida.googleapis.com,AI
-HOST,aidemos.meta.com,AI
 HOST,aiplatform.googleapis.com,AI
 HOST,aisandbox-pa.googleapis.com,AI
 HOST,aistudio.google.com,AI
@@ -292,9 +290,11 @@ HOST-SUFFIX,ai.azure.com,AI
 HOST-SUFFIX,ai.cloudflare.com,AI
 HOST-SUFFIX,ai.com,AI
 HOST-SUFFIX,ai.google.dev,AI
+HOST-SUFFIX,ai.meta.com,AI
 HOST-SUFFIX,ai.studio,AI
 HOST-SUFFIX,aicode.googleapis.com,AI
 HOST-SUFFIX,aida.googleapis.com,AI
+HOST-SUFFIX,aidemos.meta.com,AI
 HOST-SUFFIX,aisandbox-pa.googleapis.com,AI
 HOST-SUFFIX,aistudio.google.com,AI
 HOST-SUFFIX,algolia.net,AI
@@ -595,6 +595,7 @@ HOST-SUFFIX,typesafe.ai,AI
 HOST-SUFFIX,udio.com,AI
 HOST-SUFFIX,v0.app,AI
 HOST-SUFFIX,v0.dev,AI
+HOST-SUFFIX,vibes.ai,AI
 HOST-SUFFIX,voyageai.com,AI
 HOST-SUFFIX,windsurf.build,AI
 HOST-SUFFIX,windsurf.com,AI

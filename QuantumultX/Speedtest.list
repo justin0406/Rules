@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19320
+# 规则统计: 19323
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -125,6 +125,7 @@ HOST,ammon-st.sumofiber.com,Speedtest
 HOST,ams-eq6-tptest1.31173.se,Speedtest
 HOST,ams-speedtest.isp.htb.systems,Speedtest
 HOST,ams.speedtest.clouvider.net,Speedtest
+HOST,ams.speedtest.flavius.cloud,Speedtest
 HOST,ams.speedtest.rustbanned.net,Speedtest
 HOST,ams.speedtest.serverside.com,Speedtest
 HOST,ams.speedtest.warian.net,Speedtest
@@ -3128,6 +3129,7 @@ HOST,qld-speedtest.spirit.com.au,Speedtest
 HOST,qld.speedtest.exetel.com.au,Speedtest
 HOST,qld.speedtest.leaptel.com.au,Speedtest
 HOST,qnm-speedtest.viettelidc.com.vn,Speedtest
+HOST,qoeookla-albq-01.sys.comcast.net,Speedtest
 HOST,qoeookla-dnvr-01.sys.comcast.net,Speedtest
 HOST,qoeookla-mimi-01.sys.comcast.net,Speedtest
 HOST,qoeookla-ncst-01.sys.comcast.net,Speedtest
@@ -10368,6 +10370,7 @@ HOST,speedtest.ligointernet.com.br,Speedtest
 HOST,speedtest.lik.net.br,Speedtest
 HOST,speedtest.likenetpe.net.br,Speedtest
 HOST,speedtest.likenettelecom.com.br,Speedtest
+HOST,speedtest.lilypawdigital.net,Speedtest
 HOST,speedtest.lim.pe.pit.net,Speedtest
 HOST,speedtest.lima1.mifibra.pe,Speedtest
 HOST,speedtest.limericknetworks.com,Speedtest
