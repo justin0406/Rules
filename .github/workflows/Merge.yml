@@ -207,7 +207,7 @@ jobs:
           plausible() {
             local f="$1" lines
             [[ -s "$f" ]] || return 1
-            head -c 400 "$f" | grep -qiE '<!doctype|<html|<head|<body' && return 1
+            grep -qiE '<!doctype|<html|<head|<body' < <(head -c 400 "$f") && return 1
             jq -e . "$f" >/dev/null 2>&1 && return 1
             lines=$(grep -cv '^[[:space:]]*$' "$f" 2>/dev/null || true)
             [[ "${lines:-0}" -ge 3 ]] || return 1
@@ -882,15 +882,29 @@ jobs:
                       seen.add(line)
               return dup
 
+          # 一次性豁免（2026-12-04 人工确认放行）：
+          # 上游 GeoLite2 CN 数据骤降，Loyalsoldier/geoip 的 cn.txt（9665 → 5402）与
+          # skk.moe 的 china_ip_ipv6.conf（3444 → 1284）同时缩水，合并去重后
+          # ChinaIP 13022 → 5802（-55.4%）。已核对三个源均 HTTP 200、文件完整、
+          # plausible() 通过，属上游数据变更而非抓取截断。
+          # 键为 (集合名, 本次条目数)：只放行「恰好降到 5802」这一次；本次发布后
+          # HEAD 基线变为 5802 不再触发跌幅，上游恢复或继续劣化都会重新进闸门。
+          ONE_TIME_EXEMPT = {("ChinaIP", 5802)}
+
           deltas = open(os.path.join(os.environ["RULES_TMP"], "deltas.tsv"), "w", encoding="utf-8")
           for p in platforms:
               cur_total = prev_total = 0
+              exempt_paths = []
               for f in sorted(glob.glob(f"{p}/*")):
                   cur = entry_count(f)
                   prev = prev_count(f)
                   deltas.write(f"{p}\t{os.path.basename(f)}\t"
                                f"{'' if prev is None else prev}\t{cur}\n")
                   if prev is None:
+                      continue
+                  if (os.path.splitext(os.path.basename(f))[0], cur) in ONE_TIME_EXEMPT:
+                      print(f"::warning:: 一次性豁免：{f} 条目数 {prev} → {cur}，本次不计入跌幅闸门")
+                      exempt_paths.append(f)
                       continue
                   cur_total += cur
                   prev_total += prev
@@ -908,8 +922,9 @@ jobs:
                           + (f"（已扣除上一版 {dup} 条重复）" if dup else ""))
                   elif drop > 0.05:
                       print(f"::warning:: {f}: 条目数 {expected} → {cur}（-{drop * 100:.1f}%）")
-              # 合计口径同理：把上一版的重复数从基准里扣掉
-              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*"))
+              # 合计口径同理：把上一版的重复数从基准里扣掉（豁免文件已整体排除）
+              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*")
+                               if f not in exempt_paths)
               if prev_total and cur_total < prev_total * 0.95:
                   drop = (prev_total - cur_total) / prev_total
                   errs.append(f"{p}/: 合计 {prev_total} → {cur_total}（-{drop * 100:.1f}%），跌幅超过 5%")
