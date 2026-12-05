@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 614
+# 规则统计: 618
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -236,6 +236,8 @@ HOST,notebooklm.google,AI
 HOST,notebooklm.google.com,AI
 HOST,notebooklm.googleapis.com,AI
 HOST,o1158394.ingest.us.sentry.io,AI
+HOST,o207216.ingest.sentry.io,AI
+HOST,o207216.ingest.us.sentry.io,AI
 HOST,o33249.ingest.sentry.io,AI
 HOST,o33249.ingest.us.sentry.io,AI
 HOST,oai.endpoints.kepler.ai.cloud.ovh.net,AI
@@ -527,6 +529,7 @@ HOST-SUFFIX,openai.com.cdn.cloudflare.net,AI
 HOST-SUFFIX,openai.org,AI
 HOST-SUFFIX,openaiapi-site.azureedge.net,AI
 HOST-SUFFIX,openaicom.imgix.net,AI
+HOST-SUFFIX,openaimerge.com,AI
 HOST-SUFFIX,openart.ai,AI
 HOST-SUFFIX,openclaw.ai,AI
 HOST-SUFFIX,opencode.ai,AI
@@ -559,6 +562,7 @@ HOST-SUFFIX,replit.dev,AI
 HOST-SUFFIX,robinfrontend-pa.googleapis.com,AI
 HOST-SUFFIX,runway.com,AI
 HOST-SUFFIX,runwayml.com,AI
+HOST-SUFFIX,searchgpt.com,AI
 HOST-SUFFIX,segment.io,AI
 HOST-SUFFIX,sentry.io,AI
 HOST-SUFFIX,sf16-short-sg.bytedapm.com,AI

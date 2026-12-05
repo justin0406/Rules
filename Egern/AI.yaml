@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 615
+# 规则统计: 619
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -238,6 +238,8 @@ domain_set:
   - 'notebooklm.google.com'
   - 'notebooklm.googleapis.com'
   - 'o1158394.ingest.us.sentry.io'
+  - 'o207216.ingest.sentry.io'
+  - 'o207216.ingest.us.sentry.io'
   - 'o33249.ingest.sentry.io'
   - 'o33249.ingest.us.sentry.io'
   - 'oai.endpoints.kepler.ai.cloud.ovh.net'
@@ -530,6 +532,7 @@ domain_suffix_set:
   - 'openai.org'
   - 'openaiapi-site.azureedge.net'
   - 'openaicom.imgix.net'
+  - 'openaimerge.com'
   - 'openart.ai'
   - 'openclaw.ai'
   - 'opencode.ai'
@@ -562,6 +565,7 @@ domain_suffix_set:
   - 'robinfrontend-pa.googleapis.com'
   - 'runway.com'
   - 'runwayml.com'
+  - 'searchgpt.com'
   - 'segment.io'
   - 'sentry.io'
   - 'sf16-short-sg.bytedapm.com'
