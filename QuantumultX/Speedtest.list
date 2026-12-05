@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19323
+# 规则统计: 19330
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -769,6 +769,7 @@ HOST,duluth.speedtest.centurylink.net,Speedtest
 HOST,dumas.speedtest.windstream.net,Speedtest
 HOST,duncan1.cabospeed.com,Speedtest
 HOST,durban.spdtst.saix.net,Speedtest
+HOST,dus-rtr1.guwin.us,Speedtest
 HOST,dus.speedtest.komdsl.de,Speedtest
 HOST,dus.wsqm.telekom-dienste.de,Speedtest
 HOST,dxbnorth.speedtest.du.ae,Speedtest
@@ -1142,6 +1143,7 @@ HOST,i151ne069.v4.arkomnet.eu,Speedtest
 HOST,i9.ravisystems.com.br,Speedtest
 HOST,ia02.speedtest.windstream.net,Speedtest
 HOST,iad-eqx10-ookla-1.99.network,Speedtest
+HOST,iad-rtr1.guwin.us,Speedtest
 HOST,iad10.speedtest.gslnetworks.com,Speedtest
 HOST,ibiapaba.brsserver.com.br,Speedtest
 HOST,ibiassuce.rnet.net.br,Speedtest
@@ -1231,6 +1233,7 @@ HOST,itdspeed2.nd.gov,Speedtest
 HOST,itvplayspeed.dyndns.org,Speedtest
 HOST,ivry.testdebit.info,Speedtest
 HOST,ixn.lon.uk.speedtest.faelix.net,Speedtest
+HOST,ixr01.ams.guwin.us,Speedtest
 HOST,izm-st-srv01.olfe.tr,Speedtest
 HOST,izm1speedtest.turktelekom.com.tr,Speedtest
 HOST,izmir.hizinitestet.com,Speedtest
@@ -1567,6 +1570,7 @@ HOST,lod-o1.speedtest.orange.pl,Speedtest
 HOST,lodz1.forweb.pl,Speedtest
 HOST,lon-hex-speedtest.cloudconnx.net,Speedtest
 HOST,lon-ix1-tptest1.31173.se,Speedtest
+HOST,lon-rtr1.guwin.us,Speedtest
 HOST,lon.as214402.net,Speedtest
 HOST,lon.host.speedtest.net,Speedtest
 HOST,lon.host.speedtest.net.prod.hosts.ooklaserver.net,Speedtest
@@ -8259,6 +8263,7 @@ HOST,speedtest.dakshbroadband.com,Speedtest
 HOST,speedtest.dal.hivelocity.net,Speedtest
 HOST,speedtest.dal1.nitelusa.net,Speedtest
 HOST,speedtest.dalink.com.br,Speedtest
+HOST,speedtest.dallas.xiber.net,Speedtest
 HOST,speedtest.danar.net.pl,Speedtest
 HOST,speedtest.danatelfiber.com,Speedtest
 HOST,speedtest.danisnet.md,Speedtest
@@ -11404,6 +11409,7 @@ HOST,speedtest.novanetsa.com.br,Speedtest
 HOST,speedtest.novanetsalitre.com.br,Speedtest
 HOST,speedtest.novanetsp.com.br,Speedtest
 HOST,speedtest.novateldigital.com,Speedtest
+HOST,speedtest.novatelekom.com.tr,Speedtest
 HOST,speedtest.novelcomm.gr,Speedtest
 HOST,speedtest.novi.uz.ua,Speedtest
 HOST,speedtest.novia.co.ke,Speedtest
@@ -19084,6 +19090,7 @@ HOST,warp.cronon.net,Speedtest
 HOST,warsaw.netia.pl,Speedtest
 HOST,was.speedtest.gci.net,Speedtest
 HOST,wataniya.cloudns.nz,Speedtest
+HOST,waw-rtr1.guwin.us,Speedtest
 HOST,waw2.t-mobile.pl,Speedtest
 HOST,wd-speedtest.homeplus.net.tw,Speedtest
 HOST,web.speedtest.lu,Speedtest

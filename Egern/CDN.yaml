@@ -1,5 +1,5 @@
 # 规则名称: CDN
-# 规则统计: 4784
+# 规则统计: 4786
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/cdn.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -1321,6 +1321,7 @@ domain_set:
   - 'devicons.railway.com'
   - 'devnull.perfops.net'
   - 'dh-site.b-cdn.net'
+  - 'digitalassets.tesla.com'
   - 'digitalhub.fifa.com'
   - 'dims.apnews.com'
   - 'disco-static.productessentials.app'
@@ -1721,6 +1722,7 @@ domain_set:
   - 'images.applegamingwiki.com'
   - 'images.arigatotravel.com'
   - 'images.axios.com'
+  - 'images.barrons.com'
   - 'images.bfmtv.com'
   - 'images.blackmagicdesign.com'
   - 'images.blockscan.com'

@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19323
+# 规则统计: 19330
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -771,6 +771,7 @@ domain_set:
   - 'dumas.speedtest.windstream.net'
   - 'duncan1.cabospeed.com'
   - 'durban.spdtst.saix.net'
+  - 'dus-rtr1.guwin.us'
   - 'dus.speedtest.komdsl.de'
   - 'dus.wsqm.telekom-dienste.de'
   - 'dxbnorth.speedtest.du.ae'
@@ -1144,6 +1145,7 @@ domain_set:
   - 'i9.ravisystems.com.br'
   - 'ia02.speedtest.windstream.net'
   - 'iad-eqx10-ookla-1.99.network'
+  - 'iad-rtr1.guwin.us'
   - 'iad10.speedtest.gslnetworks.com'
   - 'ibiapaba.brsserver.com.br'
   - 'ibiassuce.rnet.net.br'
@@ -1233,6 +1235,7 @@ domain_set:
   - 'itvplayspeed.dyndns.org'
   - 'ivry.testdebit.info'
   - 'ixn.lon.uk.speedtest.faelix.net'
+  - 'ixr01.ams.guwin.us'
   - 'izm-st-srv01.olfe.tr'
   - 'izm1speedtest.turktelekom.com.tr'
   - 'izmir.hizinitestet.com'
@@ -1569,6 +1572,7 @@ domain_set:
   - 'lodz1.forweb.pl'
   - 'lon-hex-speedtest.cloudconnx.net'
   - 'lon-ix1-tptest1.31173.se'
+  - 'lon-rtr1.guwin.us'
   - 'lon.as214402.net'
   - 'lon.host.speedtest.net'
   - 'lon.host.speedtest.net.prod.hosts.ooklaserver.net'
@@ -8261,6 +8265,7 @@ domain_set:
   - 'speedtest.dal.hivelocity.net'
   - 'speedtest.dal1.nitelusa.net'
   - 'speedtest.dalink.com.br'
+  - 'speedtest.dallas.xiber.net'
   - 'speedtest.danar.net.pl'
   - 'speedtest.danatelfiber.com'
   - 'speedtest.danisnet.md'
@@ -11406,6 +11411,7 @@ domain_set:
   - 'speedtest.novanetsalitre.com.br'
   - 'speedtest.novanetsp.com.br'
   - 'speedtest.novateldigital.com'
+  - 'speedtest.novatelekom.com.tr'
   - 'speedtest.novelcomm.gr'
   - 'speedtest.novi.uz.ua'
   - 'speedtest.novia.co.ke'
@@ -19086,6 +19092,7 @@ domain_set:
   - 'warsaw.netia.pl'
   - 'was.speedtest.gci.net'
   - 'wataniya.cloudns.nz'
+  - 'waw-rtr1.guwin.us'
   - 'waw2.t-mobile.pl'
   - 'wd-speedtest.homeplus.net.tw'
   - 'web.speedtest.lu'

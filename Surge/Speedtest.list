@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19323
+# 规则统计: 19330
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -769,6 +769,7 @@ DOMAIN,duluth.speedtest.centurylink.net
 DOMAIN,dumas.speedtest.windstream.net
 DOMAIN,duncan1.cabospeed.com
 DOMAIN,durban.spdtst.saix.net
+DOMAIN,dus-rtr1.guwin.us
 DOMAIN,dus.speedtest.komdsl.de
 DOMAIN,dus.wsqm.telekom-dienste.de
 DOMAIN,dxbnorth.speedtest.du.ae
@@ -1142,6 +1143,7 @@ DOMAIN,i151ne069.v4.arkomnet.eu
 DOMAIN,i9.ravisystems.com.br
 DOMAIN,ia02.speedtest.windstream.net
 DOMAIN,iad-eqx10-ookla-1.99.network
+DOMAIN,iad-rtr1.guwin.us
 DOMAIN,iad10.speedtest.gslnetworks.com
 DOMAIN,ibiapaba.brsserver.com.br
 DOMAIN,ibiassuce.rnet.net.br
@@ -1231,6 +1233,7 @@ DOMAIN,itdspeed2.nd.gov
 DOMAIN,itvplayspeed.dyndns.org
 DOMAIN,ivry.testdebit.info
 DOMAIN,ixn.lon.uk.speedtest.faelix.net
+DOMAIN,ixr01.ams.guwin.us
 DOMAIN,izm-st-srv01.olfe.tr
 DOMAIN,izm1speedtest.turktelekom.com.tr
 DOMAIN,izmir.hizinitestet.com
@@ -1567,6 +1570,7 @@ DOMAIN,lod-o1.speedtest.orange.pl
 DOMAIN,lodz1.forweb.pl
 DOMAIN,lon-hex-speedtest.cloudconnx.net
 DOMAIN,lon-ix1-tptest1.31173.se
+DOMAIN,lon-rtr1.guwin.us
 DOMAIN,lon.as214402.net
 DOMAIN,lon.host.speedtest.net
 DOMAIN,lon.host.speedtest.net.prod.hosts.ooklaserver.net
@@ -8259,6 +8263,7 @@ DOMAIN,speedtest.dakshbroadband.com
 DOMAIN,speedtest.dal.hivelocity.net
 DOMAIN,speedtest.dal1.nitelusa.net
 DOMAIN,speedtest.dalink.com.br
+DOMAIN,speedtest.dallas.xiber.net
 DOMAIN,speedtest.danar.net.pl
 DOMAIN,speedtest.danatelfiber.com
 DOMAIN,speedtest.danisnet.md
@@ -11404,6 +11409,7 @@ DOMAIN,speedtest.novanetsa.com.br
 DOMAIN,speedtest.novanetsalitre.com.br
 DOMAIN,speedtest.novanetsp.com.br
 DOMAIN,speedtest.novateldigital.com
+DOMAIN,speedtest.novatelekom.com.tr
 DOMAIN,speedtest.novelcomm.gr
 DOMAIN,speedtest.novi.uz.ua
 DOMAIN,speedtest.novia.co.ke
@@ -19084,6 +19090,7 @@ DOMAIN,warp.cronon.net
 DOMAIN,warsaw.netia.pl
 DOMAIN,was.speedtest.gci.net
 DOMAIN,wataniya.cloudns.nz
+DOMAIN,waw-rtr1.guwin.us
 DOMAIN,waw2.t-mobile.pl
 DOMAIN,wd-speedtest.homeplus.net.tw
 DOMAIN,web.speedtest.lu

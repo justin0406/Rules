@@ -1,5 +1,5 @@
 # 规则名称: GFW
-# 规则统计: 8310
+# 规则统计: 8313
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/CC BY-SA 4.0/GPL-3.0
 # 来源:
 #   - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list (CC BY-SA 4.0)
@@ -5668,6 +5668,7 @@ HOST-SUFFIX,python.com.tw,GFW
 HOST-SUFFIX,pythonhackers.com,GFW
 HOST-SUFFIX,qanote.com,GFW
 HOST-SUFFIX,qbittorrent.org,GFW
+HOST-SUFFIX,qgcmz.com,GFW
 HOST-SUFFIX,qgirl.com.tw,GFW
 HOST-SUFFIX,qhigh.com,GFW
 HOST-SUFFIX,qi-gong.me,GFW
@@ -7537,6 +7538,7 @@ HOST-SUFFIX,wa.me,GFW
 HOST-SUFFIX,waffle1999.com,GFW
 HOST-SUFFIX,wahas.com,GFW
 HOST-SUFFIX,waifu2x.net,GFW
+HOST-SUFFIX,waifulabs.com,GFW
 HOST-SUFFIX,waigaobu.com,GFW
 HOST-SUFFIX,waikeung.org,GFW
 HOST-SUFFIX,wailaike.net,GFW
@@ -7938,6 +7940,7 @@ HOST-SUFFIX,xn--ngstr-lra8j.com,GFW
 HOST-SUFFIX,xn--noss43i.com,GFW
 HOST-SUFFIX,xn--oiq.cc,GFW
 HOST-SUFFIX,xn--p8j9a0d9c9a.xn--q9jyb4c,GFW
+HOST-SUFFIX,xn--tiq30f9x7a5ym3tz.com,GFW
 HOST-SUFFIX,xn--u2u927b.com,GFW
 HOST-SUFFIX,xn--vuqv2cf7wzyig79c.com,GFW
 HOST-SUFFIX,xnpool.com,GFW
