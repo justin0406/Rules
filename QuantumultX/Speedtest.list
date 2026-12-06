@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19330
+# 规则统计: 19333
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -468,6 +468,7 @@ HOST,ceb-spdtst-srv.convergeict.com,Speedtest
 HOST,cebuspeed.infinivan.com,Speedtest
 HOST,cedar-rapids.speedtest.centurylink.net,Speedtest
 HOST,celaya.speedtest.totalplay.com.mx,Speedtest
+HOST,cellular-st.pttnz.com,Speedtest
 HOST,centronovo.dwtelecom.com.br,Speedtest
 HOST,cersul.brsserver.com.br,Speedtest
 HOST,certificaciones.metrotel.com.ar,Speedtest
@@ -948,6 +949,7 @@ HOST,getspeed.blackoptic.pk,Speedtest
 HOST,ggndf-velocimetro.lv.network,Speedtest
 HOST,gh-speedtest.homeplus.net.tw,Speedtest
 HOST,gig-eqx2-ookla-1.99.network,Speedtest
+HOST,gigagpon.giganet.com.tr,Speedtest
 HOST,giganetsolucoes.brsserver.com.br,Speedtest
 HOST,gigarede.ravisystems.com.br,Speedtest
 HOST,gigenet.tstt.net.tt,Speedtest
@@ -2103,6 +2105,7 @@ HOST,ny2-speedtest.tier.net,Speedtest
 HOST,ny2.speedtest.gslnetworks.com,Speedtest
 HOST,ny3-speedtest.tier.net,Speedtest
 HOST,nyc.speedtest.clouvider.net,Speedtest
+HOST,nyc.speedtest.flavius.cloud,Speedtest
 HOST,nyc01.screenshot.download,Speedtest
 HOST,nyc1-speedtest.webnx.com,Speedtest
 HOST,nycmetro-speedtest.reliablesite.net,Speedtest

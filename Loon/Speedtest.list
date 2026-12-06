@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19330
+# 规则统计: 19333
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -468,6 +468,7 @@ DOMAIN,ceb-spdtst-srv.convergeict.com
 DOMAIN,cebuspeed.infinivan.com
 DOMAIN,cedar-rapids.speedtest.centurylink.net
 DOMAIN,celaya.speedtest.totalplay.com.mx
+DOMAIN,cellular-st.pttnz.com
 DOMAIN,centronovo.dwtelecom.com.br
 DOMAIN,cersul.brsserver.com.br
 DOMAIN,certificaciones.metrotel.com.ar
@@ -948,6 +949,7 @@ DOMAIN,getspeed.blackoptic.pk
 DOMAIN,ggndf-velocimetro.lv.network
 DOMAIN,gh-speedtest.homeplus.net.tw
 DOMAIN,gig-eqx2-ookla-1.99.network
+DOMAIN,gigagpon.giganet.com.tr
 DOMAIN,giganetsolucoes.brsserver.com.br
 DOMAIN,gigarede.ravisystems.com.br
 DOMAIN,gigenet.tstt.net.tt
@@ -2103,6 +2105,7 @@ DOMAIN,ny2-speedtest.tier.net
 DOMAIN,ny2.speedtest.gslnetworks.com
 DOMAIN,ny3-speedtest.tier.net
 DOMAIN,nyc.speedtest.clouvider.net
+DOMAIN,nyc.speedtest.flavius.cloud
 DOMAIN,nyc01.screenshot.download
 DOMAIN,nyc1-speedtest.webnx.com
 DOMAIN,nycmetro-speedtest.reliablesite.net
