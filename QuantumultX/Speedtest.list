@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19333
+# 规则统计: 19336
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -1676,6 +1676,7 @@ HOST,mc.acessoveloz.aju.br,Speedtest
 HOST,mc1.speedtest.gslnetworks.com,Speedtest
 HOST,mchn-tc.wsqm.telekom-dienste.de,Speedtest
 HOST,mci-1.speedtest.ozarksgo.net,Speedtest
+HOST,mci-rtr1.guwin.us,Speedtest
 HOST,mcltest.provedordigitalnet.net.br,Speedtest
 HOST,mct-speed.twmbroadband.com,Speedtest
 HOST,mcy1.speedtest.telstra.net,Speedtest
@@ -2648,6 +2649,7 @@ HOST,ookla.s3c.bg,Speedtest
 HOST,ookla.safawinet.com,Speedtest
 HOST,ookla.saghysat.hu,Speedtest
 HOST,ookla.saitelapp.ec,Speedtest
+HOST,ookla.services.proxad.net,Speedtest
 HOST,ookla.sgrslab.in,Speedtest
 HOST,ookla.sh.com.tr,Speedtest
 HOST,ookla.shfibra.com.br,Speedtest
@@ -16688,6 +16690,7 @@ HOST,st02.gmntelecom.com.br,Speedtest
 HOST,st02.mtnsat.net,Speedtest
 HOST,st02.mynet.it,Speedtest
 HOST,st02.optinet.kz,Speedtest
+HOST,st02.speedtest.techminds.ca,Speedtest
 HOST,st02.zamix.com.br,Speedtest
 HOST,st03.fasttelco.com,Speedtest
 HOST,st04.mtnsat.net,Speedtest
