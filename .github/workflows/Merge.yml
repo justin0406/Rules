@@ -863,7 +863,8 @@ jobs:
                   errs.append(f"{f}: 体积异常（{size} B）")
 
           for p in platforms:
-              for f in glob.glob(f"{p}/*"):
+              ext = ".yaml" if p == "Egern" else ".list"
+              for f in glob.glob(f"{p}/*{ext}"):
                   for i, line in enumerate(open(f, encoding="utf-8"), 1):
                       if " //" in line:
                           errs.append(f"{f}:{i} 残留行内注释: {line.strip()}")
@@ -872,7 +873,8 @@ jobs:
           # 上游多为 AGPL/GPL，产物离开本仓库后头部注释是唯一的溯源与署名线索，
           # 少了它等于把别人要求保留的许可声明删掉了。这里只校验存在性。
           for p in platforms:
-              for f in glob.glob(f"{p}/*"):
+              ext = ".yaml" if p == "Egern" else ".list"
+              for f in glob.glob(f"{p}/*{ext}"):
                   head = []
                   with open(f, encoding="utf-8") as fh:
                       for line in fh:
@@ -969,7 +971,8 @@ jobs:
           for p in platforms:
               cur_total = prev_total = 0
               exempt_paths = []
-              for f in sorted(glob.glob(f"{p}/*")):
+              ext = ".yaml" if p == "Egern" else ".list"
+              for f in sorted(glob.glob(f"{p}/*{ext}")):
                   cur = entry_count(f)
                   prev = prev_count(f)
                   deltas.write(f"{p}\t{os.path.basename(f)}\t"
@@ -997,7 +1000,7 @@ jobs:
                   elif drop > 0.05:
                       print(f"::warning:: {f}: 条目数 {expected} → {cur}（-{drop * 100:.1f}%）")
               # 合计口径同理：把上一版的重复数从基准里扣掉（豁免文件已整体排除）
-              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*")
+              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*{ext}")
                                if f not in exempt_paths)
               if prev_total and cur_total < prev_total * 0.95:
                   drop = (prev_total - cur_total) / prev_total
