@@ -106,8 +106,8 @@ def main() -> int:
     wide: list[tuple[str, str]] = []
     for name, suffixes in suffix_maps.items():
         for s in suffixes:
-            labels = s.split(".")
-            if len(labels) == 1 or len(s) <= 4:
+            # 只算单标签：`t.co`、`t.me` 这类短域名是正常规则，不该混进来
+            if len(s.split(".")) == 1:
                 wide.append((name, s))
     wide.sort()
 

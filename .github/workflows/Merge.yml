@@ -1007,6 +1007,26 @@ jobs:
                   errs.append(f"{p}/: 合计 {prev_total} → {cur_total}（-{drop * 100:.1f}%），跌幅超过 5%")
           deltas.close()
 
+          # ---- 过宽后缀告警：单标签 DOMAIN-SUFFIX 会吞掉整个 TLD ----------------
+          # DOMAIN-SUFFIX,de 这类条目一旦被引用，.de 下所有域名都会走该策略。
+          # 上游 global.conf 就含这类写法，当前只告警不改产物——过滤等于替上游
+          # 改语义，是否保留要人工判断，所以不能让构建悄悄删规则。
+          for f in sorted(glob.glob("Surge/*.list")):
+              wide = []
+              for line in open(f, encoding="utf-8"):
+                  s = line.strip()
+                  if not s or s.startswith("#"):
+                      continue
+                  parts = s.split(",")
+                  if parts[0] == "DOMAIN-SUFFIX" and len(parts) >= 2:
+                      v = parts[1].strip()
+                      if v and "." not in v:
+                          wide.append(v)
+              if wide:
+                  print(f"::warning:: {f}: {len(wide)} 条单标签后缀"
+                        f"（{', '.join(wide[:10])}{' …' if len(wide) > 10 else ''}），"
+                        f"引用该集合会吞掉整个 TLD")
+
           # 每个集合都必须在每个平台产出 —— 少生成一个平台很难被逐行校验发现
           expected = ["AI", "AppleCN", "AppleProxy", "CDN", "CN", "ChinaIP",
                       "Direct", "GFW", "Speedtest", "TG"]

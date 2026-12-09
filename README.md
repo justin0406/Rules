@@ -114,9 +114,9 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 28 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
 
 每次构建会跑 `scripts/conflict.py`，把重叠量化后写进 job summary（只报告、不阻断发布），
-调整引用顺序前后可直接对比数字。当前基线：精确重复 2,433 组、后缀覆盖 7,625 条、过宽后缀 125 条。
+调整引用顺序前后可直接对比数字。当前基线（2026-12-10）：精确重复 2,433 组、后缀覆盖 7,642 条、过宽后缀 109 条。
 
-过宽后缀里最需要注意的是 `GFW` 的 109 条：上游 `global.conf` 含 `DOMAIN-SUFFIX,de`、`,ai`、`,is`
+过宽后缀里最需要注意的是 `GFW` 的 101 条：上游 `global.conf` 含 `DOMAIN-SUFFIX,de`、`,ai`、`,is`
 这类单标签 TLD 级条目，一旦引用会吞掉整个 TLD。`Direct` 的 `lan` / `local` / `router` 等则是有意为之
 （见下节），不要一并清理。
 
