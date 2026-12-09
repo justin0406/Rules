@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19336
+# 规则统计: 19354
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -4504,6 +4504,7 @@ HOST,speed.alpha-sy.net,Speedtest
 HOST,speed.alphacron.de,Speedtest
 HOST,speed.alsalamnet.net,Speedtest
 HOST,speed.amazonett.com.br,Speedtest
+HOST,speed.ambalanet.com,Speedtest
 HOST,speed.americainternet.net.br,Speedtest
 HOST,speed.amorimtelecom.com.br,Speedtest
 HOST,speed.anonet.in,Speedtest
@@ -7298,6 +7299,7 @@ HOST,speedtest.asbnetwork.co.in,Speedtest
 HOST,speedtest.ascontel.net,Speedtest
 HOST,speedtest.ascscdigital.com,Speedtest
 HOST,speedtest.asetelecom.net.br,Speedtest
+HOST,speedtest.ash.rolltide.network,Speedtest
 HOST,speedtest.ashmcomunicaciones.com,Speedtest
 HOST,speedtest.ashnet.co.nz,Speedtest
 HOST,speedtest.asiabell.kz,Speedtest
@@ -16693,9 +16695,13 @@ HOST,st02.optinet.kz,Speedtest
 HOST,st02.speedtest.techminds.ca,Speedtest
 HOST,st02.zamix.com.br,Speedtest
 HOST,st03.fasttelco.com,Speedtest
+HOST,st03.speedtest.techminds.ca,Speedtest
 HOST,st04.mtnsat.net,Speedtest
 HOST,st04.mynet.it,Speedtest
+HOST,st05.speedtest.techminds.ca,Speedtest
 HOST,st06.mynet.it,Speedtest
+HOST,st07.speedtest.techminds.ca,Speedtest
+HOST,st09.speedtest.techminds.ca,Speedtest
 HOST,st1-lax.panaops.com,Speedtest
 HOST,st1-plc.interfacenet.net.br,Speedtest
 HOST,st1-tsa.grupoip.net.br,Speedtest
@@ -16737,7 +16743,12 @@ HOST,st1.vtx1.net,Speedtest
 HOST,st1.wcta.net,Speedtest
 HOST,st1.worldfibernet.com,Speedtest
 HOST,st10.sblinknetwork.com,Speedtest
+HOST,st12.speedtest.techminds.ca,Speedtest
 HOST,st12.wicloud.pk,Speedtest
+HOST,st13.speedtest.techminds.ca,Speedtest
+HOST,st14.speedtest.techminds.ca,Speedtest
+HOST,st15.speedtest.techminds.ca,Speedtest
+HOST,st17.speedtest.techminds.ca,Speedtest
 HOST,st1alguazas.borecom.com,Speedtest
 HOST,st2-lax.panaops.com,Speedtest
 HOST,st2-msn.5nines.com,Speedtest
@@ -16761,6 +16772,8 @@ HOST,st2.utelecom.com.ua,Speedtest
 HOST,st2.vtx1.net,Speedtest
 HOST,st2.wificanarias.com,Speedtest
 HOST,st20.netspeed.tr,Speedtest
+HOST,st22.speedtest.techminds.ca,Speedtest
+HOST,st24.speedtest.techminds.ca,Speedtest
 HOST,st2a.les.net,Speedtest
 HOST,st3.admmax.com,Speedtest
 HOST,st3.fastnetwork.com.pk,Speedtest
@@ -16775,7 +16788,12 @@ HOST,st3.surajnetwork.com,Speedtest
 HOST,st3.utelecom.com.ua,Speedtest
 HOST,st3.vtx1.net,Speedtest
 HOST,st3.wificanarias.com,Speedtest
+HOST,st32.speedtest.techminds.ca,Speedtest
+HOST,st33.speedtest.techminds.ca,Speedtest
 HOST,st34ata.netspeed.tr,Speedtest
+HOST,st35.speedtest.techminds.ca,Speedtest
+HOST,st36.speedtest.techminds.ca,Speedtest
+HOST,st37.speedtest.techminds.ca,Speedtest
 HOST,st4.fastnetwork.com.pk,Speedtest
 HOST,st4.jib.net.id,Speedtest
 HOST,st4.vtx1.net,Speedtest
