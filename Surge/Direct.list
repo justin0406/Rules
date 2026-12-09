@@ -3,8 +3,8 @@
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/direct.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
-#   - local:.github/sources/Direct.list (本仓库 (AGPL-3.0))
-#   - local:.github/sources/Direct-CDN.list (本仓库 (AGPL-3.0))
+#   - local:sources/Direct.list (本仓库 (AGPL-3.0))
+#   - local:sources/Direct-CDN.list (本仓库 (AGPL-3.0))
 
 DOMAIN,0x0.st
 DOMAIN,127.skk.moe
