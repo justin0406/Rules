@@ -40,7 +40,7 @@ https://cdn.jsdelivr.net/gh/justin0406/Rules@main/<平台>/<集合>.<后缀>
 | `CN` | 878 | 国内常用域名 |
 | `AI` | 330 | AI 服务域名（走代理） |
 | `AppleCN` | 298 | Apple 中国区服务 |
-| `AppleProxy` | 83 | Apple 需代理的服务（Private Relay / News 等） |
+| `AppleProxy` | 43 | Apple 需代理的服务（Private Relay / News 等） |
 | `TG` | 34 | Telegram |
 
 ## 平台能力差异
@@ -80,7 +80,7 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 |---|---|
 | **`Direct` 在 `AI` 之前** | 上游 `AI` 也有 `DOMAIN-SUFFIX,z.ai`（走代理），与本仓库 `Direct` 的同一条目冲突；`Direct` 的 `mchost.guru` / `longcat.chat` 后缀还会捕获 `AI` 里的 `trae-api-sg` / `api.longcat.chat` |
 | **`Direct` 在 `CDN` 之前** | `Direct-CDN` 本地源（2,190 条实测可直连的 CDN 域名）与 CDN 集合天然重叠；Direct 在前时这部分走直连，其余 CDN 条目继续走 CDN 策略 |
-| **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 33 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
+| **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 28 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
 
 ### `Direct` 集合里的「不可达域名」是设计要求
 
@@ -119,7 +119,6 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0；`ip/china_ip.conf` 为 CC BY-SA 2.0 | CN / CDN / ChinaIP / TG / GFW / Speedtest / AI / AppleCN / Direct |
 | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | GPL-3.0 | ChinaIP / GFW |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | CC BY-SA 4.0 | GFW |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | GPL-2.0 | AppleProxy |
 | [Elysian-Realme/FuGfConfig](https://github.com/Elysian-Realme/FuGfConfig) | MIT | AppleCN / AppleProxy |
 | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 | AI |
 | [EAlyce/conf](https://github.com/EAlyce/conf) | MIT | AI |

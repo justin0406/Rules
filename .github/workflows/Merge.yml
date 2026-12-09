@@ -144,7 +144,6 @@ jobs:
                 ;;
               AppleProxy)
                 cat <<'EOF'
-          https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AppleProxy/AppleProxy.list
           https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/no-cn-cdn-domain.list
           EOF
                 ;;
@@ -191,7 +190,6 @@ jobs:
               *ruleset.skk.moe*) echo "AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)" ;;
               *Loyalsoldier*)    echo "GPL-3.0" ;;
               *ACL4SSR*)         echo "CC BY-SA 4.0" ;;
-              *blackmatrix7*)    echo "GPL-2.0" ;;
               *Elysian-Realme*)  echo "MIT" ;;
               *fmz200*)          echo "GPL-3.0" ;;
               *EAlyce*)          echo "MIT" ;;
@@ -882,14 +880,16 @@ jobs:
                       seen.add(line)
               return dup
 
-          # 一次性豁免（2026-12-04 人工确认放行）：
-          # 上游 GeoLite2 CN 数据骤降，Loyalsoldier/geoip 的 cn.txt（9665 → 5402）与
-          # skk.moe 的 china_ip_ipv6.conf（3444 → 1284）同时缩水，合并去重后
-          # ChinaIP 13022 → 5802（-55.4%）。已核对三个源均 HTTP 200、文件完整、
-          # plausible() 通过，属上游数据变更而非抓取截断。
-          # 键为 (集合名, 本次条目数)：只放行「恰好降到 5802」这一次；本次发布后
-          # HEAD 基线变为 5802 不再触发跌幅，上游恢复或继续劣化都会重新进闸门。
-          ONE_TIME_EXEMPT = {("ChinaIP", 5802)}
+          # 一次性豁免（2026-12-09 人工确认放行）：
+          # blackmatrix7/ios_rule_script 已 archived（最后提交 2026-10-27），其
+          # AppleProxy.list 更是自 2025-06 起冻结，故整体移除该源、不做替代。
+          # 移除后 AppleProxy 只剩 FuGfConfig 单源：域名规则的 extended-matching
+          # 严格版仍在，丢掉的是同名的「宽松版」兜底，以及 8 条独有条目
+          # （digicert.com 后缀、PROCESS-NAME LookupViewService 等）。
+          # 键为 (集合名, 本次条目数)：各平台剥离 extended-matching 后行数不同，
+          # 故按平台实测值分别登记；本次发布后基线即更新，不会再命中。
+          ONE_TIME_EXEMPT = {("ChinaIP", 5802),
+                             ("AppleProxy", 43), ("AppleProxy", 38)}
 
           deltas = open(os.path.join(os.environ["RULES_TMP"], "deltas.tsv"), "w", encoding="utf-8")
           for p in platforms:
