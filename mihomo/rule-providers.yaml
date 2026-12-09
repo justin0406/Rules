@@ -1,0 +1,74 @@
+# 由构建自动生成，勿手改（下次构建会覆盖）。
+# behavior 判定：纯域名 -> domain；纯 IP -> ipcidr；两者都有 -> classical。
+# 用法：把需要的条目粘进 mihomo 配置的 rule-providers: 下。
+rule-providers:
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/AI.list"
+    path: ./ruleset/AI.list
+    interval: 86400
+  AppleCN:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/AppleCN.list"
+    path: ./ruleset/AppleCN.list
+    interval: 86400
+  AppleProxy:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/AppleProxy.list"
+    path: ./ruleset/AppleProxy.list
+    interval: 86400
+  CDN:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/CDN.list"
+    path: ./ruleset/CDN.list
+    interval: 86400
+  CN:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/CN.list"
+    path: ./ruleset/CN.list
+    interval: 86400
+  ChinaIP:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/ChinaIP.list"
+    path: ./ruleset/ChinaIP.list
+    interval: 86400
+  Direct:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/Direct.list"
+    path: ./ruleset/Direct.list
+    interval: 86400
+  GFW:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/GFW.list"
+    path: ./ruleset/GFW.list
+    interval: 86400
+  Speedtest:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/Speedtest.list"
+    path: ./ruleset/Speedtest.list
+    interval: 86400
+  TG:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/TG.list"
+    path: ./ruleset/TG.list
+    interval: 86400
