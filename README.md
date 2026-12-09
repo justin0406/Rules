@@ -75,7 +75,7 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 ### mihomo rule-provider
 
-`mihomo/rule-providers.yaml` 在构建时按集合内容生成，可直接粘进配置的 `rule-providers:` 下：
+`providers/rule-providers.yaml` 在构建时按集合内容生成，可直接粘进配置的 `rule-providers:` 下（放在 `providers/` 而不是 `mihomo/`，避免和规则产物混在一个目录）：
 
 - `behavior: domain` —— 纯域名集合（`AppleCN` `AppleProxy` `CDN` `Direct`）
 - `behavior: classical` —— 含 IP 规则的混合集合（`AI` `CN` `GFW` `Speedtest` `TG`）
@@ -102,6 +102,8 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | `AND` / `OR` / `NOT` | — | 逻辑规则不能进 rule-set，丢弃 |
 
 丢弃条数打在构建日志里。因此 `singbox/` 的数字会比同集合的 `Surge/` 略少（`Direct` 少 36 条进程规则、`AI` 少 3 条 AND 等），属预期。
+
+`.srs` 带不了文本头，所以 `singbox/SOURCES.md` 随产物一起生成，逐集合列出许可与来源——与文本平台的 `# 许可:` / `# 来源:` 头部等价。
 
 ## 集合排序依赖（重要）
 
@@ -220,14 +222,14 @@ scripts/verify.sh -k    # 保留临时目录，排查用
 
 ## 本地规则源
 
-上游没有、但需要长期存在的条目，写成 `.github/sources/<名称>.list`，然后在 `Merge.yml` 对应集合的源表里加一行 `local:` 引用：
+上游没有、但需要长期存在的条目，写成 `sources/<名称>.list`，然后在 `Merge.yml` 对应集合的源表里加一行 `local:` 引用：
 
 ```
 Speedtest)
   cat <<'EOF'
 https://ruleset.skk.moe/List/domainset/speedtest.conf
 https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
-local:.github/sources/Speedtest.list
+local:sources/Speedtest.list
 EOF
 ```
 
@@ -237,10 +239,10 @@ EOF
 
 | 文件 | 条目 | 内容 |
 |---|---:|---|
-| `.github/sources/Speedtest.list` | 2 | `DOMAIN,speed.skk.moe`（skk 自建测速页）+ `DOMAIN-SUFFIX,radar.cloudflare.com`（Cloudflare Radar 测速）——上游均未收录 |
-| `.github/sources/AppleCN.list` | 5 | Apple ID 认证域名（`appleid` / `gsa` / `idmsa` / `account` / `albert`）。上游已有 `DOMAIN-SUFFIX,apple.com` 覆盖，此处作兜底与显式化 |
-| `.github/sources/Direct.list` | 21 | 中国 AI 服务商国内站（全为 `DOMAIN-SUFFIX`），判定依据见上节 |
-| `.github/sources/Direct-CDN.list` | 2,190 | CDN 集合中「直连安全」子集。2026-11-14 双轮实测建立（1,751 条），2026-11-21 复核：移除 9 条已转为污染/被墙的条目、新增 448 条新晋双轮确认域名。另有 87 条变慢但可达（1.5~3.5s）与 363 条抖动，均保留 |
+| `sources/Speedtest.list` | 2 | `DOMAIN,speed.skk.moe`（skk 自建测速页）+ `DOMAIN-SUFFIX,radar.cloudflare.com`（Cloudflare Radar 测速）——上游均未收录 |
+| `sources/AppleCN.list` | 5 | Apple ID 认证域名（`appleid` / `gsa` / `idmsa` / `account` / `albert`）。上游已有 `DOMAIN-SUFFIX,apple.com` 覆盖，此处作兜底与显式化 |
+| `sources/Direct.list` | 21 | 中国 AI 服务商国内站（全为 `DOMAIN-SUFFIX`），判定依据见上节 |
+| `sources/Direct-CDN.list` | 2,190 | CDN 集合中「直连安全」子集。2026-11-14 双轮实测建立（1,751 条），2026-11-21 复核：移除 9 条已转为污染/被墙的条目、新增 448 条新晋双轮确认域名。另有 87 条变慢但可达（1.5~3.5s）与 363 条抖动，均保留 |
 
 > `Direct-CDN.list` 是网络实测快照，会随时间与网络环境过期。建议每隔一两个月用同样方法（国内 DNS 与国外 DNS 对比 + 大陆宽带直连实测）复核。
 
@@ -253,6 +255,6 @@ EOF
 
 改 `.github/workflows/Merge.yml` 即可。bash 基线为 4+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
 
-产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，五个平台共用同一份实现——改头部格式只改这一个文件。新增上游源时记得同步 `Merge.yml` 的 `license_for()` 与本文档的许可表。
+产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时记得同步 `Merge.yml` 的 `license_for()` 与本文档的许可表。
 
 `actions/checkout` / `Mattraks/delete-workflow-runs` 等 Action 由 Dependabot 每日检查更新（`.github/dependabot.yml`），均以 commit SHA 固定。

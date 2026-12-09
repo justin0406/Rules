@@ -90,8 +90,8 @@ jobs:
               Direct)
                 cat <<'EOF'
           https://ruleset.skk.moe/List/non_ip/direct.conf
-          local:.github/sources/Direct.list
-          local:.github/sources/Direct-CDN.list
+          local:sources/Direct.list
+          local:sources/Direct-CDN.list
           EOF
                 ;;
               CN)
@@ -131,7 +131,7 @@ jobs:
                 cat <<'EOF'
           https://ruleset.skk.moe/List/domainset/speedtest.conf
           https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
-          local:.github/sources/Speedtest.list
+          local:sources/Speedtest.list
           EOF
                 ;;
               AI)
@@ -156,7 +156,7 @@ jobs:
           https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/domain.list
           https://ruleset.skk.moe/List/non_ip/apple_cn.conf
           https://ruleset.skk.moe/List/domainset/apple_cdn.conf
-          local:.github/sources/AppleCN.list
+          local:sources/AppleCN.list
           EOF
                 ;;
               *)
@@ -448,6 +448,9 @@ jobs:
           done
           # 历史遗留目录：确保不再产出
           rm -rf repo/Shadowrocket repo/Stash
+          # 非规则产物单独放：mihomo 的 rule-provider 模板不是规则集，
+          # 混在平台目录里会被 Lint 当成规则产物校验
+          rm -rf repo/providers && mkdir -p repo/providers
 
       # =========================================================================
       # Step 5: mihomo
@@ -515,7 +518,7 @@ jobs:
               printf '  %s:\n    type: http\n    behavior: %s\n    format: text\n    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/%s.list"\n    path: ./ruleset/%s.list\n    interval: 86400\n' \
                 "$fname" "$behavior" "$fname" "$fname"
             done
-          } > repo/mihomo/rule-providers.yaml
+          } > repo/providers/rule-providers.yaml
 
       # =========================================================================
       # Step 5.5: sing-box
@@ -535,12 +538,22 @@ jobs:
           SINGBOX_VERSION=1.14.8
           TOOL="$WORK/sing-box"
 
-          if [ ! -x "$TOOL" ]; then
+          # 按平台取资产：CI 是 linux-amd64，本地复跑（scripts/verify.sh）可能是
+          # macOS arm64。判据用「能不能跑」而不是「文件在不在」——RUNNER_TEMP 复用时
+          # 会残留上一次架构的二进制，只判存在会拿到跑不动的文件。
+          if ! "$TOOL" version >/dev/null 2>&1; then
+            case "$(uname -s)/$(uname -m)" in
+              Linux/x86_64)  PLAT=linux-amd64 ;;
+              Linux/aarch64) PLAT=linux-arm64 ;;
+              Darwin/arm64)  PLAT=darwin-arm64 ;;
+              Darwin/x86_64) PLAT=darwin-amd64 ;;
+              *) echo "::error::不支持的平台 $(uname -s)/$(uname -m)"; exit 1 ;;
+            esac
             mkdir -p "$WORK"
             curl -fsSL --retry 3 -o "$WORK/sing-box.tar.gz" \
-              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz"
+              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-${PLAT}.tar.gz"
             tar xzf "$WORK/sing-box.tar.gz" -C "$WORK"
-            install -m 0755 "$WORK/sing-box-${SINGBOX_VERSION}-linux-amd64/sing-box" "$TOOL"
+            install -m 0755 "$WORK/sing-box-${SINGBOX_VERSION}-${PLAT}/sing-box" "$TOOL"
           fi
           "$TOOL" version
 
@@ -552,6 +565,28 @@ jobs:
             "$TOOL" rule-set compile "$j" -o "${j%.json}.srs"
           done
           rm -f repo/singbox/*.json
+
+          # 二进制带不了文本头，许可与来源单独落一份，避免绕开 Lint 的署名闸门
+          {
+            echo '# sing-box rule-set 许可与来源'
+            echo
+            echo '.srs 是二进制，无法携带文本头，许可与来源在此单独列出。'
+            echo '由构建自动生成，勿手改（下次构建会覆盖）。'
+            echo
+            for srs in repo/singbox/*.srs; do
+              [ -f "$srs" ] || continue
+              fname=$(basename "$srs" .srs)
+              echo "## $fname"
+              echo
+              if [ -s "$WORK/$fname.meta" ]; then
+                cut -f2 "$WORK/$fname.meta" | sort -u | paste -sd'/' - | sed 's/^/- 许可: /'
+                awk -F'\t' 'NF >= 2 { printf "- 来源: %s (%s)\n", $1, $2 }' "$WORK/$fname.meta"
+              else
+                echo '- 许可: 未声明'
+              fi
+              echo
+            done
+          } > repo/singbox/SOURCES.md
           ls -lh repo/singbox
 
       # =========================================================================
@@ -863,8 +898,7 @@ jobs:
                   errs.append(f"{f}: 体积异常（{size} B）")
 
           for p in platforms:
-              ext = ".yaml" if p == "Egern" else ".list"
-              for f in glob.glob(f"{p}/*{ext}"):
+              for f in glob.glob(f"{p}/*"):
                   for i, line in enumerate(open(f, encoding="utf-8"), 1):
                       if " //" in line:
                           errs.append(f"{f}:{i} 残留行内注释: {line.strip()}")
@@ -873,8 +907,7 @@ jobs:
           # 上游多为 AGPL/GPL，产物离开本仓库后头部注释是唯一的溯源与署名线索，
           # 少了它等于把别人要求保留的许可声明删掉了。这里只校验存在性。
           for p in platforms:
-              ext = ".yaml" if p == "Egern" else ".list"
-              for f in glob.glob(f"{p}/*{ext}"):
+              for f in glob.glob(f"{p}/*"):
                   head = []
                   with open(f, encoding="utf-8") as fh:
                       for line in fh:
@@ -971,8 +1004,7 @@ jobs:
           for p in platforms:
               cur_total = prev_total = 0
               exempt_paths = []
-              ext = ".yaml" if p == "Egern" else ".list"
-              for f in sorted(glob.glob(f"{p}/*{ext}")):
+              for f in sorted(glob.glob(f"{p}/*")):
                   cur = entry_count(f)
                   prev = prev_count(f)
                   deltas.write(f"{p}\t{os.path.basename(f)}\t"
@@ -1000,7 +1032,7 @@ jobs:
                   elif drop > 0.05:
                       print(f"::warning:: {f}: 条目数 {expected} → {cur}（-{drop * 100:.1f}%）")
               # 合计口径同理：把上一版的重复数从基准里扣掉（豁免文件已整体排除）
-              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*{ext}")
+              prev_total -= sum(prev_duplicates(f) for f in glob.glob(f"{p}/*")
                                if f not in exempt_paths)
               if prev_total and cur_total < prev_total * 0.95:
                   drop = (prev_total - cur_total) / prev_total

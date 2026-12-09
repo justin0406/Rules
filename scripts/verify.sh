@@ -130,7 +130,10 @@ with open(out, "w", encoding="utf-8") as f:
         m = re.search(r"^        run: \|\n((?:          .*\n|\n)*)", blk, re.M)
         if not m:
             continue
+        # CI 里每个 step 是独立 shell，起点都是工作区根；拼成单个脚本后
+        # 前面步骤的 `cd repo` 会泄漏，这里显式复位，否则后续步骤路径全错
         f.write(f"# ==== {name}\n")
+        f.write('cd "$(cd "$(dirname "$0")" && pwd)"\n')
         f.write("\n".join(l[10:] if l.startswith("          ") else l
                           for l in m.group(1).split("\n")))
         f.write("\n")
@@ -171,12 +174,12 @@ say "✅ 构建通过（${ELAPSED}s）"
 
 # ── 3. 产物变更统计 ───────────────────────────────────────────────────────
 step "3/3  产物变更（= 推送后 CI 会提交的内容）"
-CHANGED=$(git -C "$COPY" status --porcelain -- Surge Loon QuantumultX mihomo Egern .github/upstream-cache | wc -l | tr -d ' ')
+CHANGED=$(git -C "$COPY" status --porcelain -- Surge Loon QuantumultX mihomo Egern singbox providers .github/upstream-cache | wc -l | tr -d ' ')
 if [[ "$CHANGED" == "0" ]]; then
   say "0 个文件 —— 产物与当前提交完全一致，推送后不会产生新提交"
 else
   say "$CHANGED 个文件有变化："
-  git -C "$COPY" status --porcelain -- Surge Loon QuantumultX mihomo Egern .github/upstream-cache \
+  git -C "$COPY" status --porcelain -- Surge Loon QuantumultX mihomo Egern singbox providers .github/upstream-cache \
     | sed 's/^/    /' | head -30
   if [[ "$CHANGED" -gt 30 ]]; then
     say "    …（共 $CHANGED 个）"
@@ -187,10 +190,12 @@ else
     | grep -E '^\| (AI|AppleCN|AppleProxy|CDN|CN|ChinaIP|Direct|GFW|Speedtest|TG) ' \
     | sed 's/^/    /' || true
 fi
-grep -q '::warning::' "$LOG" && {
+# 只认上游降级那一条：Lint 自己也会打 ::warning::（单标签后缀、一次性豁免），
+# 把它们算成「上游不可用」会让人白查一遍
+if grep -q '个上游源不可用' "$LOG"; then
   say ""
-  say "⚠️  构建过程中有降级告警（上游不可用，已沿用快照），详见上面输出"
-}
+  say "⚠️  有上游源不可用，已沿用历史快照（详见上面输出）"
+fi
 
 hr
 say "结论：lint 与构建均通过。"
