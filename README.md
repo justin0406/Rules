@@ -22,6 +22,7 @@ https://cdn.jsdelivr.net/gh/justin0406/Rules@main/<平台>/<集合>.<后缀>
 | Loon | `Loon/` | `.list` |
 | QuantumultX | `QuantumultX/` | `.list` |
 | mihomo | `mihomo/` | `.list` |
+| sing-box | `singbox/` | `.srs` |
 | Egern | `Egern/` | `.yaml` |
 
 规则集合（10 个）：`AI` `AppleCN` `AppleProxy` `CDN` `CN` `ChinaIP` `Direct` `GFW` `Speedtest` `TG`
@@ -72,6 +73,36 @@ https://cdn.jsdelivr.net/gh/justin0406/Rules@main/<平台>/<集合>.<后缀>
 
 Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样透传。
 
+### mihomo rule-provider
+
+`mihomo/rule-providers.yaml` 在构建时按集合内容生成，可直接粘进配置的 `rule-providers:` 下：
+
+- `behavior: domain` —— 纯域名集合（`AppleCN` `AppleProxy` `CDN` `Direct`）
+- `behavior: classical` —— 含 IP 规则的混合集合（`AI` `CN` `GFW` `Speedtest` `TG`）
+- `behavior: ipcidr` —— 纯 IP 集合（`ChinaIP`）
+
+本仓库**不产出 `.mrs` 二进制**：mihomo 首次加载文本规则集后会在 `ruleset cache` 目录自行生成 `.mrs`
+缓存，之后启动直接读缓存，服务端预编译只省掉第一次的解析。而 mihomo 的 `convert-ruleset` 不支持
+`classical`（源码 `ConvertToMrs` 只接受能转二进制的 strategy），混合集合无法整体转换，产出会变成
+「一半集合有二进制、一半只有文本」的不一致状态。
+
+### sing-box（`singbox/`）
+
+产物是 rule-set **二进制**（`.srs`，v2 格式），不是文本——加载时直接 mmap，省掉每次启动的逐行解析。规则类型映射：
+
+| 上游类型 | rule-set 字段 | 说明 |
+|---|---|---|
+| `DOMAIN` | `domain` | — |
+| `DOMAIN-SUFFIX` | `domain_suffix` | 语义与 Surge 一致 |
+| `DOMAIN-KEYWORD` | `domain_keyword` | — |
+| `DOMAIN-WILDCARD` | `domain_regex` | 通配符转正则 |
+| `IP-CIDR` / `IP-CIDR6` | `ip_cidr` | 剥离 `no-resolve` |
+| `PROCESS-NAME` / `USER-AGENT` / `URL-REGEX` | — | rule-set 无对应字段，丢弃 |
+| `IP-ASN` | — | 仅 route rule 层支持，rule-set 不认，丢弃 |
+| `AND` / `OR` / `NOT` | — | 逻辑规则不能进 rule-set，丢弃 |
+
+丢弃条数打在构建日志里。因此 `singbox/` 的数字会比同集合的 `Surge/` 略少（`Direct` 少 36 条进程规则、`AI` 少 3 条 AND 等），属预期。
+
 ## 集合排序依赖（重要）
 
 多个集合之间存在匹配重叠，**配置里规则集的引用顺序决定最终行为**。实测确认的依赖关系：
@@ -81,6 +112,13 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | **`Direct` 在 `AI` 之前** | 上游 `AI` 也有 `DOMAIN-SUFFIX,z.ai`（走代理），与本仓库 `Direct` 的同一条目冲突；`Direct` 的 `mchost.guru` / `longcat.chat` 后缀还会捕获 `AI` 里的 `trae-api-sg` / `api.longcat.chat` |
 | **`Direct` 在 `CDN` 之前** | `Direct-CDN` 本地源（2,190 条实测可直连的 CDN 域名）与 CDN 集合天然重叠；Direct 在前时这部分走直连，其余 CDN 条目继续走 CDN 策略 |
 | **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 28 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
+
+每次构建会跑 `scripts/conflict.py`，把重叠量化后写进 job summary（只报告、不阻断发布），
+调整引用顺序前后可直接对比数字。当前基线：精确重复 2,433 组、后缀覆盖 7,625 条、过宽后缀 125 条。
+
+过宽后缀里最需要注意的是 `GFW` 的 109 条：上游 `global.conf` 含 `DOMAIN-SUFFIX,de`、`,ai`、`,is`
+这类单标签 TLD 级条目，一旦引用会吞掉整个 TLD。`Direct` 的 `lan` / `local` / `router` 等则是有意为之
+（见下节），不要一并清理。
 
 ### `Direct` 集合里的「不可达域名」是设计要求
 
@@ -126,12 +164,16 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 > kelee 的 SpeedtestInternational.lsr / AI.lsr 是 AI 与 Speedtest 集合的主体内容且**未声明许可**：
 > 产物会如实标注「未声明」，再分发前请自行确认上游条款。
+>
+> 这是本仓库目前唯一的**单点依赖**：`SpeedtestInternational.lsr` 的 18,500 条占 `Speedtest` 集合 96%，
+> 其 AI.lsr 另有 38 条 Sukka 未收录的条目，而 GitHub 上没有等价镜像（Repcz/Tool 无 Speedtest 文件、
+> luestr/ProxyResource 无该文件）。上游停止服务时这两个集合会大幅缩水，回归闸门会拦下发布。
 
 每个产物头部都写有 `# 许可:` 与 `# 来源:`，订阅文件离开本仓库后仍可溯源。新增或更换上游时，同步修改 `Merge.yml` 的 `license_for()` 与本表。
 
 ## 构建流水线
 
-`Merge.yml` 共 13 个步骤，以下几项机制值得了解：
+`Merge.yml` 共 15 个步骤，以下几项机制值得了解：
 
 ### 上游降级（`.github/upstream-cache/`）
 

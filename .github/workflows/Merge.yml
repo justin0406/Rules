@@ -440,7 +440,7 @@ jobs:
       - name: Init platform directories
         run: |
           set -euo pipefail
-          PLATFORMS="Surge Loon QuantumultX mihomo Egern"
+          PLATFORMS="Surge Loon QuantumultX mihomo Egern singbox"
           for p in $PLATFORMS; do
             rm -rf "repo/$p"
             mkdir -p "repo/$p"
@@ -491,6 +491,67 @@ jobs:
 
             add_header "$out" "$fname" "$WORK/$fname.meta"
           done
+
+          # rule-provider 模板：behavior 由集合内容判定，省掉用户自己数 IP 行。
+          # 判据用 repo/Ruleset（归一化后的原始形态），此时各平台产物尚未生成。
+          {
+            echo '# 由构建自动生成，勿手改（下次构建会覆盖）。'
+            echo '# behavior 判定：纯域名 -> domain；纯 IP -> ipcidr；两者都有 -> classical。'
+            echo '# 用法：把需要的条目粘进 mihomo 配置的 rule-providers: 下。'
+            echo 'rule-providers:'
+            for file in repo/Ruleset/*.list; do
+              fname=$(basename "$file" .list)
+              total=$(grep -cvE '^[[:space:]]*(#|$)' "$file" || true)
+              ip=$(grep -cE '^(IP-CIDR|IP-CIDR6|IP-ASN|GEOIP),' "$file" || true)
+              # 90% 阈值：「纯 IP」集合里混入个别域名（如 skk 的水印条目）不应改判 classical
+              if [ "$ip" -eq 0 ]; then
+                behavior=domain
+              elif [ "$ip" -ge $(( total * 9 / 10 )) ]; then
+                behavior=ipcidr
+              else
+                behavior=classical
+              fi
+              printf '  %s:\n    type: http\n    behavior: %s\n    format: text\n    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/%s.list"\n    path: ./ruleset/%s.list\n    interval: 86400\n' \
+                "$fname" "$behavior" "$fname" "$fname"
+            done
+          } > repo/mihomo/rule-providers.yaml
+
+      # =========================================================================
+      # Step 5.5: sing-box
+      #
+      # 产物是 rule-set 二进制（.srs）：启动时直接 mmap，省掉每次解析文本。
+      # 能力差异（依据 https://sing-box.sagernet.org/configuration/rule-set/）：
+      #   * rule-set 只认 domain / domain_suffix / domain_keyword / domain_regex /
+      #     ip_cidr 等字段，没有进程名与 UA                  -> 丢弃
+      #   * ip_asn 只在 route rule 层存在，rule-set 不认      -> 丢弃
+      #   * AND/OR/NOT 逻辑规则不能进 rule-set                -> 丢弃
+      # 丢弃条数打在日志里，方便核对产出规模是否异常。
+      # =========================================================================
+      - name: Platform - sing-box
+        run: |
+          set -euo pipefail
+          WORK="${RUNNER_TEMP:-/tmp}/dl"
+          SINGBOX_VERSION=1.14.8
+          TOOL="$WORK/sing-box"
+
+          if [ ! -x "$TOOL" ]; then
+            mkdir -p "$WORK"
+            curl -fsSL --retry 3 -o "$WORK/sing-box.tar.gz" \
+              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz"
+            tar xzf "$WORK/sing-box.tar.gz" -C "$WORK"
+            install -m 0755 "$WORK/sing-box-${SINGBOX_VERSION}-linux-amd64/sing-box" "$TOOL"
+          fi
+          "$TOOL" version
+
+          rm -rf repo/singbox && mkdir -p repo/singbox
+          python3 repo/scripts/gen_singbox.py repo/Ruleset repo/singbox
+
+          for j in repo/singbox/*.json; do
+            [ -f "$j" ] || continue
+            "$TOOL" rule-set compile "$j" -o "${j%.json}.srs"
+          done
+          rm -f repo/singbox/*.json
+          ls -lh repo/singbox
 
       # =========================================================================
       # Step 6: Egern
@@ -704,13 +765,15 @@ jobs:
 
           errs = []
           platforms = ["Surge", "Loon", "QuantumultX", "mihomo", "Egern"]
+          # 二进制产物（sing-box rule-set）：不能按行解析，只校验魔数与存在性
+          binary_platforms = ["singbox"]
           domain_types = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
                           "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD"}
           ip_types = {"IP-CIDR", "IP-CIDR6", "IP6-CIDR", "IP-ASN", "GEOIP"}
           bad_domain = re.compile(r"[^A-Za-z0-9._\-]")
           bad_wildcard = re.compile(r"[^A-Za-z0-9._\-\*\?]")
 
-          for p in platforms:
+          for p in platforms + binary_platforms:
               if not glob.glob(f"{p}/*"):
                   errs.append(f"{p}/ 为空或不存在")
 
@@ -787,6 +850,16 @@ jobs:
                       body += 1
               if declared is not None and declared != body:
                   errs.append(f"{f}: 头部计数 {declared} 与实际 {body} 不一致")
+
+          # sing-box rule-set 魔数：SRS + uint8 version + uint32 rule count
+          for f in sorted(glob.glob("singbox/*.srs")):
+              size = os.path.getsize(f)
+              with open(f, "rb") as fh:
+                  magic = fh.read(3)
+              if magic != b"SRS":
+                  errs.append(f"{f}: 不是 sing-box rule-set（魔数 {magic!r}）")
+              elif size < 16:
+                  errs.append(f"{f}: 体积异常（{size} B）")
 
           for p in platforms:
               for f in glob.glob(f"{p}/*"):
@@ -933,8 +1006,8 @@ jobs:
           # 每个集合都必须在每个平台产出 —— 少生成一个平台很难被逐行校验发现
           expected = ["AI", "AppleCN", "AppleProxy", "CDN", "CN", "ChinaIP",
                       "Direct", "GFW", "Speedtest", "TG"]
-          for p in platforms:
-              ext = "yaml" if p == "Egern" else "list"
+          for p in platforms + binary_platforms:
+              ext = "yaml" if p == "Egern" else ("srs" if p == "singbox" else "list")
               for name in expected:
                   if not os.path.exists(f"{p}/{name}.{ext}"):
                       errs.append(f"{p}/{name}.{ext} 缺失")
@@ -948,6 +1021,23 @@ jobs:
           for p in platforms:
               print(f"  {p}: {len(glob.glob(p + '/*'))} 个文件")
           PY
+
+      # =========================================================================
+      # Step 10.5: 跨集合重叠分析（只报告，不影响构建）
+      #
+      # 集合之间天然重叠，引用顺序决定最终行为（README「集合排序依赖」）。
+      # 这里把重叠量化写进 step summary，顺序调整前后可直接对比数字。
+      # 退出码恒 0 —— 报告不是闸门，真正的闸门是上一步 Lint。
+      # =========================================================================
+      - name: Cross-collection overlap report
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          if [ -x /usr/bin/python3 ] || command -v python3 >/dev/null 2>&1; then
+            python3 repo/scripts/conflict.py --markdown repo/Surge/*.list >> "$GITHUB_STEP_SUMMARY" || true
+          else
+            echo "::warning::python3 不可用，跳过重叠分析"
+          fi
 
       # =========================================================================
       # Step 11: 提交并推送
