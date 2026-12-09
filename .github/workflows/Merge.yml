@@ -2,8 +2,9 @@
 # 规则集自动构建工作流（多平台适配版）
 # 每天 0:05 和 12:05 (UTC) 自动运行，从上游源下载规则并转换为多平台格式
 #
-# 产出平台：Surge / Loon / QuantumultX / mihomo / Egern
+# 产出平台：Surge / Loon / QuantumultX / mihomo / sing-box / Egern
 #           （Shadowrocket、Stash 已分别于 2026-10-28 移除，不再产出）
+#           sing-box 产二进制 .srs（2026-12 新增），mihomo 附带 rule-providers.yaml
 #
 # 维护提示：
 #   * 新增/删除平台：改 Step 4「初始化平台目录」与对应的 Platform 步骤
