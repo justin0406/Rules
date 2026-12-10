@@ -15,8 +15,8 @@
 # firebaseapp.com。这类域名任何人可部署内容,可用性不受后缀控制,双轮实测
 # 只覆盖当时访问到的单个页面,不能外推到整个后缀;且它们同时被 CDN/GFW
 # 集合收录(主张相反),留着会让最终行为取决于引用顺序。剔除后仍留在 CDN
-# 集合,不会丢失规则。同类未处理的 now.sh / onrender.com / codeberg.page
-# 待定。
+# 集合,不会丢失规则。同批再剔除 now.sh / onrender.com / codeberg.page
+# (同为共享托管域,均已在 CDN 集合内)。
 #
 # 用法:Direct 集合需排在 CDN 之前,这些域名才会命中直连;
 # CDN 集合其余条目(被墙/污染的约 1/3)继续按你配置里 CDN 的策略走。
@@ -1577,7 +1577,6 @@ DOMAIN-SUFFIX,cloudflare.ltd
 DOMAIN-SUFFIX,cloudflarestatus.com
 DOMAIN-SUFFIX,cloudflarestream.com
 DOMAIN-SUFFIX,cloudimg.io
-DOMAIN-SUFFIX,codeberg.page
 DOMAIN-SUFFIX,content-storage-upload.googleapis.com
 DOMAIN-SUFFIX,contenthub.allstate.com
 DOMAIN-SUFFIX,crash-reports.browser.yandex.net
@@ -1662,10 +1661,8 @@ DOMAIN-SUFFIX,nextui.org
 DOMAIN-SUFFIX,nitrocdn.com
 DOMAIN-SUFFIX,nodecdn.net
 DOMAIN-SUFFIX,notify.bugsnag.com
-DOMAIN-SUFFIX,now.sh
 DOMAIN-SUFFIX,npmfs.com
 DOMAIN-SUFFIX,onelink-edge.com
-DOMAIN-SUFFIX,onrender.com
 DOMAIN-SUFFIX,operacdn.com
 DOMAIN-SUFFIX,parastorage.com
 DOMAIN-SUFFIX,parceljs.org
