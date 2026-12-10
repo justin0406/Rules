@@ -11,6 +11,13 @@
 # 新增 448 条新晋双轮确认的可直连域名。另有 87 条变慢但可达(1.5~3.5s,
 # 有 HTTP 响应)与 363 条抖动,均保留——变慢省代理带宽仍优于走代理。
 #
+# 2026-12-10 剔除 4 条共享托管域:pages.dev / netlify.app / web.app /
+# firebaseapp.com。这类域名任何人可部署内容,可用性不受后缀控制,双轮实测
+# 只覆盖当时访问到的单个页面,不能外推到整个后缀;且它们同时被 CDN/GFW
+# 集合收录(主张相反),留着会让最终行为取决于引用顺序。剔除后仍留在 CDN
+# 集合,不会丢失规则。同类未处理的 now.sh / onrender.com / codeberg.page
+# 待定。
+#
 # 用法:Direct 集合需排在 CDN 之前,这些域名才会命中直连;
 # CDN 集合其余条目(被墙/污染的约 1/3)继续按你配置里 CDN 的策略走。
 # 实测数据会过期:CDN 域名的可达性随上游/网络环境变化,建议每隔
@@ -1595,7 +1602,6 @@ DOMAIN-SUFFIX,fbcdn.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,featureassets.org
-DOMAIN-SUFFIX,firebaseapp.com
 DOMAIN-SUFFIX,firefoxusercontent.com
 DOMAIN-SUFFIX,flagcdn.com
 DOMAIN-SUFFIX,fncstatic.com
@@ -1652,7 +1658,6 @@ DOMAIN-SUFFIX,mobilius.top
 DOMAIN-SUFFIX,mycdn.me
 DOMAIN-SUFFIX,navismithapis-cdn.com
 DOMAIN-SUFFIX,nc-img.com
-DOMAIN-SUFFIX,netlify.app
 DOMAIN-SUFFIX,nextui.org
 DOMAIN-SUFFIX,nitrocdn.com
 DOMAIN-SUFFIX,nodecdn.net
@@ -1662,7 +1667,6 @@ DOMAIN-SUFFIX,npmfs.com
 DOMAIN-SUFFIX,onelink-edge.com
 DOMAIN-SUFFIX,onrender.com
 DOMAIN-SUFFIX,operacdn.com
-DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,parastorage.com
 DOMAIN-SUFFIX,parceljs.org
 DOMAIN-SUFFIX,pastebin.com
@@ -1747,7 +1751,6 @@ DOMAIN-SUFFIX,vusercontent.net
 DOMAIN-SUFFIX,w-credentialless-staticblitz.com
 DOMAIN-SUFFIX,w3s.link
 DOMAIN-SUFFIX,watchlycdn.com
-DOMAIN-SUFFIX,web.app
 DOMAIN-SUFFIX,widen.net
 DOMAIN-SUFFIX,wikia.nocookie.net
 DOMAIN-SUFFIX,wixmp.com
