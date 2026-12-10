@@ -1,5 +1,5 @@
 # 规则名称: Direct
-# 规则统计: 2430
+# 规则统计: 2426
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/direct.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2052,7 +2052,6 @@ DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,featureassets.org
 DOMAIN-SUFFIX,filelist.io
-DOMAIN-SUFFIX,firebaseapp.com
 DOMAIN-SUFFIX,firefoxusercontent.com
 DOMAIN-SUFFIX,fivetiu.com
 DOMAIN-SUFFIX,flagcdn.com
@@ -2187,7 +2186,6 @@ DOMAIN-SUFFIX,navismithapis-cdn.com
 DOMAIN-SUFFIX,nc-img.com
 DOMAIN-SUFFIX,ncore.cc
 DOMAIN-SUFFIX,nebulance.io
-DOMAIN-SUFFIX,netlify.app
 DOMAIN-SUFFIX,nextui.org
 DOMAIN-SUFFIX,nicept.net
 DOMAIN-SUFFIX,nitrocdn.com
@@ -2211,7 +2209,6 @@ DOMAIN-SUFFIX,orpheus.network
 DOMAIN-SUFFIX,osapublishing.org
 DOMAIN-SUFFIX,oup.com
 DOMAIN-SUFFIX,ourbits.club
-DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,parastorage.com
 DOMAIN-SUFFIX,parceljs.org
 DOMAIN-SUFFIX,passthepopcorn.me
@@ -2365,7 +2362,6 @@ DOMAIN-SUFFIX,vusercontent.net
 DOMAIN-SUFFIX,w-credentialless-staticblitz.com
 DOMAIN-SUFFIX,w3s.link
 DOMAIN-SUFFIX,watchlycdn.com
-DOMAIN-SUFFIX,web.app
 DOMAIN-SUFFIX,webofscience.com
 DOMAIN-SUFFIX,widen.net
 DOMAIN-SUFFIX,wikia.nocookie.net

@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19354
+# 规则统计: 19365
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -860,6 +860,7 @@ domain_set:
   - 'fdt.gmdp.net.id'
   - 'ferreiropolis.centralnetfibra2.com.br'
   - 'fesst.iam.ma'
+  - 'fetcy1.seed.net.tw'
   - 'fetdl2.seed.net.tw'
   - 'fetkt1.seed.net.tw'
   - 'fetml1.seed.net.tw'
@@ -2197,6 +2198,7 @@ domain_set:
   - 'ookla-ks.mercuryfiber.com'
   - 'ookla-kul-fe81a950.malaysiawest.cloudapp.azure.com'
   - 'ookla-lax.extentit.com'
+  - 'ookla-lhr.as36231.net'
   - 'ookla-llw.inq.mw'
   - 'ookla-lmg.gmdp.net.id'
   - 'ookla-lol01.movistar.pe'
@@ -16702,7 +16704,9 @@ domain_set:
   - 'st04.mynet.it'
   - 'st05.speedtest.techminds.ca'
   - 'st06.mynet.it'
+  - 'st06.speedtest.techminds.ca'
   - 'st07.speedtest.techminds.ca'
+  - 'st08.speedtest.techminds.ca'
   - 'st09.speedtest.techminds.ca'
   - 'st1-lax.panaops.com'
   - 'st1-plc.interfacenet.net.br'
@@ -16713,6 +16717,7 @@ domain_set:
   - 'st1.almasoomisp.com'
   - 'st1.anonet.in'
   - 'st1.barquisimeto.intercomservicios.com'
+  - 'st1.cfhcable.net'
   - 'st1.connetta.it'
   - 'st1.datagram.sk'
   - 'st1.digitalglobe.it'
@@ -16745,12 +16750,14 @@ domain_set:
   - 'st1.wcta.net'
   - 'st1.worldfibernet.com'
   - 'st10.sblinknetwork.com'
+  - 'st11.speedtest.techminds.ca'
   - 'st12.speedtest.techminds.ca'
   - 'st12.wicloud.pk'
   - 'st13.speedtest.techminds.ca'
   - 'st14.speedtest.techminds.ca'
   - 'st15.speedtest.techminds.ca'
   - 'st17.speedtest.techminds.ca'
+  - 'st18.speedtest.techminds.ca'
   - 'st1alguazas.borecom.com'
   - 'st2-lax.panaops.com'
   - 'st2-msn.5nines.com'
@@ -16776,6 +16783,9 @@ domain_set:
   - 'st20.netspeed.tr'
   - 'st22.speedtest.techminds.ca'
   - 'st24.speedtest.techminds.ca'
+  - 'st26.speedtest.techminds.ca'
+  - 'st27.speedtest.techminds.ca'
+  - 'st28.speedtest.techminds.ca'
   - 'st2a.les.net'
   - 'st3.admmax.com'
   - 'st3.fastnetwork.com.pk'
@@ -16790,6 +16800,7 @@ domain_set:
   - 'st3.utelecom.com.ua'
   - 'st3.vtx1.net'
   - 'st3.wificanarias.com'
+  - 'st31.speedtest.techminds.ca'
   - 'st32.speedtest.techminds.ca'
   - 'st33.speedtest.techminds.ca'
   - 'st34ata.netspeed.tr'

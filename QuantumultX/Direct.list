@@ -1,5 +1,5 @@
 # 规则名称: Direct
-# 规则统计: 2395
+# 规则统计: 2391
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/direct.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2052,7 +2052,6 @@ HOST-SUFFIX,fbcdn.net,Direct
 HOST-SUFFIX,fbsbx.com,Direct
 HOST-SUFFIX,featureassets.org,Direct
 HOST-SUFFIX,filelist.io,Direct
-HOST-SUFFIX,firebaseapp.com,Direct
 HOST-SUFFIX,firefoxusercontent.com,Direct
 HOST-SUFFIX,fivetiu.com,Direct
 HOST-SUFFIX,flagcdn.com,Direct
@@ -2187,7 +2186,6 @@ HOST-SUFFIX,navismithapis-cdn.com,Direct
 HOST-SUFFIX,nc-img.com,Direct
 HOST-SUFFIX,ncore.cc,Direct
 HOST-SUFFIX,nebulance.io,Direct
-HOST-SUFFIX,netlify.app,Direct
 HOST-SUFFIX,nextui.org,Direct
 HOST-SUFFIX,nicept.net,Direct
 HOST-SUFFIX,nitrocdn.com,Direct
@@ -2211,7 +2209,6 @@ HOST-SUFFIX,orpheus.network,Direct
 HOST-SUFFIX,osapublishing.org,Direct
 HOST-SUFFIX,oup.com,Direct
 HOST-SUFFIX,ourbits.club,Direct
-HOST-SUFFIX,pages.dev,Direct
 HOST-SUFFIX,parastorage.com,Direct
 HOST-SUFFIX,parceljs.org,Direct
 HOST-SUFFIX,passthepopcorn.me,Direct
@@ -2365,7 +2362,6 @@ HOST-SUFFIX,vusercontent.net,Direct
 HOST-SUFFIX,w-credentialless-staticblitz.com,Direct
 HOST-SUFFIX,w3s.link,Direct
 HOST-SUFFIX,watchlycdn.com,Direct
-HOST-SUFFIX,web.app,Direct
 HOST-SUFFIX,webofscience.com,Direct
 HOST-SUFFIX,widen.net,Direct
 HOST-SUFFIX,wikia.nocookie.net,Direct

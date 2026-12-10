@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19354
+# 规则统计: 19365
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -858,6 +858,7 @@ HOST,fd.sunet.se,Speedtest
 HOST,fdt.gmdp.net.id,Speedtest
 HOST,ferreiropolis.centralnetfibra2.com.br,Speedtest
 HOST,fesst.iam.ma,Speedtest
+HOST,fetcy1.seed.net.tw,Speedtest
 HOST,fetdl2.seed.net.tw,Speedtest
 HOST,fetkt1.seed.net.tw,Speedtest
 HOST,fetml1.seed.net.tw,Speedtest
@@ -2195,6 +2196,7 @@ HOST,ookla-jombang.gmdp.net.id,Speedtest
 HOST,ookla-ks.mercuryfiber.com,Speedtest
 HOST,ookla-kul-fe81a950.malaysiawest.cloudapp.azure.com,Speedtest
 HOST,ookla-lax.extentit.com,Speedtest
+HOST,ookla-lhr.as36231.net,Speedtest
 HOST,ookla-llw.inq.mw,Speedtest
 HOST,ookla-lmg.gmdp.net.id,Speedtest
 HOST,ookla-lol01.movistar.pe,Speedtest
@@ -16700,7 +16702,9 @@ HOST,st04.mtnsat.net,Speedtest
 HOST,st04.mynet.it,Speedtest
 HOST,st05.speedtest.techminds.ca,Speedtest
 HOST,st06.mynet.it,Speedtest
+HOST,st06.speedtest.techminds.ca,Speedtest
 HOST,st07.speedtest.techminds.ca,Speedtest
+HOST,st08.speedtest.techminds.ca,Speedtest
 HOST,st09.speedtest.techminds.ca,Speedtest
 HOST,st1-lax.panaops.com,Speedtest
 HOST,st1-plc.interfacenet.net.br,Speedtest
@@ -16711,6 +16715,7 @@ HOST,st1.airwebinternet.com,Speedtest
 HOST,st1.almasoomisp.com,Speedtest
 HOST,st1.anonet.in,Speedtest
 HOST,st1.barquisimeto.intercomservicios.com,Speedtest
+HOST,st1.cfhcable.net,Speedtest
 HOST,st1.connetta.it,Speedtest
 HOST,st1.datagram.sk,Speedtest
 HOST,st1.digitalglobe.it,Speedtest
@@ -16743,12 +16748,14 @@ HOST,st1.vtx1.net,Speedtest
 HOST,st1.wcta.net,Speedtest
 HOST,st1.worldfibernet.com,Speedtest
 HOST,st10.sblinknetwork.com,Speedtest
+HOST,st11.speedtest.techminds.ca,Speedtest
 HOST,st12.speedtest.techminds.ca,Speedtest
 HOST,st12.wicloud.pk,Speedtest
 HOST,st13.speedtest.techminds.ca,Speedtest
 HOST,st14.speedtest.techminds.ca,Speedtest
 HOST,st15.speedtest.techminds.ca,Speedtest
 HOST,st17.speedtest.techminds.ca,Speedtest
+HOST,st18.speedtest.techminds.ca,Speedtest
 HOST,st1alguazas.borecom.com,Speedtest
 HOST,st2-lax.panaops.com,Speedtest
 HOST,st2-msn.5nines.com,Speedtest
@@ -16774,6 +16781,9 @@ HOST,st2.wificanarias.com,Speedtest
 HOST,st20.netspeed.tr,Speedtest
 HOST,st22.speedtest.techminds.ca,Speedtest
 HOST,st24.speedtest.techminds.ca,Speedtest
+HOST,st26.speedtest.techminds.ca,Speedtest
+HOST,st27.speedtest.techminds.ca,Speedtest
+HOST,st28.speedtest.techminds.ca,Speedtest
 HOST,st2a.les.net,Speedtest
 HOST,st3.admmax.com,Speedtest
 HOST,st3.fastnetwork.com.pk,Speedtest
@@ -16788,6 +16798,7 @@ HOST,st3.surajnetwork.com,Speedtest
 HOST,st3.utelecom.com.ua,Speedtest
 HOST,st3.vtx1.net,Speedtest
 HOST,st3.wificanarias.com,Speedtest
+HOST,st31.speedtest.techminds.ca,Speedtest
 HOST,st32.speedtest.techminds.ca,Speedtest
 HOST,st33.speedtest.techminds.ca,Speedtest
 HOST,st34ata.netspeed.tr,Speedtest
