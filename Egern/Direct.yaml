@@ -1,5 +1,5 @@
 # 规则名称: Direct
-# 规则统计: 2391
+# 规则统计: 2388
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/direct.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2007,7 +2007,6 @@ domain_suffix_set:
   - 'cloudflarestatus.com'
   - 'cloudflarestream.com'
   - 'cloudimg.io'
-  - 'codeberg.page'
   - 'collegeboard.org'
   - 'comicat.org'
   - 'concertos.live'
@@ -2194,7 +2193,6 @@ domain_suffix_set:
   - 'nodecdn.net'
   - 'nodejs.org'
   - 'notify.bugsnag.com'
-  - 'now.sh'
   - 'npmcdn.com'
   - 'npmfs.com'
   - 'npms.io'
@@ -2203,7 +2201,6 @@ domain_suffix_set:
   - 'oaistatic.com'
   - 'omnisnippet1.com'
   - 'onelink-edge.com'
-  - 'onrender.com'
   - 'open.cd'
   - 'operacdn.com'
   - 'oppaiti.me'

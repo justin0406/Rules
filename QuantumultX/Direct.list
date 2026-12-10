@@ -1,5 +1,5 @@
 # 规则名称: Direct
-# 规则统计: 2391
+# 规则统计: 2388
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/direct.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2005,7 +2005,6 @@ HOST-SUFFIX,cloudflare.ltd,Direct
 HOST-SUFFIX,cloudflarestatus.com,Direct
 HOST-SUFFIX,cloudflarestream.com,Direct
 HOST-SUFFIX,cloudimg.io,Direct
-HOST-SUFFIX,codeberg.page,Direct
 HOST-SUFFIX,collegeboard.org,Direct
 HOST-SUFFIX,comicat.org,Direct
 HOST-SUFFIX,concertos.live,Direct
@@ -2192,7 +2191,6 @@ HOST-SUFFIX,nitrocdn.com,Direct
 HOST-SUFFIX,nodecdn.net,Direct
 HOST-SUFFIX,nodejs.org,Direct
 HOST-SUFFIX,notify.bugsnag.com,Direct
-HOST-SUFFIX,now.sh,Direct
 HOST-SUFFIX,npmcdn.com,Direct
 HOST-SUFFIX,npmfs.com,Direct
 HOST-SUFFIX,npms.io,Direct
@@ -2201,7 +2199,6 @@ HOST-SUFFIX,nxedge.io,Direct
 HOST-SUFFIX,oaistatic.com,Direct
 HOST-SUFFIX,omnisnippet1.com,Direct
 HOST-SUFFIX,onelink-edge.com,Direct
-HOST-SUFFIX,onrender.com,Direct
 HOST-SUFFIX,open.cd,Direct
 HOST-SUFFIX,operacdn.com,Direct
 HOST-SUFFIX,oppaiti.me,Direct
