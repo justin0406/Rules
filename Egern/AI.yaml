@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 619
+# 规则统计: 621
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -554,6 +554,8 @@ domain_suffix_set:
   - 'q.eu-central-1.amazonaws.com'
   - 'q.us-east-1.amazonaws.com'
   - 'qoder.com'
+  - 'qwen.ai'
+  - 'qwenlm.ai'
   - 'recraft.ai'
   - 'repl.co'
   - 'repl.it'
