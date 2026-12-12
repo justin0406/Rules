@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19365
+# 规则统计: 19367
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -10503,6 +10503,7 @@ domain_set:
   - 'speedtest.lpinternet.com.br'
   - 'speedtest.lrecok.net'
   - 'speedtest.lrisp.com'
+  - 'speedtest.lsan.ca.ogital.ai'
   - 'speedtest.lsnetms.com.br'
   - 'speedtest.lsnetworks.net'
   - 'speedtest.lsvl.cooptel.ca'
@@ -16807,6 +16808,7 @@ domain_set:
   - 'st35.speedtest.techminds.ca'
   - 'st36.speedtest.techminds.ca'
   - 'st37.speedtest.techminds.ca'
+  - 'st38.speedtest.techminds.ca'
   - 'st4.fastnetwork.com.pk'
   - 'st4.jib.net.id'
   - 'st4.vtx1.net'

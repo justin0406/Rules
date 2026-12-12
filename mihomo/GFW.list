@@ -1,5 +1,5 @@
 # 规则名称: GFW
-# 规则统计: 8312
+# 规则统计: 8314
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/CC BY-SA 4.0/GPL-3.0
 # 来源:
 #   - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list (CC BY-SA 4.0)
@@ -1073,6 +1073,7 @@ DOMAIN-SUFFIX,businessweekly.com.tw
 DOMAIN-SUFFIX,busu.org
 DOMAIN-SUFFIX,busytrade.com
 DOMAIN-SUFFIX,buugaa.com
+DOMAIN-SUFFIX,buygpt.pro
 DOMAIN-SUFFIX,buzzhand.com
 DOMAIN-SUFFIX,buzzhand.net
 DOMAIN-SUFFIX,buzzorange.com
@@ -1515,6 +1516,7 @@ DOMAIN-SUFFIX,codeshare.io
 DOMAIN-SUFFIX,codeskulptor.org
 DOMAIN-SUFFIX,cofacts.tw
 DOMAIN-SUFFIX,coffeemanga.to
+DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,coin2co.in
 DOMAIN-SUFFIX,coinbase.com
 DOMAIN-SUFFIX,coinbene.com
