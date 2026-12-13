@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 621
+# 规则统计: 628
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -17,13 +17,17 @@ domain_set:
   - 'ai.developer.meta.com'
   - 'ai.google.dev'
   - 'ai.zenifra.com'
+  - 'aicode.clients.google.com'
+  - 'aicode.clients6.google.com'
   - 'aicode.googleapis.com'
   - 'aida.googleapis.com'
   - 'aiplatform.googleapis.com'
   - 'aisandbox-pa.googleapis.com'
   - 'aistudio.google.com'
   - 'aki.io'
+  - 'alkalicore-pa.clients.google.com'
   - 'alkalicore-pa.clients6.google.com'
+  - 'alkalimakersuite-pa.clients.google.com'
   - 'alkalimakersuite-pa.clients6.google.com'
   - 'anthropic-com.ghost.io'
   - 'anthropic.auth0.com'
@@ -32,6 +36,7 @@ domain_set:
   - 'antigravity-unleash.goog'
   - 'antigravity.google'
   - 'antigravity.googleapis.com'
+  - 'antigravity.static.usercontent.goog'
   - 'api-gateway.merge.dev'
   - 'api-gw.klok.ipaas.se'
   - 'api-sherlock.cloudferro.com'
@@ -282,6 +287,7 @@ domain_set:
   - 'trae-api-sg.mchost.guru'
   - 'turn.livekit.cloud'
   - 'vancine.com'
+  - 'webchannel-alkalimakersuite-pa.clients.google.com'
   - 'webchannel-alkalimakersuite-pa.clients6.google.com'
   - 'www.bing.com'
   - 'xpersona.co'
@@ -555,6 +561,7 @@ domain_suffix_set:
   - 'q.us-east-1.amazonaws.com'
   - 'qoder.com'
   - 'qwen.ai'
+  - 'qwen.com'
   - 'qwenlm.ai'
   - 'recraft.ai'
   - 'repl.co'

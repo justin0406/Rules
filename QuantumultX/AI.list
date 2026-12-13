@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 620
+# 规则统计: 627
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -15,13 +15,17 @@ HOST,ai-gateway.vercel.sh,AI
 HOST,ai.developer.meta.com,AI
 HOST,ai.google.dev,AI
 HOST,ai.zenifra.com,AI
+HOST,aicode.clients.google.com,AI
+HOST,aicode.clients6.google.com,AI
 HOST,aicode.googleapis.com,AI
 HOST,aida.googleapis.com,AI
 HOST,aiplatform.googleapis.com,AI
 HOST,aisandbox-pa.googleapis.com,AI
 HOST,aistudio.google.com,AI
 HOST,aki.io,AI
+HOST,alkalicore-pa.clients.google.com,AI
 HOST,alkalicore-pa.clients6.google.com,AI
+HOST,alkalimakersuite-pa.clients.google.com,AI
 HOST,alkalimakersuite-pa.clients6.google.com,AI
 HOST,anthropic-com.ghost.io,AI
 HOST,anthropic.auth0.com,AI
@@ -30,6 +34,7 @@ HOST,antigravity-pa.googleapis.com,AI
 HOST,antigravity-unleash.goog,AI
 HOST,antigravity.google,AI
 HOST,antigravity.googleapis.com,AI
+HOST,antigravity.static.usercontent.goog,AI
 HOST,api-gateway.merge.dev,AI
 HOST,api-gw.klok.ipaas.se,AI
 HOST,api-sherlock.cloudferro.com,AI
@@ -280,6 +285,7 @@ HOST,token-plan.ap-southeast-1.maas.aliyuncs.com,AI
 HOST,trae-api-sg.mchost.guru,AI
 HOST,turn.livekit.cloud,AI
 HOST,vancine.com,AI
+HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
 HOST,www.bing.com,AI
 HOST,xpersona.co,AI
@@ -552,6 +558,7 @@ HOST-SUFFIX,q.eu-central-1.amazonaws.com,AI
 HOST-SUFFIX,q.us-east-1.amazonaws.com,AI
 HOST-SUFFIX,qoder.com,AI
 HOST-SUFFIX,qwen.ai,AI
+HOST-SUFFIX,qwen.com,AI
 HOST-SUFFIX,qwenlm.ai,AI
 HOST-SUFFIX,recraft.ai,AI
 HOST-SUFFIX,repl.co,AI
