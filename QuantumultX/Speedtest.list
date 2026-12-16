@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19370
+# 规则统计: 19371
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -10881,6 +10881,7 @@ HOST,speedtest.mocinternet.net.br,Speedtest
 HOST,speedtest.modernainternet.com.br,Speedtest
 HOST,speedtest.mogilev.by,Speedtest
 HOST,speedtest.mojisantech.com,Speedtest
+HOST,speedtest.moklav.co.jp,Speedtest
 HOST,speedtest.moklav.com,Speedtest
 HOST,speedtest.moldtelecom.md,Speedtest
 HOST,speedtest.montana.edu,Speedtest
