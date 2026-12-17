@@ -1,5 +1,5 @@
 # 规则名称: AppleCN
-# 规则统计: 285
+# 规则统计: 284
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/MIT/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/update-domain.list (MIT)
@@ -11,7 +11,6 @@
 #   - local:sources/AppleCN.list (本仓库 (AGPL-3.0))
 
 domain_set:
-  - '7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
   - 'account.apple.com'
   - 'albert.apple.com'
   - 'aod.itunes.apple.com'

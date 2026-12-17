@@ -1,12 +1,11 @@
 # 规则名称: TG
-# 规则统计: 34
+# 规则统计: 32
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/telegram.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://ruleset.skk.moe/List/ip/telegram.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://ruleset.skk.moe/List/ip/telegram_asn.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 
-HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,TG
 HOST-SUFFIX,cdn-telegram.org,TG
 HOST-SUFFIX,graph.org,TG
 HOST-SUFFIX,legra.ph,TG
@@ -31,8 +30,7 @@ IP-CIDR,91.108.56.0/22,TG
 IP-CIDR,91.108.8.0/21,TG
 IP-CIDR,95.161.64.0/20,TG
 IP6-CIDR,2001:67c:4e8::/48,TG
-IP6-CIDR,2001:b28:f23c::/48,TG
-IP6-CIDR,2001:b28:f23d::/48,TG
+IP6-CIDR,2001:b28:f23c::/47,TG
 IP6-CIDR,2001:b28:f23f::/48,TG
 IP6-CIDR,2a0a:f280::/32,TG
 IP-ASN,211157,TG

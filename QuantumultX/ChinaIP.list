@@ -1,12 +1,11 @@
 # 规则名称: ChinaIP
-# 规则统计: 5817
+# 规则统计: 5818
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0
 # 来源:
 #   - https://ruleset.skk.moe/List/ip/china_ip.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt (GPL-3.0)
 
-HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,ChinaIP
 IP-CIDR,1.1.8.0/24,ChinaIP
 IP-CIDR,1.116.0.0/15,ChinaIP
 IP-CIDR,1.119.0.0/17,ChinaIP
@@ -111,6 +110,7 @@ IP-CIDR,101.36.128.0/17,ChinaIP
 IP-CIDR,101.36.64.0/20,ChinaIP
 IP-CIDR,101.37.0.0/16,ChinaIP
 IP-CIDR,101.39.0.0/16,ChinaIP
+IP-CIDR,101.39.224.0/20,ChinaIP
 IP-CIDR,101.4.0.0/14,ChinaIP
 IP-CIDR,101.40.0.0/16,ChinaIP
 IP-CIDR,101.42.0.0/15,ChinaIP
@@ -150,6 +150,7 @@ IP-CIDR,101.96.142.0/23,ChinaIP
 IP-CIDR,101.96.144.0/20,ChinaIP
 IP-CIDR,101.96.192.0/18,ChinaIP
 IP-CIDR,102.141.200.0/24,ChinaIP
+IP-CIDR,102.220.89.0/24,ChinaIP
 IP-CIDR,102.220.90.0/24,ChinaIP
 IP-CIDR,103.1.168.0/22,ChinaIP
 IP-CIDR,103.1.20.0/22,ChinaIP

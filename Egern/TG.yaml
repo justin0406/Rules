@@ -1,5 +1,5 @@
 # 规则名称: TG
-# 规则统计: 34
+# 规则统计: 32
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/telegram.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -7,8 +7,6 @@
 #   - https://ruleset.skk.moe/List/ip/telegram_asn.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 
 no_resolve: true
-domain_set:
-  - '7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
 domain_suffix_set:
   - 'cdn-telegram.org'
   - 'graph.org'
@@ -36,8 +34,7 @@ ip_cidr_set:
   - '95.161.64.0/20'
 ip_cidr6_set:
   - '2001:67c:4e8::/48'
-  - '2001:b28:f23c::/48'
-  - '2001:b28:f23d::/48'
+  - '2001:b28:f23c::/47'
   - '2001:b28:f23f::/48'
   - '2a0a:f280::/32'
 asn_set:
