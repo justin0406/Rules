@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 628
+# 规则统计: 630
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -535,6 +535,7 @@ HOST-SUFFIX,openai.com.cdn.cloudflare.net,AI
 HOST-SUFFIX,openai.org,AI
 HOST-SUFFIX,openaiapi-site.azureedge.net,AI
 HOST-SUFFIX,openaicom.imgix.net,AI
+HOST-SUFFIX,openaifoundation.org,AI
 HOST-SUFFIX,openaimerge.com,AI
 HOST-SUFFIX,openart.ai,AI
 HOST-SUFFIX,openclaw.ai,AI
@@ -592,6 +593,7 @@ HOST-SUFFIX,suno.ai,AI
 HOST-SUFFIX,suno.com,AI
 HOST-SUFFIX,synthesia.io,AI
 HOST-SUFFIX,syntx.ai,AI
+HOST-SUFFIX,tabbit.ai,AI
 HOST-SUFFIX,tabnine.com,AI
 HOST-SUFFIX,talkai.info,AI
 HOST-SUFFIX,tapnow.ai,AI
