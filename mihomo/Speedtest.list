@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19371
+# 规则统计: 19374
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2651,6 +2651,7 @@ DOMAIN,ookla.s3c.bg
 DOMAIN,ookla.safawinet.com
 DOMAIN,ookla.saghysat.hu
 DOMAIN,ookla.saitelapp.ec
+DOMAIN,ookla.scaleblade.com
 DOMAIN,ookla.services.proxad.net
 DOMAIN,ookla.sgrslab.in
 DOMAIN,ookla.sh.com.tr
@@ -5578,6 +5579,7 @@ DOMAIN,speednet.novonet.com.br
 DOMAIN,speednet.udaanisp.com
 DOMAIN,speednetafo.com.br
 DOMAIN,speednetaps.brsserver.com.br
+DOMAIN,speednetbc.brsserver.com.br
 DOMAIN,speednetkhulna.online
 DOMAIN,speednetmakcaracas.yapagos.com
 DOMAIN,speednetsetup.ajustconsulting.com.br
@@ -12323,6 +12325,7 @@ DOMAIN,speedtest.seaside.ns.ca
 DOMAIN,speedtest.sebratel.net.br
 DOMAIN,speedtest.sectornet.com.ar
 DOMAIN,speedtest.securenetfiber.com
+DOMAIN,speedtest.securing365.com
 DOMAIN,speedtest.segva.charotarbroadband.in
 DOMAIN,speedtest.seitelbrs.com.br
 DOMAIN,speedtest.sejaleven.com
