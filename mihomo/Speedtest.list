@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19374
+# 规则统计: 19377
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -6756,6 +6756,7 @@ DOMAIN,speedtest-tsr.keralavisionisp.com
 DOMAIN,speedtest-tts.lmpl.net
 DOMAIN,speedtest-tty.glinkssolution.com.ph
 DOMAIN,speedtest-tuban.lhost.net.id
+DOMAIN,speedtest-tucson.ideatek.com
 DOMAIN,speedtest-tus-az.ngxnetworks.net
 DOMAIN,speedtest-tvm.keralavisionisp.com
 DOMAIN,speedtest-txg.infinirc.net
@@ -11122,6 +11123,7 @@ DOMAIN,speedtest.neonetfibra.com.br
 DOMAIN,speedtest.neotec-ec.com
 DOMAIN,speedtest.neotechprovedor.com.br
 DOMAIN,speedtest.neotelecom.kg
+DOMAIN,speedtest.nerdpol.online
 DOMAIN,speedtest.nesildc.com
 DOMAIN,speedtest.nesparc.com
 DOMAIN,speedtest.nessus.at
@@ -13827,6 +13829,7 @@ DOMAIN,speedtest.wifi4all.it
 DOMAIN,speedtest.wificonect.com.br
 DOMAIN,speedtest.wifigo.com.mx
 DOMAIN,speedtest.wifiguay.es
+DOMAIN,speedtest.wifiman.at
 DOMAIN,speedtest.wifimaxcolombia.com.co
 DOMAIN,speedtest.wifimaxnetwork.com
 DOMAIN,speedtest.wifinavas.es

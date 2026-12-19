@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19374
+# 规则统计: 19377
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -6756,6 +6756,7 @@ HOST,speedtest-tsr.keralavisionisp.com,Speedtest
 HOST,speedtest-tts.lmpl.net,Speedtest
 HOST,speedtest-tty.glinkssolution.com.ph,Speedtest
 HOST,speedtest-tuban.lhost.net.id,Speedtest
+HOST,speedtest-tucson.ideatek.com,Speedtest
 HOST,speedtest-tus-az.ngxnetworks.net,Speedtest
 HOST,speedtest-tvm.keralavisionisp.com,Speedtest
 HOST,speedtest-txg.infinirc.net,Speedtest
@@ -11122,6 +11123,7 @@ HOST,speedtest.neonetfibra.com.br,Speedtest
 HOST,speedtest.neotec-ec.com,Speedtest
 HOST,speedtest.neotechprovedor.com.br,Speedtest
 HOST,speedtest.neotelecom.kg,Speedtest
+HOST,speedtest.nerdpol.online,Speedtest
 HOST,speedtest.nesildc.com,Speedtest
 HOST,speedtest.nesparc.com,Speedtest
 HOST,speedtest.nessus.at,Speedtest
@@ -13827,6 +13829,7 @@ HOST,speedtest.wifi4all.it,Speedtest
 HOST,speedtest.wificonect.com.br,Speedtest
 HOST,speedtest.wifigo.com.mx,Speedtest
 HOST,speedtest.wifiguay.es,Speedtest
+HOST,speedtest.wifiman.at,Speedtest
 HOST,speedtest.wifimaxcolombia.com.co,Speedtest
 HOST,speedtest.wifimaxnetwork.com,Speedtest
 HOST,speedtest.wifinavas.es,Speedtest
