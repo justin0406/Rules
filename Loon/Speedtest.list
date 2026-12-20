@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19377
+# 规则统计: 19379
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -9619,6 +9619,7 @@ DOMAIN,speedtest.ilitha.com
 DOMAIN,speedtest.illatel.pe
 DOMAIN,speedtest.ilnet.com.br
 DOMAIN,speedtest.ilogfibra.com.br
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.ilumi.net.br
 DOMAIN,speedtest.image1tech.net
 DOMAIN,speedtest.imais.com.br
@@ -11428,6 +11429,7 @@ DOMAIN,speedtest.novanetsalitre.com.br
 DOMAIN,speedtest.novanetsp.com.br
 DOMAIN,speedtest.novateldigital.com
 DOMAIN,speedtest.novatelekom.com.tr
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.novelcomm.gr
 DOMAIN,speedtest.novi.uz.ua
 DOMAIN,speedtest.novia.co.ke
