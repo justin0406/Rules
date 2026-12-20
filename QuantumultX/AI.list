@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 629
+# 规则统计: 631
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -490,7 +490,9 @@ HOST-SUFFIX,llama.com,AI
 HOST-SUFFIX,llamameta.net,AI
 HOST-SUFFIX,lmarena.ai,AI
 HOST-SUFFIX,lmstudio.ai,AI
+HOST-SUFFIX,lovable.app,AI
 HOST-SUFFIX,lovable.dev,AI
+HOST-SUFFIX,lovableproject.com,AI
 HOST-SUFFIX,lovart.ai,AI
 HOST-SUFFIX,lpsnmedia.net,AI
 HOST-SUFFIX,lumalabs.ai,AI
