@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 634
+# 规则统计: 654
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -72,6 +72,7 @@ DOMAIN,api.inceptron.io
 DOMAIN,api.inco.ai
 DOMAIN,api.inference.crusoecloud.com
 DOMAIN,api.inference.wandb.ai
+DOMAIN,api.inferera.com
 DOMAIN,api.intelligence.io.solutions
 DOMAIN,api.iteracompute.com
 DOMAIN,api.jalapeno-cloud.ai
@@ -144,17 +145,22 @@ DOMAIN,assets.msn.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
 DOMAIN,bard.google.com
+DOMAIN,bing-shopping.microsoft-falcon.io
 DOMAIN,bridge.claudeusercontent.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,build.nvidia.com
 DOMAIN,cc.freemodel.dev
 DOMAIN,cdn.delta.dev
 DOMAIN,cdn.growthbook.io
 DOMAIN,cdn.usefathom.com
+DOMAIN,cdn.workos.com
+DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.mistral.ai
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,chatgpt.livekit.cloud
 DOMAIN,claude.site
+DOMAIN,client-api.arkoselabs.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloud-api.near.ai
 DOMAIN,cloud.zed.dev
@@ -165,6 +171,7 @@ DOMAIN,coding-intl.dashscope.aliyuncs.com
 DOMAIN,cognito-identity.us-east-1.amazonaws.com
 DOMAIN,console.mistral.ai
 DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-reports.github.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN,copilot-workspace.githubnext.com
@@ -178,10 +185,14 @@ DOMAIN,daoxe.com
 DOMAIN,dashscope-intl.aliyuncs.com
 DOMAIN,deepmind.com
 DOMAIN,deepmind.google
+DOMAIN,default.exp-tas.com
 DOMAIN,delta.zed.dev
 DOMAIN,developer.amd.com.cn
 DOMAIN,developer.meta.com
 DOMAIN,echo.tracerml.ai
+DOMAIN,edgeservices.bing.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,gateway.bingviz.microsoft.net
 DOMAIN,gateway.bingviz.microsoftapp.net
@@ -203,8 +214,8 @@ DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,hyper.charm.land
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
+DOMAIN,images.workoscdn.com
 DOMAIN,imagine.meta.com
-DOMAIN,in.appcenter.ms
 DOMAIN,infer.flow7.org
 DOMAIN,inference.baseten.co
 DOMAIN,inference.coralbricks.ai
@@ -216,6 +227,7 @@ DOMAIN,inference.poolside.ai
 DOMAIN,inference.tinfoil.sh
 DOMAIN,inference.us-west.modal.direct
 DOMAIN,integrate.api.nvidia.com
+DOMAIN,js.stripe.com
 DOMAIN,jules.google
 DOMAIN,jules.google.com
 DOMAIN,kenari.id
@@ -257,11 +269,18 @@ DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicom.imgix.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,openrouter.ai
+DOMAIN,origin-tracker.githubusercontent.com
 DOMAIN,pass.wafer.ai
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus.webpubsub.azure.com
+DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN,production-copilot-host-westus3.webpubsub.azure.com
+DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,q-developer-integration.us-east-1.api.aws
 DOMAIN,robinfrontend-pa.googleapis.com
@@ -269,10 +288,11 @@ DOMAIN,routellm.abacus.ai
 DOMAIN,router.huggingface.co
 DOMAIN,router.neosmith.ai
 DOMAIN,router.requesty.ai
-DOMAIN,self.events.data.microsoft.com
+DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,server.codeium.com
 DOMAIN,server.self-serve.windsurf.com
+DOMAIN,setup.workos.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
@@ -286,10 +306,12 @@ DOMAIN,turn.livekit.cloud
 DOMAIN,vancine.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,workos.imgix.net
 DOMAIN,www.bing.com
 DOMAIN,xpersona.co
 DOMAIN,zed-us-east-1-zed-production.c15t.dev
 DOMAIN,zenmux.ai
+DOMAIN-SUFFIX,302.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,agnes-ai.com
@@ -302,6 +324,7 @@ DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,aihubmix.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,algolia.net
@@ -316,7 +339,6 @@ DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,anythingllm.com
-DOMAIN-SUFFIX,api.microsoftapp.net
 DOMAIN-SUFFIX,api.revenuecat.com
 DOMAIN-SUFFIX,api.statsig.com
 DOMAIN-SUFFIX,apis.google.com
@@ -332,7 +354,6 @@ DOMAIN-SUFFIX,awsapps.com
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,bfl.ai
-DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
 DOMAIN-SUFFIX,bolt.new
 DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com
 DOMAIN-SUFFIX,byteoversea.com
@@ -409,7 +430,6 @@ DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,dola.com
 DOMAIN-SUFFIX,dreamgen.com
 DOMAIN-SUFFIX,duck.ai
-DOMAIN-SUFFIX,edgeservices.bing.com
 DOMAIN-SUFFIX,eigent.ai
 DOMAIN-SUFFIX,elevenlabs.com
 DOMAIN-SUFFIX,elevenlabs.io
@@ -475,6 +495,7 @@ DOMAIN-SUFFIX,kilo.ai
 DOMAIN-SUFFIX,kilo.codes
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
@@ -635,7 +656,6 @@ IP-CIDR,64.23.132.171/32,no-resolve
 IP-CIDR6,2604:F20::/32,no-resolve
 IP-CIDR6,2607:6bc0::/32,no-resolve
 IP-CIDR6,2607:6bc0::/48,no-resolve
-IP-ASN,14061,no-resolve
 IP-ASN,20473,no-resolve
 IP-ASN,399358,no-resolve
 IP-ASN,401518,no-resolve

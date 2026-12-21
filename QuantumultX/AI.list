@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 631
+# 规则统计: 651
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -72,6 +72,7 @@ HOST,api.inceptron.io,AI
 HOST,api.inco.ai,AI
 HOST,api.inference.crusoecloud.com,AI
 HOST,api.inference.wandb.ai,AI
+HOST,api.inferera.com,AI
 HOST,api.intelligence.io.solutions,AI
 HOST,api.iteracompute.com,AI
 HOST,api.jalapeno-cloud.ai,AI
@@ -144,17 +145,22 @@ HOST,assets.msn.com,AI
 HOST,aws-language-servers.us-east-1.amazonaws.com,AI
 HOST,aws-toolkit-language-servers.amazonaws.com,AI
 HOST,bard.google.com,AI
+HOST,bing-shopping.microsoft-falcon.io,AI
 HOST,bridge.claudeusercontent.com,AI
 HOST,browser-intake-datadoghq.com,AI
 HOST,browser-intake-us5-datadoghq.com,AI
+HOST,build.nvidia.com,AI
 HOST,cc.freemodel.dev,AI
 HOST,cdn.delta.dev,AI
 HOST,cdn.growthbook.io,AI
 HOST,cdn.usefathom.com,AI
+HOST,cdn.workos.com,AI
+HOST,challenges.cloudflare.com,AI
 HOST,chat.mistral.ai,AI
 HOST,chat.openai.com.cdn.cloudflare.net,AI
 HOST,chatgpt.livekit.cloud,AI
 HOST,claude.site,AI
+HOST,client-api.arkoselabs.com,AI
 HOST,client-telemetry.us-east-1.amazonaws.com,AI
 HOST,cloud-api.near.ai,AI
 HOST,cloud.zed.dev,AI
@@ -165,6 +171,7 @@ HOST,coding-intl.dashscope.aliyuncs.com,AI
 HOST,cognito-identity.us-east-1.amazonaws.com,AI
 HOST,console.mistral.ai,AI
 HOST,copilot-proxy.githubusercontent.com,AI
+HOST,copilot-reports.github.com,AI
 HOST,copilot-telemetry-service.githubusercontent.com,AI
 HOST,copilot-telemetry.githubusercontent.com,AI
 HOST,copilot-workspace.githubnext.com,AI
@@ -178,10 +185,14 @@ HOST,daoxe.com,AI
 HOST,dashscope-intl.aliyuncs.com,AI
 HOST,deepmind.com,AI
 HOST,deepmind.google,AI
+HOST,default.exp-tas.com,AI
 HOST,delta.zed.dev,AI
 HOST,developer.amd.com.cn,AI
 HOST,developer.meta.com,AI
 HOST,echo.tracerml.ai,AI
+HOST,edgeservices.bing.com,AI
+HOST,forwarder.workos.com,AI
+HOST,frontend-apps-multi-region.workos.com,AI
 HOST,gateway.ai.cloudflare.com,AI
 HOST,gateway.bingviz.microsoft.net,AI
 HOST,gateway.bingviz.microsoftapp.net,AI
@@ -203,8 +214,8 @@ HOST,http-intake.logs.us5.datadoghq.com,AI
 HOST,hyper.charm.land,AI
 HOST,idetoolkits-hostedfiles.amazonaws.com,AI
 HOST,idetoolkits.amazonwebservices.com,AI
+HOST,images.workoscdn.com,AI
 HOST,imagine.meta.com,AI
-HOST,in.appcenter.ms,AI
 HOST,infer.flow7.org,AI
 HOST,inference.baseten.co,AI
 HOST,inference.coralbricks.ai,AI
@@ -216,6 +227,7 @@ HOST,inference.poolside.ai,AI
 HOST,inference.tinfoil.sh,AI
 HOST,inference.us-west.modal.direct,AI
 HOST,integrate.api.nvidia.com,AI
+HOST,js.stripe.com,AI
 HOST,jules.google,AI
 HOST,jules.google.com,AI
 HOST,kenari.id,AI
@@ -257,11 +269,18 @@ HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,AI
 HOST,openaicom.imgix.net,AI
 HOST,openaicomproductionae4b.blob.core.windows.net,AI
 HOST,openrouter.ai,AI
+HOST,origin-tracker.githubusercontent.com,AI
 HOST,pass.wafer.ai,AI
 HOST,ppl-ai-file-upload.s3.amazonaws.com,AI
 HOST,pplx-res.cloudinary.com,AI
 HOST,proactivebackend-pa.googleapis.com,AI
+HOST,production-copilot-host-austriaeast.webpubsub.azure.com,AI
+HOST,production-copilot-host-centralus-02.webpubsub.azure.com,AI
+HOST,production-copilot-host-centralus.webpubsub.azure.com,AI
+HOST,production-copilot-host-eastasia.webpubsub.azure.com,AI
 HOST,production-copilot-host-westus.webpubsub.azure.com,AI
+HOST,production-copilot-host-westus3.webpubsub.azure.com,AI
+HOST,production-copilot-host.webpubsub.azure.com,AI
 HOST,production-openaicom-storage.azureedge.net,AI
 HOST,q-developer-integration.us-east-1.api.aws,AI
 HOST,robinfrontend-pa.googleapis.com,AI
@@ -269,10 +288,11 @@ HOST,routellm.abacus.ai,AI
 HOST,router.huggingface.co,AI
 HOST,router.neosmith.ai,AI
 HOST,router.requesty.ai,AI
-HOST,self.events.data.microsoft.com,AI
+HOST,rum.browser-intake-datadoghq.com,AI
 HOST,servd-anthropic-website.b-cdn.net,AI
 HOST,server.codeium.com,AI
 HOST,server.self-serve.windsurf.com,AI
+HOST,setup.workos.com,AI
 HOST,static.cloudflareinsights.com,AI
 HOST,storage.googleapis.com,AI
 HOST,sydney.bing.com,AI
@@ -286,10 +306,12 @@ HOST,turn.livekit.cloud,AI
 HOST,vancine.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
+HOST,workos.imgix.net,AI
 HOST,www.bing.com,AI
 HOST,xpersona.co,AI
 HOST,zed-us-east-1-zed-production.c15t.dev,AI
 HOST,zenmux.ai,AI
+HOST-SUFFIX,302.ai,AI
 HOST-SUFFIX,abtestvm-sg.bytedance.com,AI
 HOST-SUFFIX,agentclientprotocol.com,AI
 HOST-SUFFIX,agnes-ai.com,AI
@@ -302,6 +324,7 @@ HOST-SUFFIX,ai.studio,AI
 HOST-SUFFIX,aicode.googleapis.com,AI
 HOST-SUFFIX,aida.googleapis.com,AI
 HOST-SUFFIX,aidemos.meta.com,AI
+HOST-SUFFIX,aihubmix.com,AI
 HOST-SUFFIX,aisandbox-pa.googleapis.com,AI
 HOST-SUFFIX,aistudio.google.com,AI
 HOST-SUFFIX,algolia.net,AI
@@ -316,7 +339,6 @@ HOST-SUFFIX,antigravity.google,AI
 HOST-SUFFIX,antigravity.google.com,AI
 HOST-SUFFIX,antspace.dev,AI
 HOST-SUFFIX,anythingllm.com,AI
-HOST-SUFFIX,api.microsoftapp.net,AI
 HOST-SUFFIX,api.revenuecat.com,AI
 HOST-SUFFIX,api.statsig.com,AI
 HOST-SUFFIX,apis.google.com,AI
@@ -332,7 +354,6 @@ HOST-SUFFIX,awsapps.com,AI
 HOST-SUFFIX,awsstatic.com,AI
 HOST-SUFFIX,bard.google.com,AI
 HOST-SUFFIX,bfl.ai,AI
-HOST-SUFFIX,bing-shopping.microsoft-falcon.io,AI
 HOST-SUFFIX,bolt.new,AI
 HOST-SUFFIX,bytegate-sg.byteintlapi.com,AI
 HOST-SUFFIX,byteoversea.com,AI
@@ -409,7 +430,6 @@ HOST-SUFFIX,dify.ai,AI
 HOST-SUFFIX,dola.com,AI
 HOST-SUFFIX,dreamgen.com,AI
 HOST-SUFFIX,duck.ai,AI
-HOST-SUFFIX,edgeservices.bing.com,AI
 HOST-SUFFIX,eigent.ai,AI
 HOST-SUFFIX,elevenlabs.com,AI
 HOST-SUFFIX,elevenlabs.io,AI
@@ -475,6 +495,7 @@ HOST-SUFFIX,kilo.ai,AI
 HOST-SUFFIX,kilo.codes,AI
 HOST-SUFFIX,kimi.ai,AI
 HOST-SUFFIX,kiro.dev,AI
+HOST-SUFFIX,kling.ai,AI
 HOST-SUFFIX,labs.google,AI
 HOST-SUFFIX,labs.google.com,AI
 HOST-SUFFIX,labstailwind.pa.googleapis.com,AI
@@ -635,7 +656,6 @@ IP-CIDR,64.23.132.171/32,AI
 IP6-CIDR,2604:F20::/32,AI
 IP6-CIDR,2607:6bc0::/32,AI
 IP6-CIDR,2607:6bc0::/48,AI
-IP-ASN,14061,AI
 IP-ASN,20473,AI
 IP-ASN,399358,AI
 IP-ASN,401518,AI

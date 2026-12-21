@@ -1,5 +1,5 @@
 # 规则名称: ChinaIP
-# 规则统计: 5812
+# 规则统计: 5820
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0
 # 来源:
 #   - https://ruleset.skk.moe/List/ip/china_ip.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -5679,16 +5679,24 @@ IP-CIDR6,240a:a080::/25
 IP-CIDR6,240a:a100::/24
 IP-CIDR6,240a:a200::/23
 IP-CIDR6,240a:a400::/22
-IP-CIDR6,240a:a400::/27
-IP-CIDR6,240a:a420::/28
-IP-CIDR6,240a:a430::/29
-IP-CIDR6,240a:a438::/31
-IP-CIDR6,240a:a43a::/32
-IP-CIDR6,240a:a43c::/30
-IP-CIDR6,240a:a440::/26
-IP-CIDR6,240a:a480::/25
-IP-CIDR6,240a:a500::/24
-IP-CIDR6,240a:a600::/23
+IP-CIDR6,240a:a400::/24
+IP-CIDR6,240a:a500::/25
+IP-CIDR6,240a:a580::/27
+IP-CIDR6,240a:a5a0::/28
+IP-CIDR6,240a:a5b0::/29
+IP-CIDR6,240a:a5b8::/30
+IP-CIDR6,240a:a5bc::/31
+IP-CIDR6,240a:a5be::/32
+IP-CIDR6,240a:a5c0::/26
+IP-CIDR6,240a:a600::/24
+IP-CIDR6,240a:a700::/25
+IP-CIDR6,240a:a780::/27
+IP-CIDR6,240a:a7a0::/28
+IP-CIDR6,240a:a7b0::/29
+IP-CIDR6,240a:a7b8::/30
+IP-CIDR6,240a:a7bd::/32
+IP-CIDR6,240a:a7be::/31
+IP-CIDR6,240a:a7c0::/26
 IP-CIDR6,240a:a800::/31
 IP-CIDR6,240a:a804::/31
 IP-CIDR6,240a:a807::/32
