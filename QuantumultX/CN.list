@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 880
+# 规则统计: 883
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -97,6 +97,8 @@ HOST-SUFFIX,6.cn,CN
 HOST-SUFFIX,6600.org,CN
 HOST-SUFFIX,66law.cn,CN
 HOST-SUFFIX,71.am.com,CN
+HOST-SUFFIX,71edge.com,CN
+HOST-SUFFIX,71edge.net,CN
 HOST-SUFFIX,7766.org,CN
 HOST-SUFFIX,8686c.com,CN
 HOST-SUFFIX,88.com,CN
@@ -814,6 +816,7 @@ HOST-SUFFIX,wpscdn.cn,CN
 HOST-SUFFIX,wpscdn.com,CN
 HOST-SUFFIX,wscn.net,CN
 HOST-SUFFIX,wukong.com,CN
+HOST-SUFFIX,wxlivecdn.com,CN
 HOST-SUFFIX,x3322.net,CN
 HOST-SUFFIX,xhscdn.com,CN
 HOST-SUFFIX,xiachufang.com,CN
