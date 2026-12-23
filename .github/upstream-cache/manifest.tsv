@@ -1,6 +1,6 @@
 AI-5dfa9c6e	https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list	2026-11-28T07:36:26Z	ok
 AI-c0792c7d	https://git.repcz.link/kelee.one/Tool/Loon/Lsr/AI.lsr	2026-10-28T13:41:45Z	ok
-OpenAI-935b2d79	https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list	2026-12-21T20:59:52Z	ok
+OpenAI-935b2d79	https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list	2026-12-23T05:50:19Z	ok
 ProxyGFWlist-1332c956	https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list	2026-11-28T07:36:25Z	ok
 SpeedtestInternational-aa84454c	https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr	2026-10-28T13:41:44Z	ok
 ai-65bf6ea4	https://ruleset.skk.moe/List/non_ip/ai.conf	2026-12-17T17:52:41Z	ok
@@ -11,7 +11,7 @@ apple_intelligence-dce3401e	https://ruleset.skk.moe/List/non_ip/apple_intelligen
 cdn-58295c4f	https://ruleset.skk.moe/List/domainset/cdn.conf	2026-12-17T17:52:41Z	ok
 cdn-6b4bc457	https://ruleset.skk.moe/List/non_ip/cdn.conf	2026-12-17T17:52:41Z	ok
 cdn-domain-f5a41817	https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/cdn-domain.list	2026-10-28T13:41:44Z	ok
-china_ip-be263250	https://ruleset.skk.moe/List/ip/china_ip.conf	2026-12-22T19:11:50Z	ok
+china_ip-be263250	https://ruleset.skk.moe/List/ip/china_ip.conf	2026-12-23T05:50:19Z	ok
 china_ip_ipv6-96c451d8	https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf	2026-12-22T19:11:50Z	ok
 cncidr-b4419558	https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt	2026-12-18T05:06:08Z	ok
 direct-a22fdbee	https://ruleset.skk.moe/List/non_ip/direct.conf	2026-12-17T17:52:41Z	ok
@@ -21,7 +21,7 @@ domestic-aa71708f	https://ruleset.skk.moe/List/non_ip/domestic.conf	2026-12-17T1
 gfw-48a4e119	https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt	2026-12-19T04:57:30Z	ok
 global-5ef2951d	https://ruleset.skk.moe/List/non_ip/global.conf	2026-12-17T17:52:41Z	ok
 no-cn-cdn-domain-d6436abb	https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/no-cn-cdn-domain.list	2026-10-28T13:41:43Z	ok
-speedtest-d4a85c60	https://ruleset.skk.moe/List/domainset/speedtest.conf	2026-12-20T04:47:12Z	ok
+speedtest-d4a85c60	https://ruleset.skk.moe/List/domainset/speedtest.conf	2026-12-23T05:50:19Z	ok
 telegram-0204d9b5	https://ruleset.skk.moe/List/ip/telegram.conf	2026-12-17T17:52:41Z	ok
 telegram-fc6ff666	https://ruleset.skk.moe/List/non_ip/telegram.conf	2026-12-17T17:52:41Z	ok
 telegram_asn-f0d45a75	https://ruleset.skk.moe/List/ip/telegram_asn.conf	2026-12-17T17:52:41Z	ok

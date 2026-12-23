@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19379
+# 规则统计: 19381
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -13727,6 +13727,7 @@ domain_set:
   - 'speedtest.vuduacres.com'
   - 'speedtest.vuela.bo'
   - 'speedtest.vulcanarequipa.com'
+  - 'speedtest.vulut.com'
   - 'speedtest.vvispl.in'
   - 'speedtest.vybe.net.in'
   - 'speedtest.vybetelecom.in'
@@ -16350,6 +16351,7 @@ domain_set:
   - 'spt.ic.km.ua'
   - 'spt.infoline.com.br'
   - 'spt.interclubfibratelecom.com.br'
+  - 'spt.ipnetbroadband.com'
   - 'spt.ligfibra.net.br'
   - 'spt.mrvfibra.com.br'
   - 'spt.netiz.com.br'
