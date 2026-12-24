@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19381
+# 规则统计: 19384
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -7158,6 +7158,7 @@ DOMAIN,speedtest.amealcom.com
 DOMAIN,speedtest.ameeramegabuana.co.id
 DOMAIN,speedtest.amelianet.co.id
 DOMAIN,speedtest.americancable.ec
+DOMAIN,speedtest.americancloud.com
 DOMAIN,speedtest.americanet.pe
 DOMAIN,speedtest.americanetww.com
 DOMAIN,speedtest.americatelecom.net.br
@@ -11842,6 +11843,7 @@ DOMAIN,speedtest.pontocomnet.com.br
 DOMAIN,speedtest.pontocomnet.info
 DOMAIN,speedtest.pontonettelecom.com.br
 DOMAIN,speedtest.pontosat.net.br
+DOMAIN,speedtest.poohslab.xyz
 DOMAIN,speedtest.pop-es.rnp.br
 DOMAIN,speedtest.pop-sc.rnp.br
 DOMAIN,speedtest.popnetfibra.com.br
@@ -18609,6 +18611,7 @@ DOMAIN,velocidade.fnettelecom.com.br
 DOMAIN,velocidade.fortelinkce.com.br
 DOMAIN,velocidade.fotoline.com.br
 DOMAIN,velocidade.ftinet.com.br
+DOMAIN,velocidade.futuredigital.net.br
 DOMAIN,velocidade.g2gsistemas.com.br
 DOMAIN,velocidade.gcnetprovedor.com.br
 DOMAIN,velocidade.giga7telecom.com.br

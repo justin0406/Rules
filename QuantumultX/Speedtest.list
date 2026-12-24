@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19381
+# 规则统计: 19384
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -7158,6 +7158,7 @@ HOST,speedtest.amealcom.com,Speedtest
 HOST,speedtest.ameeramegabuana.co.id,Speedtest
 HOST,speedtest.amelianet.co.id,Speedtest
 HOST,speedtest.americancable.ec,Speedtest
+HOST,speedtest.americancloud.com,Speedtest
 HOST,speedtest.americanet.pe,Speedtest
 HOST,speedtest.americanetww.com,Speedtest
 HOST,speedtest.americatelecom.net.br,Speedtest
@@ -11842,6 +11843,7 @@ HOST,speedtest.pontocomnet.com.br,Speedtest
 HOST,speedtest.pontocomnet.info,Speedtest
 HOST,speedtest.pontonettelecom.com.br,Speedtest
 HOST,speedtest.pontosat.net.br,Speedtest
+HOST,speedtest.poohslab.xyz,Speedtest
 HOST,speedtest.pop-es.rnp.br,Speedtest
 HOST,speedtest.pop-sc.rnp.br,Speedtest
 HOST,speedtest.popnetfibra.com.br,Speedtest
@@ -18609,6 +18611,7 @@ HOST,velocidade.fnettelecom.com.br,Speedtest
 HOST,velocidade.fortelinkce.com.br,Speedtest
 HOST,velocidade.fotoline.com.br,Speedtest
 HOST,velocidade.ftinet.com.br,Speedtest
+HOST,velocidade.futuredigital.net.br,Speedtest
 HOST,velocidade.g2gsistemas.com.br,Speedtest
 HOST,velocidade.gcnetprovedor.com.br,Speedtest
 HOST,velocidade.giga7telecom.com.br,Speedtest
