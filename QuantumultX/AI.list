@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 761
+# 规则统计: 765
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -28,6 +28,8 @@ HOST,alkalicore-pa.clients.google.com,AI
 HOST,alkalicore-pa.clients6.google.com,AI
 HOST,alkalimakersuite-pa.clients.google.com,AI
 HOST,alkalimakersuite-pa.clients6.google.com,AI
+HOST,alkalimakersuiteapplets.pa.clients.google.com,AI
+HOST,alkalimakersuiteapplets.pa.clients6.google.com,AI
 HOST,anthropic-com.ghost.io,AI
 HOST,anthropic.auth0.com,AI
 HOST,anthropic.com.cdn.cloudflare.net,AI
@@ -252,6 +254,7 @@ HOST,jules.google.com,AI
 HOST,kenari.id,AI
 HOST,kieai.redpandaai.co,AI
 HOST,labs.google,AI
+HOST,labstailwind.pa.googleapis.com,AI
 HOST,llama.developer.meta.com,AI
 HOST,llm.chutes.ai,AI
 HOST,llm.submodel.ai,AI
@@ -359,6 +362,7 @@ HOST-SUFFIX,agnes-ai.com,AI
 HOST-SUFFIX,ai.azure.com,AI
 HOST-SUFFIX,ai.cloudflare.com,AI
 HOST-SUFFIX,ai.com,AI
+HOST-SUFFIX,ai.dev,AI
 HOST-SUFFIX,ai.google.dev,AI
 HOST-SUFFIX,ai.meta.com,AI
 HOST-SUFFIX,ai.studio,AI

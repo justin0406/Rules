@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 765
+# 规则统计: 769
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -28,6 +28,8 @@ DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalimakersuiteapplets.pa.clients.google.com
+DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
@@ -252,6 +254,7 @@ DOMAIN,jules.google.com
 DOMAIN,kenari.id
 DOMAIN,kieai.redpandaai.co
 DOMAIN,labs.google
+DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,llama.developer.meta.com
 DOMAIN,llm.chutes.ai
 DOMAIN,llm.submodel.ai
@@ -359,6 +362,7 @@ DOMAIN-SUFFIX,agnes-ai.com
 DOMAIN-SUFFIX,ai.azure.com
 DOMAIN-SUFFIX,ai.cloudflare.com
 DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,ai.meta.com
 DOMAIN-SUFFIX,ai.studio
