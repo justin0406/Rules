@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19384
+# 规则统计: 19385
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -11692,6 +11692,7 @@ domain_set:
   - 'speedtest.pat.excitel.in'
   - 'speedtest.patas.id'
   - 'speedtest.patrasbroadband.gr'
+  - 'speedtest.paulannes.fr'
   - 'speedtest.pavlodar.telecom.kz'
   - 'speedtest.pavutyna.ua'
   - 'speedtest.pawanfiber.net'
