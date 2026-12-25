@@ -1259,7 +1259,7 @@ jobs:
       # =========================================================================
       - name: Cleanup Workflow
         if: always()
-        uses: Mattraks/delete-workflow-runs@b3018382ca039b53d238908238bd35d1fb14f8ee # v2.1.0
+        uses: Mattraks/delete-workflow-runs@93cc6b310f2e1f16ade2cf51be59f08a95475721 # v2.1.1
         with:
           retain_days: 0
           keep_minimum_runs: 2
