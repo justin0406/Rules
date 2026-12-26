@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 880
+# 规则统计: 882
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -504,6 +504,7 @@ DOMAIN-SUFFIX,ksosoft.com
 DOMAIN-SUFFIX,ksurl.cn
 DOMAIN-SUFFIX,ksyun.com
 DOMAIN-SUFFIX,ku6.com
+DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kuaishouzt.com
 DOMAIN-SUFFIX,kugou.com
@@ -726,6 +727,7 @@ DOMAIN-SUFFIX,soufunimg.com
 DOMAIN-SUFFIX,soulapp.cn
 DOMAIN-SUFFIX,speedtest.cn
 DOMAIN-SUFFIX,sspai.com
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,staticdn.net
 DOMAIN-SUFFIX,steam.clngaa.com
 DOMAIN-SUFFIX,steam.ksyna.com
