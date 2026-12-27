@@ -290,7 +290,9 @@ if [[ "$BUILD_RC" -ne 0 ]]; then
   exit 1
 fi
 say "✅ 构建通过（${ELAPSED}s）"
-[[ "$QUIET" == "0" ]] && grep -E '::(warning|notice)::' "$LOG" | sed 's/^/    /' || true
+if [[ "$QUIET" == "0" ]]; then
+  grep -E '::(warning|notice)::' "$LOG" | sed 's/^/    /' || true
+fi
 
 # ── 3. 产物变更统计 ───────────────────────────────────────────────────────
 step "3/3  产物变更（= 推送后 CI 会提交的内容）"
