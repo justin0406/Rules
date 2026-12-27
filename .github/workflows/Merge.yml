@@ -7,9 +7,9 @@
 #           sing-box 产二进制 .srs（2026-12 新增），mihomo 附带 rule-providers.yaml
 #
 # 维护提示：
-#   * 新增/删除平台：改 Step 4「初始化平台目录」与对应的 Platform 步骤
-#   * 平台能力差异集中体现为「删哪些规则类型」，均在各 Platform 步骤开头注明依据
-#   * 格式/字段/计数/重复/provider 兼容性问题由 Step 10「Lint artifacts」在推送前拦截
+#   * 新增/删除平台：改 scripts/build_platforms.py（PLATFORMS 与 convert_* 函数）
+#   * 平台能力差异集中体现为「删哪些规则类型」，均在各 convert_* 函数开头注明依据
+#   * 格式/字段/计数/重复/provider 兼容性问题由 Step 6「Lint artifacts」在推送前拦截
 #   * bash 基线：CI 用 ubuntu-24.04 自带的 bash 5.x；本地复跑建议用
 #     /opt/homebrew/bin/bash（macOS 自带仍是 3.2）。因此可以使用 bash 4+ 特性，
 #     但仍避免 GNU sed -i / gsed 之类跨平台差异大的写法，保证本地能跑通
@@ -88,477 +88,28 @@ jobs:
           python3 repo/scripts/fetch_sources.py
 
       # =========================================================================
-      # Step 3: 源文件格式标准化 + 去重排序
-      #
-      # 关键修复：清除非跨平台选项（extended-matching / force-remote-dns 等）。
-      # Surge 的 extended-matching 是「同时用 TLS SNI 与 HTTP Host 头参与匹配」的
-      # 匹配范围开关，除 Surge 外没有任何目标平台支持。若不清除，
-      # QuantumultX 会把它当成策略字段，导致整行策略错位。
+      # Step 3: 安装 sing-box（固定版本 + 4 平台 sha256；已在 $WORK 且版本一致则复用）
       # =========================================================================
-      - name: Normalize Rulesets
+      - name: Install sing-box
         run: |
           set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-
-          # 被丢弃选项的统计文件：sanitize 丢弃未知选项（如 src-ip / dns-failed）时
-          # 记一行，循环结束后汇总进 job summary——降级要可见，而不是静默改语义
-          rm -f "$WORK/dropped.tsv"
-          touch "$WORK/dropped.tsv"
-
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-
-            awk -v dropfile="$WORK/dropped.tsv" '
-            function sanitize(line,   n, i, opt, type, val, keep, f) {
-              n = split(line, f, ",")
-              if (n < 2) return line
-              type = f[1]
-              val  = f[2]
-              keep = ""
-              for (i = 3; i <= n; i++) {
-                opt = f[i]
-                gsub(/^[ \t]+|[ \t]+$/, "", opt)
-                # no-resolve 只对 IP 类规则有意义，且是唯一跨平台通用的选项
-                if (opt == "no-resolve" && type ~ /^(IP-CIDR|IP-CIDR6|IP-ASN|GEOIP)$/) keep = ",no-resolve"
-                # extended-matching 是 Surge 专有的双头匹配开关，仅 Surge 保留，
-                # 其余平台在各自的 Platform 步骤里剥离
-                else if (opt == "extended-matching" && type ~ /^DOMAIN(-SUFFIX|-KEYWORD|-WILDCARD)?$/) keep = ",extended-matching"
-                else if (opt != "" && opt != "no-resolve" && opt != "extended-matching") dropped[opt]++
-              }
-              return type "," val keep
-            }
-            END {
-              for (o in dropped) printf "%s\t%d\n", o, dropped[o] >> dropfile
-            }
-            { sub(/ \/\/.*$/, "") }
-            /^[[:space:]]*$/ { next }
-            /^[[:space:]]*[#;]/ { next }
-            /ad\.12306\.cn/ { next }      # 上游历史遗留的无效条目
-            /ruleset\.skk\.moe/ { next }  # 过滤自引用域名
-            /^\./ { sub(/^\./, "DOMAIN-SUFFIX,") }
-            !/^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN-WILDCARD|IP-CIDR|IP-CIDR6|IP-ASN|GEOIP|AND|OR|NOT|URL-REGEX|USER-AGENT|PROCESS-NAME|DEST-PORT),/ {
-              if ($0 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\/[0-9]+$/) $0 = "IP-CIDR," $0
-              else if ($0 ~ /^[0-9a-fA-F:\/]+$/ && index($0, ":") > 0) $0 = "IP-CIDR6," $0
-              else $0 = "DOMAIN," $0
-            }
-            {
-              # 逻辑规则内含逗号与括号，不能按逗号切分，原样保留
-              if ($0 !~ /^(AND|OR|NOT),/) $0 = sanitize($0)
-              gsub(/, */, ",")
-
-              key = tolower($0)
-              if (seen[key]++) next
-
-              weight = 15
-              if ($0 ~ /^DOMAIN,/) weight = 0
-              else if ($0 ~ /^DOMAIN-SUFFIX,/) weight = 1
-              else if ($0 ~ /^DOMAIN-KEYWORD,/) weight = 2
-              else if ($0 ~ /^DOMAIN-WILDCARD,/) weight = 3
-              else if ($0 ~ /^IP-CIDR,/) weight = 4
-              else if ($0 ~ /^IP-CIDR6,/) weight = 5
-              else if ($0 ~ /^IP-ASN,/) weight = 6
-              else if ($0 ~ /^PROCESS-NAME,/) weight = 7
-              else if ($0 ~ /^URL-REGEX,/) weight = 8
-              else if ($0 ~ /^USER-AGENT,/) weight = 9
-              else if ($0 ~ /^GEOIP,/) weight = 10
-              else if ($0 ~ /^AND,/) weight = 11
-              else if ($0 ~ /^OR,/) weight = 12
-              else if ($0 ~ /^NOT,/) weight = 13
-              else if ($0 ~ /^DEST-PORT,/) weight = 14
-
-              print weight " " $0
-            }' "$file" | sort -k1,1n -k2,2 | cut -d' ' -f2- > "$file.tmp"
-
-            mv "$file.tmp" "$file"
-          done
-
-          # 丢弃选项汇总写入 job summary（不用 ::warning:: 注解：正常上游若夹带
-          # policy 字段会每次都刷注解；summary 只记录、不告警）
-          if [[ -s "$WORK/dropped.tsv" ]]; then
-            {
-              echo "### 被丢弃的规则选项"
-              echo ""
-              echo "以下选项不在跨平台保留名单内，标准化时被丢弃（降级但可见）："
-              echo ""
-              echo "| 选项 | 行数 |"
-              echo "|---|---:|"
-              awk -F'\t' '{ c[$1]+=$2 } END { for (o in c) printf "| `%s` | %d |\n", o, c[o] }' "$WORK/dropped.tsv"
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          bash repo/scripts/install_singbox.sh
 
       # =========================================================================
-      # Step 4: 初始化平台目录
+      # Step 4: 生成全部平台产物
       #
-      # 产物头部由 scripts/rulehdr.sh 统一生成（五个平台共用同一份实现，
-      # 避免头部格式在五个步骤里各自漂移）。各 Platform 步骤 source 它。
+      # 归一化（去注释/剥跨平台选项/补类型/去重/权重排序）与各平台转换（Surge /
+      # Loon / QuantumultX / mihomo / Egern / sing-box + providers 模板 + SOURCES.md）
+      # 全部在 scripts/build_platforms.py 里（可单测，共享 scripts/rulecommon.py）。
+      # 各平台能力差异（删哪些规则类型、改写规则）见该脚本 convert_* 函数注释。
       # =========================================================================
-      - name: Init platform directories
+      - name: Build platforms
         run: |
           set -euo pipefail
-          PLATFORMS="Surge Loon QuantumultX mihomo Egern singbox"
-          for p in $PLATFORMS; do
-            rm -rf "repo/$p"
-            mkdir -p "repo/$p"
-          done
-          # 历史遗留目录：确保不再产出
-          rm -rf repo/Shadowrocket repo/Stash
-          # 非规则产物单独放：mihomo 的 rule-provider 模板不是规则集，
-          # 混在平台目录里会被 Lint 当成规则产物校验
-          rm -rf repo/providers && mkdir -p repo/providers
+          python3 repo/scripts/build_platforms.py
 
       # =========================================================================
-      # Step 5: mihomo
-      #
-      # 能力差异（依据 https://wiki.metacubex.one/config/rules/）：
-      #   * 不支持 USER-AGENT / URL-REGEX（HTTP 层规则）        -> 删除
-      #   * 支持 DOMAIN-WILDCARD，当前版本文档写明支持 * 与 ?。这里仍把含 ? 的
-      #     转成 DOMAIN-REGEX：语义等价，且对只认 * 的旧版本保持兼容。
-      #   * 剥离 extended-matching 后，同一域名可能与原本不带该选项的行重复，
-      #     必须去重（Loon 步骤同理），否则产物里出现重复条目
-      # =========================================================================
-      - name: Platform - mihomo
-        run: |
-          set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          . repo/scripts/rulehdr.sh
-
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-            fname=$(basename "$file" .list)
-            out="repo/mihomo/$fname.list"
-
-            awk -F, -v OFS=, '
-            function glob2regex(p,   r, i, c, special) {
-              special = ".\\^$|+()[]{}"
-              r = ""
-              for (i = 1; i <= length(p); i++) {
-                c = substr(p, i, 1)
-                if (c == "*") r = r ".*"
-                else if (c == "?") r = r "."
-                else if (index(special, c) > 0) r = r "\\" c
-                else r = r c
-              }
-              return "^" r "$"
-            }
-            { gsub(/,extended-matching/, "") }
-            /^USER-AGENT,/ || /^URL-REGEX,/ { next }
-            # 含 ? 的通配符转正则；赋值给 $0 后再统一走去重，避免这条分支绕过去重
-            /^DOMAIN-WILDCARD,/ && $2 ~ /\?/ { $0 = "DOMAIN-REGEX," glob2regex($2) }
-            { if (seen[$0]++) next; print }' "$file" > "$out"
-
-            add_header "$out" "$fname" "$WORK/$fname.meta"
-          done
-
-          # rule-provider 模板：url 指向的 mihomo/*.list 是经典规则文本
-          # （每行 DOMAIN-SUFFIX,... / IP-CIDR,...），因此 behavior 一律 classical。
-          # 不可按集合内容标成 domain / ipcidr：mihomo 的 domain 策略会把整行
-          # 当作字面量域名（静默永不命中），ipcidr 策略用 ParsePrefix 解析整行
-          # 会失败并跳过全部条目（IP 集合直接失效）。classical 按行解析类型前缀。
-          # interval 43200（12h）与仓库更新节奏一致。
-          {
-            echo '# 由构建自动生成，勿手改（下次构建会覆盖）。'
-            echo '# behavior 一律 classical：url 指向的 mihomo/*.list 是经典规则文本（带类型前缀）；'
-            echo '# 标成 domain/ipcidr 会导致 mihomo 按裸域名/裸 CIDR 解析整行而静默失效。'
-            echo '# 用法：把需要的条目粘进 mihomo 配置的 rule-providers: 下。'
-            echo 'rule-providers:'
-            for file in repo/Ruleset/*.list; do
-              fname=$(basename "$file" .list)
-              printf '  %s:\n    type: http\n    behavior: classical\n    format: text\n    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/%s.list"\n    path: ./ruleset/%s.list\n    interval: 43200\n' \
-                "$fname" "$fname" "$fname"
-            done
-          } > repo/providers/rule-providers.yaml
-
-      # =========================================================================
-      # Step 5.5: sing-box
-      #
-      # 产物是 rule-set 二进制（.srs）：启动时直接 mmap，省掉每次解析文本。
-      # 能力差异（依据 https://sing-box.sagernet.org/configuration/rule-set/）：
-      #   * rule-set 只认 domain / domain_suffix / domain_keyword / domain_regex /
-      #     ip_cidr 等字段，没有进程名与 UA                  -> 丢弃
-      #   * ip_asn 只在 route rule 层存在，rule-set 不认      -> 丢弃
-      #   * AND/OR/NOT 逻辑规则不能进 rule-set                -> 丢弃
-      # 丢弃条数打在日志里，方便核对产出规模是否异常。
-      # =========================================================================
-      - name: Platform - sing-box
-        run: |
-          set -euo pipefail
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          SINGBOX_VERSION=1.14.8
-          TOOL="$WORK/sing-box"
-
-          # 按平台取资产：CI 是 linux-amd64，本地复跑（scripts/verify.sh）可能是
-          # macOS arm64。判据用「能不能跑且版本一致」而不是「文件在不在」——RUNNER_TEMP
-          # 复用时可能残留上一次架构或旧版本的二进制，只判存在会拿到跑不动/不一致的文件。
-          TOOL_VERSION=""
-          if [[ -x "$TOOL" ]]; then
-            TOOL_VERSION=$("$TOOL" version 2>/dev/null || true)
-          fi
-          if [[ "$TOOL_VERSION" != *"version ${SINGBOX_VERSION}"* ]]; then
-            # 供应链完整性（F-08）：固定 4 个平台官方 release 资产的 sha256。
-            # 官方 v1.14.8 release 未提供 checksums 文件（资产清单里没有校验和），
-            # 因此在此写死 2026-12-27 从官方 release 下载后计算的摘要；
-            # 升级 SINGBOX_VERSION 时必须同步更新这 4 个摘要。
-            case "$(uname -s)/$(uname -m)" in
-              Linux/x86_64)
-                PLAT=linux-amd64
-                EXPECTED_SHA256=6e8f1df4be5a483351e55a2e6ab24e21b7a2c804d2d787a7899c7a969ee9f9b7
-                ;;
-              Linux/aarch64)
-                PLAT=linux-arm64
-                EXPECTED_SHA256=26f6c5b2d0b5aa6d7397e55dfe594bdcd4cdb2a40e196bbe01c2acacd111fd70
-                ;;
-              Darwin/arm64)
-                PLAT=darwin-arm64
-                EXPECTED_SHA256=89026ec3dc441b8d0c78f2ca80c7d01629e89b389324eec21d1273902ce564f6
-                ;;
-              Darwin/x86_64)
-                PLAT=darwin-amd64
-                EXPECTED_SHA256=9b17083faf6a9641653f2ad40e21397061cff2268b2d6937b36406f37d26dad7
-                ;;
-              *)
-                echo "::error::不支持的平台 $(uname -s)/$(uname -m)"
-                exit 1
-                ;;
-            esac
-            mkdir -p "$WORK"
-            SB_TARBALL="$WORK/sing-box.tar.gz"
-            curl -fsSL --retry 3 --retry-delay 2 --retry-connrefused \
-              --connect-timeout 10 --max-time 60 --max-filesize 67108864 \
-              --proto '=https' --proto-redir '=https' --max-redirs 3 \
-              -o "$SB_TARBALL" \
-              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-${PLAT}.tar.gz"
-            if command -v sha256sum >/dev/null 2>&1; then
-              ACTUAL_SHA256=$(sha256sum "$SB_TARBALL" | awk '{print $1}')
-            else
-              ACTUAL_SHA256=$(shasum -a 256 "$SB_TARBALL" | awk '{print $1}')
-            fi
-            if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
-              echo "::error::sing-box ${SINGBOX_VERSION} (${PLAT}) sha256 校验失败：期望 ${EXPECTED_SHA256}，实际 ${ACTUAL_SHA256}"
-              exit 1
-            fi
-            rm -rf "$WORK/sing-box-${SINGBOX_VERSION}-${PLAT}"
-            tar xzf "$SB_TARBALL" -C "$WORK"
-            install -m 0755 "$WORK/sing-box-${SINGBOX_VERSION}-${PLAT}/sing-box" "$TOOL"
-            rm -f "$SB_TARBALL"
-          fi
-          "$TOOL" version
-
-          rm -rf repo/singbox && mkdir -p repo/singbox
-          python3 repo/scripts/gen_singbox.py repo/Ruleset repo/singbox
-
-          for j in repo/singbox/*.json; do
-            [ -f "$j" ] || continue
-            "$TOOL" rule-set compile "$j" -o "${j%.json}.srs"
-          done
-          rm -f repo/singbox/*.json
-
-          # 二进制带不了文本头，许可与来源单独落一份，避免绕开 Lint 的署名闸门
-          {
-            echo '# sing-box rule-set 许可与来源'
-            echo
-            echo '.srs 是二进制，无法携带文本头，许可与来源在此单独列出。'
-            echo '由构建自动生成，勿手改（下次构建会覆盖）。'
-            echo
-            for srs in repo/singbox/*.srs; do
-              [ -f "$srs" ] || continue
-              fname=$(basename "$srs" .srs)
-              echo "## $fname"
-              echo
-              if [ -s "$WORK/$fname.meta" ]; then
-                cut -f2 "$WORK/$fname.meta" | sort -u | paste -sd'/' - | sed 's/^/- 许可: /'
-                awk -F'\t' 'NF >= 2 { printf "- 来源: %s (%s)\n", $1, $2 }' "$WORK/$fname.meta"
-              else
-                echo '- 许可: 未声明'
-              fi
-              echo
-            done
-          } > repo/singbox/SOURCES.md
-          ls -lh repo/singbox
-
-      # =========================================================================
-      # Step 6: Egern
-      #
-      # 能力差异（依据 https://egernapp.com/docs/configuration/rules）：
-      #   * 无进程规则                                    -> 删除 PROCESS-NAME
-      #   * 支持 user_agent_set / url_regex_set           -> 保留
-      #   * AND/OR/NOT 的 and_set/or_set/not_set 字段存在，但官方文档只给了顶层
-      #     and/or 的写法、未给规则集内嵌套示例，为不制造无法解析的产物暂不生成
-      #   * 规则集值必须加引号：* 是 YAML 别名指示符，且 url_regex 含反斜杠，
-      #     双引号标量会把 \. 当非法转义 -> 统一用单引号
-      #   * domain_wildcard_set 的文档只以 * 举例，? 是否支持未确认。含 ? 的
-      #     通配符转进 domain_regex_set（该 key 文档确认存在）：若 Egern 不认 ?，
-      #     留在 wildcard 集合里会静默永不匹配；转正则则两种实现下都正确
-      # =========================================================================
-      - name: Platform - Egern
-        run: |
-          set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          . repo/scripts/rulehdr.sh
-
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-            fname=$(basename "$file" .list)
-            body="repo/Egern/$fname.body"
-            out="repo/Egern/$fname.yaml"
-
-            awk '
-            BEGIN {
-              SQ = sprintf("%c", 39)
-              # 输出顺序固定：与既有产物一致的 set 键顺序，转正则的键放最后
-              order[1] = "domain_set";           types["DOMAIN"]         = order[1]
-              order[2] = "domain_suffix_set";    types["DOMAIN-SUFFIX"]  = order[2]
-              order[3] = "domain_keyword_set";   types["DOMAIN-KEYWORD"] = order[3]
-              order[4] = "domain_wildcard_set";  types["DOMAIN-WILDCARD"] = order[4]
-              order[5] = "ip_cidr_set";          types["IP-CIDR"]        = order[5]
-              order[6] = "ip_cidr6_set";         types["IP-CIDR6"]       = order[6]
-              order[7] = "asn_set";              types["IP-ASN"]         = order[7]
-              order[8] = "geoip_set";            types["GEOIP"]          = order[8]
-              order[9] = "url_regex_set";        types["URL-REGEX"]      = order[9]
-              order[10] = "user_agent_set";      types["USER-AGENT"]     = order[10]
-              order[11] = "dest_port_set";       types["DEST-PORT"]      = order[11]
-              order[12] = "domain_regex_set"   # 由含 ? 的通配符转换而来
-            }
-            # 与 mihomo 步骤同一套 glob->regex 转换，保证两平台对同一条通配符的理解一致
-            function glob2regex(p,   r, i, c, special) {
-              special = ".\\^$|+()[]{}"
-              r = ""
-              for (i = 1; i <= length(p); i++) {
-                c = substr(p, i, 1)
-                if (c == "*") r = r ".*"
-                else if (c == "?") r = r "."
-                else if (index(special, c) > 0) r = r "\\" c
-                else r = r c
-              }
-              return "^" r "$"
-            }
-            { gsub(/,extended-matching/, "") }
-            /^PROCESS-NAME,/ || /^AND,/ || /^OR,/ || /^NOT,/ { next }
-            {
-              split($0, arr, ",")
-              type = arr[1]
-              val  = arr[2]
-              if (!(type in types)) next
-
-              # 含 ? 的通配符转正则集合（? 在 Egern wildcard 里的支持未确认）
-              setname = types[type]
-              if (type == "DOMAIN-WILDCARD" && val ~ /\?/) {
-                setname = "domain_regex_set"
-                val = glob2regex(val)
-              }
-
-              key = setname SUBSEP val
-              if (key in seen) next
-              seen[key] = 1
-
-              # 先按集合缓存，END 里按固定顺序输出：
-              # 若在这里逐条打印，同一集合的键会被别的集合打断，产出重复的 YAML 键
-              gsub(SQ, SQ SQ, val)
-              items[setname, ++count[setname]] = SQ val SQ
-            }
-            END {
-              for (i = 1; i <= 12; i++) {
-                s = order[i]
-                if (!count[s]) continue
-                print s ":"
-                for (j = 1; j <= count[s]; j++) printf "  - %s\n", items[s, j]
-              }
-            }' "$file" > "$body"
-
-            {
-              # no_resolve 是 Egern 规则集文件的合法顶层 key，仅对 IP 类规则生效。
-              # 必须排在头部注释之后、各 set 键之前（YAML 顶层键顺序无关，但放最前面最直观）
-              if grep -q ',no-resolve' "$file"; then echo "no_resolve: true"; fi
-              cat "$body"
-            } > "$out"
-
-            add_header "$out" "$fname" "$WORK/$fname.meta"
-            rm -f "$body"
-          done
-
-      # =========================================================================
-      # Step 7: QuantumultX
-      #
-      # 能力差异（依据官方 sample.conf 的 [filter_local] 段）：
-      #   * 不支持 PROCESS-NAME / AND / OR / NOT / URL-REGEX / DEST-PORT -> 删除
-      #   * 不支持 no-resolve -> 删除（否则会被当成策略名）
-      #   * 策略名由脚本注入为第 3 段，因此绝不能残留任何额外选项字段
-      # =========================================================================
-      - name: Platform - QuantumultX
-        run: |
-          set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          . repo/scripts/rulehdr.sh
-
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-            fname=$(basename "$file" .list)
-            out="repo/QuantumultX/$fname.list"
-
-            awk -v policy="$fname" -F, -v OFS=, '
-            /^PROCESS-NAME,/ || /^AND,/ || /^OR,/ || /^NOT,/ || /^DEST-PORT,/ || /^URL-REGEX,/ { next }
-            {
-              type = $1
-              if (type == "DOMAIN")              type = "HOST"
-              else if (type == "DOMAIN-SUFFIX")  type = "HOST-SUFFIX"
-              else if (type == "DOMAIN-KEYWORD") type = "HOST-KEYWORD"
-              else if (type == "DOMAIN-WILDCARD") type = "HOST-WILDCARD"
-              else if (type == "IP-CIDR6")       type = "IP6-CIDR"
-
-              line = type "," $2 "," policy
-              # 剥掉尾部选项（no-resolve / extended-matching）并改写类型后，同一规则
-              # 可能与已有行完全重复（Surge 里 extended-matching 语义不同，此处已无区别），去重
-              if (seen[line]++) next
-              print line
-            }' "$file" > "$out"
-
-            add_header "$out" "$fname" "$WORK/$fname.meta"
-          done
-
-      # =========================================================================
-      # Step 8: 直通平台 Surge / Loon
-      #
-      # 依据：
-      #   Surge  https://manual.nssurge.com/rules/overview.html
-      #          独有 extended-matching（同时用 TLS SNI 与 HTTP Host 头匹配），故保留
-      #   Loon   https://loon0x00.github.io/docs/Rule/domain_rule 等
-      #          支持 DOMAIN-WILDCARD / USER-AGENT / URL-REGEX / AND·OR·NOT / no-resolve；
-      #          PROCESS-NAME 支持，但仅在 macOS 生效（iOS/tvOS 会忽略进程规则）
-      #   两者均按标准化后的内容直通，仅追加文件头。
-      # =========================================================================
-      - name: Platform - Surge / Loon
-        run: |
-          set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          . repo/scripts/rulehdr.sh
-
-          # Surge：唯一支持 extended-matching 的平台，原样保留该选项
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-            fname=$(basename "$file" .list)
-            out="repo/Surge/$fname.list"
-
-            cp "$file" "$out"
-            add_header "$out" "$fname" "$WORK/$fname.meta"
-          done
-
-          # Loon：类型全支持，但不认识 extended-matching，剥离后原样输出
-          for file in repo/Ruleset/*.list; do
-            [ -f "$file" ] || continue
-            fname=$(basename "$file" .list)
-            out="repo/Loon/$fname.list"
-
-            # 剥离后可能出现与已有行完全相同的重复（Surge 里两者语义不同，此处已无区别），去重
-            awk '{ gsub(/,extended-matching/, ""); if (seen[$0]++) next; print }' "$file" > "$out"
-            add_header "$out" "$fname" "$WORK/$fname.meta"
-          done
-
-      # =========================================================================
-      # Step 9: 清理暂存目录
+      # Step 5: 清理暂存目录
       #
       # 必须删除：repo/Ruleset 是内部中间产物，若残留会被 git add -A 一起提交，
       # 既暴露构建中间状态，也让仓库体积翻倍。
@@ -570,7 +121,7 @@ jobs:
           rm -rf repo/Ruleset
 
       # =========================================================================
-      # Step 10: 产物 Lint —— 推送前的最后一道闸门
+      # Step 6: 产物 Lint —— 推送前的最后一道闸门
       # =========================================================================
       - name: Lint artifacts
         run: |
@@ -584,7 +135,7 @@ jobs:
           python3 scripts/lint_artifacts.py
 
       # =========================================================================
-      # Step 10.5: 跨集合重叠分析（只报告，不影响构建）
+      # Step 7: 跨集合重叠分析（只报告，不影响构建）
       #
       # 集合之间天然重叠，引用顺序决定最终行为（README「集合排序依赖」）。
       # 这里把重叠量化写进 step summary，顺序调整前后可直接对比数字。
@@ -601,7 +152,7 @@ jobs:
           fi
 
       # =========================================================================
-      # Step 11: 提交并推送
+      # Step 8: 提交并推送
       # =========================================================================
       - name: Push Update
         run: |
@@ -700,86 +251,16 @@ jobs:
           fi
 
       # =========================================================================
-      # Step 12: 运行摘要（无论成败都写，页面上一眼看完聚合结果）
+      # Step 9: 运行摘要（无论成败都写，页面上一眼看完聚合结果）
       # =========================================================================
       - name: Job summary
         if: always()
         run: |
           set -euo pipefail
-          # WORK 派生规则见 Step 2 的唯一定义点（每个 step 是独立 shell）
-          WORK="${RUNNER_TEMP:-/tmp}/dl"
-          S="$GITHUB_STEP_SUMMARY"
-          cd repo 2>/dev/null || true
-
-          {
-            echo "## Rules 构建摘要"
-            echo ""
-            if [[ -s "$WORK/degraded.md" ]]; then
-              echo "### ⚠️ 上游降级"
-              echo ""
-              cat "$WORK/degraded.md"
-              echo ""
-            else
-              echo "✅ 全部上游源抓取成功"
-              echo ""
-            fi
-
-            echo "### 各集合条目数"
-            echo ""
-            echo "| 集合 | Surge | mihomo | Egern | Loon | QuantumultX | Δ Surge |"
-            echo "|---|---:|---:|---:|---:|---:|---:|"
-            for f in Surge/*.list; do
-              name=$(basename "$f" .list)
-              row="| $name"
-              for p in Surge mihomo Egern Loon QuantumultX; do
-                if [[ "$p" == "Egern" ]]; then
-                  c=$(grep -c '^  - ' "Egern/$name.yaml" || true)
-                else
-                  c=$(grep -vcE '^[[:space:]]*(#.*)?$' "$p/$name.list" || true)
-                fi
-                row="$row | ${c:-0}"
-              done
-              delta=$(awk -F'\t' -v k="Surge" -v n="$name.list" \
-                        '$1 == k && $2 == n && $3 != "" { print $4 - $3 }' "$WORK/deltas.tsv" 2>/dev/null || true)
-              if [[ -n "${delta:-}" ]]; then
-                if [[ "$delta" -gt 0 ]]; then delta="+$delta"; fi
-                row="$row | $delta |"
-              else
-                row="$row | - |"
-              fi
-              echo "$row"
-            done
-
-            echo ""
-            echo "### 平台合计"
-            echo ""
-            echo "| 平台 | 规则条目 | 文件数 |"
-            echo "|---|---:|---:|"
-            for p in Surge mihomo Egern Loon QuantumultX; do
-              if [[ "$p" == "Egern" ]]; then
-                tot=$(cat Egern/*.yaml | grep -c '^  - ' || true)
-              else
-                tot=$(cat "$p"/*.list | grep -vcE '^[[:space:]]*(#.*)?$' || true)
-              fi
-              cnt=$(find "$p" -maxdepth 1 -type f 2>/dev/null | wc -l | tr -d ' ')
-              echo "| $p | ${tot:-0} | $cnt |"
-            done
-
-            echo ""
-            echo "### 上游快照"
-            echo ""
-            printf '%s\n' '```'   # 反引号必须单引号包住：双引号里会被当成命令替换
-            if [[ -f .github/upstream-cache/manifest.tsv ]]; then
-              awk -F'\t' '{ printf "%-8s %-44s %s\n", $4, $3, $2 }' \
-                .github/upstream-cache/manifest.tsv
-            else
-              echo "(无)"
-            fi
-            printf '%s\n' '```'
-          } >> "$S"
+          bash repo/scripts/job_summary.sh
 
       # =========================================================================
-      # Step 13: 清理历史运行记录
+      # Step 10: 清理历史运行记录
       #
       # keep_minimum_runs: 19 的含义是「当前这次之外再保留 19 次已完成运行」，
       # 加上当前这次实际最多保留 20 条（动作只统计已完成运行，当前运行在运行中不算）。

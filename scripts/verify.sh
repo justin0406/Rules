@@ -117,7 +117,7 @@ LINT_OUT=$(actionlint -no-color .github/workflows/*.yml 2>&1) || {
 [[ -n "$LINT_OUT" ]] && say "$LINT_OUT"
 say "✅ actionlint + shellcheck（run 块）零问题"
 
-# 对独立脚本跑 shellcheck：覆盖 workflow 之外的 rulehdr.sh / verify.sh 自身
+# 对独立脚本跑 shellcheck：覆盖 workflow 之外的 scripts/*.sh（含 ensure_pyyaml / install_singbox / job_summary / verify.sh）
 SC_OUT=$(shellcheck scripts/*.sh 2>&1) || {
   say "$SC_OUT"
   say ""
