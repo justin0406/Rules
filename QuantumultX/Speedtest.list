@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19385
+# 规则统计: 19387
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -10593,6 +10593,7 @@ HOST,speedtest.maisveloz.com.br,Speedtest
 HOST,speedtest.majoblink.com.br,Speedtest
 HOST,speedtest.makasar.myrepublic.net.id,Speedtest
 HOST,speedtest.makasar2.telkomsel.com,Speedtest
+HOST,speedtest.makscommunications.in,Speedtest
 HOST,speedtest.malaguetanet.com.br,Speedtest
 HOST,speedtest.malamik.mx,Speedtest
 HOST,speedtest.malang.globalxtreme.net,Speedtest
@@ -14986,6 +14987,7 @@ HOST,speedtest2.phx.1gservers.com,Speedtest
 HOST,speedtest2.plateautel.net,Speedtest
 HOST,speedtest2.plusnet.com.tr,Speedtest
 HOST,speedtest2.point-broadband.com,Speedtest
+HOST,speedtest2.poohslab.xyz,Speedtest
 HOST,speedtest2.power-speed.at,Speedtest
 HOST,speedtest2.powertel.org,Speedtest
 HOST,speedtest2.premierenet.it,Speedtest
