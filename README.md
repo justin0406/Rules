@@ -68,7 +68,7 @@ https://cdn.jsdelivr.net/gh/justin0406/Rules@main/<平台>/<集合>.<后缀>
 ⁵ Egern 用顶层 `no_resolve: true`，仅对 IP 类规则生效。
 ⁶ Egern 的 `geoip_set` 已映射支持；本次产物中无 GEOIP 条目，故未实际产出，表格按构建逻辑标注。
 ⁷ Loon 的进程规则仅在 macOS 生效，iOS / tvOS 会忽略。
-⁸ QuantumultX 的 `USER-AGENT` 需第三段策略名（构建时注入）。
+⁸ QuantumultX 的 `USER-AGENT` 需第三段策略名（构建时注入）；值与 `URL-REGEX` 一样可含逗号，构建时原样保留、不再被逗号截断。
 ⁹ Egern 的 `and_set` / `or_set` / `not_set` 字段存在，但官方未给出可验证的嵌套写法，暂不产出。
 
 Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样透传。
@@ -156,7 +156,7 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 | 上游 | 许可 | 用于 |
 |---|---|---|
-| [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0；`ip/china_ip.conf` 为 CC BY-SA 2.0 | CN / CDN / ChinaIP / TG / GFW / Speedtest / AI / AppleCN / Direct |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0) | CN / CDN / ChinaIP / TG / GFW / Speedtest / AI / AppleCN / Direct |
 | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | GPL-3.0 | ChinaIP / GFW |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | CC BY-SA 4.0 | GFW |
 | [Elysian-Realme/FuGfConfig](https://github.com/Elysian-Realme/FuGfConfig) | MIT | AppleCN / AppleProxy |
@@ -171,13 +171,24 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 > 其 AI.lsr 另有 38 条 Sukka 未收录的条目，而 GitHub 上没有等价镜像（Repcz/Tool 无 Speedtest 文件、
 > luestr/ProxyResource 无该文件）。上游停止服务时这两个集合会大幅缩水，回归闸门会拦下发布。
 
-每个产物头部都写有 `# 许可:` 与 `# 来源:`，订阅文件离开本仓库后仍可溯源。新增或更换上游时，同步修改 `Merge.yml` 的 `license_for()` 与本表。
+每个产物头部都写有 `# 许可:` 与 `# 来源:`，订阅文件离开本仓库后仍可溯源。新增或更换上游时只改 `sources/sources.yaml`（源表与许可的唯一来源）；本表由 Lint（`scripts/lint_artifacts.py`）逐项核对与 `sources/sources.yaml` 一致，不一致直接构建失败。
 
 ## 构建流水线
 
-`Merge.yml` 共 15 个步骤，以下几项机制值得了解：
+`Merge.yml` 共 10 个步骤，只做编排（检出、下载、装 sing-box、构建、Lint、重叠分析、推送、摘要、清理运行记录）；构建逻辑全部在 `scripts/` 里，可单元测试：
 
-### 上游降级（`.github/upstream-cache/`）
+| 脚本 | 职责 |
+|---|---|
+| `scripts/fetch_sources.py` | 读 `sources/sources.yaml`：curl 加固下载 / 并发 8 / 截断护栏 / 快照降级 / manifest |
+| `scripts/install_singbox.sh` | 固定版本 + 4 平台 sha256 安装/复用 sing-box |
+| `scripts/build_platforms.py` | 归一化 + 五个文本平台转换 + providers 模板 + sing-box JSON/`.srs`/`SOURCES.md`（复用 `scripts/rulecommon.py` 与 `scripts/gen_singbox.py`） |
+| `scripts/lint_artifacts.py` | 推送前 Lint 闸门（结构/计数/重复/provider/许可/回归/README 许可表） |
+| `scripts/job_summary.sh` | Job summary 渲染 |
+| `scripts/conflict.py` | 跨集合重叠报告 |
+
+`tests/` 用 `unittest` 覆盖 glob→regex、归一化/去重、各平台转换（含含逗号的 `USER-AGENT` / `URL-REGEX`）、`sources.yaml` 校验、README 许可表核对、fetch 缓存/截断/重试逻辑。以下几项机制值得了解：
+
+### 上游降级（`.github/upstream-cache/`，实现：`scripts/fetch_sources.py`）
 
 每个上游 URL 在 `.github/upstream-cache/` 有一份「最近一次确认可用」的快照，由 `manifest.tsv` 记录状态（第三列时间戳语义是**最近一次内容变化时间**，即抓取成功且内容有更新；内容未变时保留旧值，不代表最近一次抓取成功的时间）：
 
@@ -200,13 +211,14 @@ Lint 会把本次产物与 `HEAD`（上一版）逐文件比对条目数：
 
 ### 产物 Lint
 
-推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**。
+由 `scripts/lint_artifacts.py` 执行，推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**、README 许可表与 `sources/sources.yaml` 一致。
 
 ### 只读 CI（`.github/workflows/ci.yml`）
 
 PR 与 push 到 `main` 时触发，`permissions: contents: read`，`concurrency` 独立于写队列
 （`repo-write` 只归 Merge / ClearCommits）。依次跑：`actionlint`（含 run 块 shellcheck）、
-`bash -n scripts/*.sh`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`，
+`bash -n scripts/*.sh`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`、
+`python3 -m unittest discover -s tests -v`，
 然后 `scripts/verify.sh --offline -q`——用已提交的 `upstream-cache` 快照做离线重建，
 要求产物与 `HEAD` 逐字节一致。Dependabot 的 actions 升级 PR 也会经过这套闸门。
 
@@ -226,7 +238,7 @@ PR 与 push 到 `main` 时触发，`permissions: contents: read`，`concurrency`
 scripts/verify.sh
 ```
 
-它做三件事：静态检查（`actionlint` 含 run 块 shellcheck、`bash -n`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`）→ 在临时副本里按顺序跑一遍构建 → 报告「推送后 CI 会提交哪些文件」。**不碰当前工作区**：构建与 `RUNNER_TEMP` 都隔离在临时目录（不再共用 `/tmp/dl`，可并发运行），失败也不会留下半成品。
+它做三件事：静态检查（`actionlint` 含 run 块 shellcheck、`bash -n`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`、`python3 -m unittest discover -s tests`）→ 用 PyYAML 解析 `Merge.yml` 并在临时副本里按顺序跑一遍各 run 步骤 → 报告「推送后 CI 会提交哪些文件」。**不碰当前工作区**：构建与 `RUNNER_TEMP` 都隔离在临时目录（不再共用 `/tmp/dl`，可并发运行），失败也不会留下半成品。
 
 ```
 scripts/verify.sh -q               # 只看结论
@@ -239,15 +251,17 @@ VERIFY_SINGBOX_TARBALL=<官方 tarball> scripts/verify.sh --offline -q   # 连 s
 
 ## 本地规则源
 
-上游没有、但需要长期存在的条目，写成 `sources/<名称>.list`，然后在 `Merge.yml` 对应集合的源表里加一行 `local:` 引用：
+上游没有、但需要长期存在的条目，写成 `sources/<名称>.list`，然后在 `sources/sources.yaml` 对应集合的源列表里加一条 `local:` 条目（`upstream: local`）：
 
-```
-Speedtest)
-  cat <<'EOF'
-https://ruleset.skk.moe/List/domainset/speedtest.conf
-https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
-local:sources/Speedtest.list
-EOF
+```yaml
+sets:
+  Speedtest:
+    - url: https://ruleset.skk.moe/List/domainset/speedtest.conf
+      upstream: sukka
+    - url: https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
+      upstream: kelee
+    - local: sources/Speedtest.list
+      upstream: local
 ```
 
 `local:` 路径相对仓库根。它和上游源走**同一条**流水线：一样参与标准化、去重、排序，重复条目不会产生冗余；区别只是不下载、不进 `upstream-cache` 快照——内容本来就跟 git 一起版本化。文件不存在或为空会直接构建失败，不会静默略过。
@@ -270,8 +284,8 @@ EOF
 
 ## 维护
 
-改 `.github/workflows/Merge.yml` 即可。bash 基线为 4.3+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
+改构建逻辑改 `scripts/` 下对应脚本与 `sources/sources.yaml`；改步骤编排改 `.github/workflows/Merge.yml`。bash 基线为 4.3+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
 
-产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时记得同步 `Merge.yml` 的 `license_for()` 与本文档的许可表。
+产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulecommon.py` 的 `render_header()` 统一生成（与旧 `rulehdr.sh` 输出逐字节一致），Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时改 `sources/sources.yaml` 并同步本仓库 README 的许可表（Lint 会核对两者一致）。
 
 `actions/checkout` / `Mattraks/delete-workflow-runs` 等 Action 由 Dependabot 每日检查更新（`.github/dependabot.yml`），均以 commit SHA 固定。
