@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 885
+# 规则统计: 930
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -10,6 +10,8 @@ HOST,app.jianguoyun.com,CN
 HOST,app.viayoo.com,CN
 HOST,assets1.xboxlive.cn,CN
 HOST,assets2.xboxlive.cn,CN
+HOST,autopatchcn.bhsr.com,CN
+HOST,autopatchcn.juequling.com,CN
 HOST,b23.tv,CN
 HOST,cdnstatic.tencentcs.com,CN
 HOST,challenges.cloudflare-cn.com,CN
@@ -25,6 +27,7 @@ HOST,i.dell.com,CN
 HOST,kms.03k.org,CN
 HOST,lv.queniujq.cn,CN
 HOST,media.cdn.queniuqe.com,CN
+HOST,mirrors.huaweicloud.com,CN
 HOST,ocsp.globalsign.com,CN
 HOST,ocsp2.globalsign.com,CN
 HOST,res.viayoo.com,CN
@@ -44,6 +47,8 @@ HOST-SUFFIX,115cdn.net,CN
 HOST-SUFFIX,115img.com,CN
 HOST-SUFFIX,12306.cn,CN
 HOST-SUFFIX,12306.com,CN
+HOST-SUFFIX,123684.com,CN
+HOST-SUFFIX,123865.com,CN
 HOST-SUFFIX,123pan.com,CN
 HOST-SUFFIX,126.com,CN
 HOST-SUFFIX,126.net,CN
@@ -115,6 +120,7 @@ HOST-SUFFIX,abchina.com,CN
 HOST-SUFFIX,ac.cn,CN
 HOST-SUFFIX,acfun.cn,CN
 HOST-SUFFIX,acgvideo.com,CN
+HOST-SUFFIX,adcdownload.apple.com,CN
 HOST-SUFFIX,addlink.cn,CN
 HOST-SUFFIX,aicdn.com,CN
 HOST-SUFFIX,aicoinstorge.com,CN
@@ -147,11 +153,16 @@ HOST-SUFFIX,aliyun.com,CN
 HOST-SUFFIX,aliyuncs.com,CN
 HOST-SUFFIX,aliyundrive.com,CN
 HOST-SUFFIX,aliyundrive.net,CN
+HOST-SUFFIX,allawnfs.com,CN
+HOST-SUFFIX,allawnofs.com,CN
 HOST-SUFFIX,amap.com,CN
 HOST-SUFFIX,amemv.com,CN
 HOST-SUFFIX,anjuke.com,CN
 HOST-SUFFIX,anticheatexpert.com,CN
 HOST-SUFFIX,antpcdn.com,CN
+HOST-SUFFIX,aod.itunes.apple.com,CN
+HOST-SUFFIX,appldnld.apple.com,CN
+HOST-SUFFIX,appldnld.g.aaplimg.com,CN
 HOST-SUFFIX,appsimg.com,CN
 HOST-SUFFIX,aqara.cn,CN
 HOST-SUFFIX,assets.msn.cn,CN
@@ -159,6 +170,7 @@ HOST-SUFFIX,authing.cn,CN
 HOST-SUFFIX,authing.co,CN
 HOST-SUFFIX,autonavi.com,CN
 HOST-SUFFIX,awtmt.com,CN
+HOST-SUFFIX,b.c2r.ts.cdn.office.net,CN
 HOST-SUFFIX,baidu.cn,CN
 HOST-SUFFIX,baidu.com,CN
 HOST-SUFFIX,baidubce.com,CN
@@ -231,6 +243,9 @@ HOST-SUFFIX,cctvpic.com,CN
 HOST-SUFFIX,cdn-go.cn,CN
 HOST-SUFFIX,cdngslb.com,CN
 HOST-SUFFIX,cdnjtzy.com,CN
+HOST-SUFFIX,cds-cdn.v.aaplimg.com,CN
+HOST-SUFFIX,cds.apple.com,CN
+HOST-SUFFIX,cdsassets.apple.com,CN
 HOST-SUFFIX,changyan.com,CN
 HOST-SUFFIX,chaoxing.com,CN
 HOST-SUFFIX,chaoxingv.com,CN
@@ -290,12 +305,15 @@ HOST-SUFFIX,dbank.com,CN
 HOST-SUFFIX,dbankcdn.cn,CN
 HOST-SUFFIX,dbankcdn.com,CN
 HOST-SUFFIX,dbankcloud.com,CN
+HOST-SUFFIX,dbankedge.cn,CN
+HOST-SUFFIX,dbankedge.net,CN
 HOST-SUFFIX,dcarapi.com,CN
 HOST-SUFFIX,dcarimg.com,CN
 HOST-SUFFIX,dcarlive.com,CN
 HOST-SUFFIX,dcarstatic.com,CN
 HOST-SUFFIX,dcarvod.com,CN
 HOST-SUFFIX,dcloud.io,CN
+HOST-SUFFIX,devstreaming-cdn.apple.com,CN
 HOST-SUFFIX,dewu.com,CN
 HOST-SUFFIX,dfcfw.com,CN
 HOST-SUFFIX,dianping.com,CN
@@ -339,6 +357,12 @@ HOST-SUFFIX,douyucdn.cn,CN
 HOST-SUFFIX,douyucdn2.cn,CN
 HOST-SUFFIX,douyuscdn.com,CN
 HOST-SUFFIX,douyutv.com,CN
+HOST-SUFFIX,download.developer.apple.com,CN
+HOST-SUFFIX,download.parallels.cn,CN
+HOST-SUFFIX,download.prss.microsoft.com,CN
+HOST-SUFFIX,download.visualstudio.microsoft.com,CN
+HOST-SUFFIX,download.windowsupdate.com,CN
+HOST-SUFFIX,downloads.prss.microsoft.com,CN
 HOST-SUFFIX,dpfile.com,CN
 HOST-SUFFIX,duapp.com,CN
 HOST-SUFFIX,duba.net,CN
@@ -358,6 +382,7 @@ HOST-SUFFIX,elseviercdn.cn,CN
 HOST-SUFFIX,email.cn,CN
 HOST-SUFFIX,etao.com,CN
 HOST-SUFFIX,eudic.net,CN
+HOST-SUFFIX,f.c2r.ts.cdn.office.net,CN
 HOST-SUFFIX,fang.com,CN
 HOST-SUFFIX,feelgood.cn,CN
 HOST-SUFFIX,feiliao.com,CN
@@ -443,6 +468,8 @@ HOST-SUFFIX,hwccpc.com,CN
 HOST-SUFFIX,hwht.com,CN
 HOST-SUFFIX,hwtrip.com,CN
 HOST-SUFFIX,hwwt8.com,CN
+HOST-SUFFIX,hycdn.cn,CN
+HOST-SUFFIX,hycdn.com,CN
 HOST-SUFFIX,i4.cn,CN
 HOST-SUFFIX,ialicdn.com,CN
 HOST-SUFFIX,ibreader.com,CN
@@ -459,6 +486,8 @@ HOST-SUFFIX,ifeng.com,CN
 HOST-SUFFIX,ifengimg.com,CN
 HOST-SUFFIX,igamecj.com,CN
 HOST-SUFFIX,infoq.cn,CN
+HOST-SUFFIX,iosapps.itunes.apple.com,CN
+HOST-SUFFIX,iosapps.itunes.g.aaplimg.com,CN
 HOST-SUFFIX,ip138.com,CN
 HOST-SUFFIX,ipanda.cn,CN
 HOST-SUFFIX,ipanda.com,CN
@@ -548,7 +577,9 @@ HOST-SUFFIX,meitustat.com,CN
 HOST-SUFFIX,meixincdn.com,CN
 HOST-SUFFIX,meizu.cn,CN
 HOST-SUFFIX,meizu.com,CN
+HOST-SUFFIX,mesu.apple.com,CN
 HOST-SUFFIX,mgtv.com,CN
+HOST-SUFFIX,mhystatic.com,CN
 HOST-SUFFIX,mi-fds.com,CN
 HOST-SUFFIX,mi-idc.com,CN
 HOST-SUFFIX,mi-img.com,CN
@@ -573,6 +604,7 @@ HOST-SUFFIX,mrw.so,CN
 HOST-SUFFIX,msstatic.com,CN
 HOST-SUFFIX,mtyun.com,CN
 HOST-SUFFIX,mubu.com,CN
+HOST-SUFFIX,mvod.itunes.apple.com,CN
 HOST-SUFFIX,mxhichina.com,CN
 HOST-SUFFIX,myalicdn.com,CN
 HOST-SUFFIX,myapp.com,CN
@@ -589,6 +621,7 @@ HOST-SUFFIX,netease.com,CN
 HOST-SUFFIX,netease.im,CN
 HOST-SUFFIX,netstatic.net,CN
 HOST-SUFFIX,news.cn,CN
+HOST-SUFFIX,nexitech.cn,CN
 HOST-SUFFIX,nga.cn,CN
 HOST-SUFFIX,ngabbs.com,CN
 HOST-SUFFIX,niu.com,CN
@@ -598,6 +631,8 @@ HOST-SUFFIX,npmmirror.com,CN
 HOST-SUFFIX,nubia.cn,CN
 HOST-SUFFIX,nubia.com,CN
 HOST-SUFFIX,oceanengine.com,CN
+HOST-SUFFIX,officecdn.microsoft.com,CN
+HOST-SUFFIX,officecdnmac.microsoft.com,CN
 HOST-SUFFIX,officewebapps.cn,CN
 HOST-SUFFIX,okr.com,CN
 HOST-SUFFIX,oneplus.cn,CN
@@ -616,8 +651,11 @@ HOST-SUFFIX,oray.com,CN
 HOST-SUFFIX,oray.net,CN
 HOST-SUFFIX,orayimg.com,CN
 HOST-SUFFIX,org.cn,CN
+HOST-SUFFIX,oscdn.apple.com,CN
 HOST-SUFFIX,oschina.net,CN
 HOST-SUFFIX,osgeo.cn,CN
+HOST-SUFFIX,osxapps.itunes.apple.com,CN
+HOST-SUFFIX,osxapps.itunes.g.aaplimg.com,CN
 HOST-SUFFIX,ourdvs.com,CN
 HOST-SUFFIX,outlook.cn,CN
 HOST-SUFFIX,pchome.net,CN
@@ -733,8 +771,13 @@ HOST-SUFFIX,steam.clngaa.com,CN
 HOST-SUFFIX,steam.ksyna.com,CN
 HOST-SUFFIX,steamchina.com,CN
 HOST-SUFFIX,steamserver.net,CN
+HOST-SUFFIX,storeedge.microsoft.com,CN
+HOST-SUFFIX,streamingaudio.itunes.apple.com,CN
 HOST-SUFFIX,suning.cn,CN
 HOST-SUFFIX,suning.com,CN
+HOST-SUFFIX,swcdn.apple.com,CN
+HOST-SUFFIX,swcdn.g.aaplimg.com,CN
+HOST-SUFFIX,swdist.apple.com,CN
 HOST-SUFFIX,szbdyd.com,CN
 HOST-SUFFIX,t.cn,CN
 HOST-SUFFIX,t3go.cn,CN
@@ -780,6 +823,8 @@ HOST-SUFFIX,udesk.cn,CN
 HOST-SUFFIX,udqqimg.com,CN
 HOST-SUFFIX,unionpay.com,CN
 HOST-SUFFIX,upaiyun.com,CN
+HOST-SUFFIX,updates-http.cdn-apple.com,CN
+HOST-SUFFIX,updates.cdn-apple.com,CN
 HOST-SUFFIX,upyun.com,CN
 HOST-SUFFIX,v-56.com,CN
 HOST-SUFFIX,variflight.com,CN
