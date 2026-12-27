@@ -221,6 +221,89 @@ class LintRegressionTest(unittest.TestCase):
         self.assertIn("::warning:: Surge/AI.list", out.getvalue())
 
 
+class LintReadmeUpstreamsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        helpers.write(self.root / "sources" / "sources.yaml", """schema: 1
+upstreams:
+  sukka:
+    name: SukkaW/Surge
+    license: "AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)"
+  kelee:
+    name: kelee.one/Tool
+    license: "未声明"
+  local:
+    name: 本仓库
+    license: "本仓库 (AGPL-3.0)"
+    readme: false
+sets:
+  Direct:
+    - url: https://ruleset.skk.moe/List/non_ip/direct.conf
+      upstream: sukka
+    - local: sources/Direct.list
+      upstream: local
+  AI:
+    - url: https://git.repcz.link/kelee.one/Tool/Loon/Lsr/AI.lsr
+      upstream: kelee
+""")
+        self.readme = """# Rules
+
+## 许可与上游署名
+
+| 上游 | 许可 | 用于 |
+|---|---|---|
+| [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0) | Direct |
+| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | 未声明 | AI |
+
+> note
+"""
+        helpers.write(self.root / "README.md", self.readme)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def check(self, readme=None):
+        if readme is not None:
+            helpers.write(self.root / "README.md", readme)
+        errs = []
+        lint.check_readme_upstreams(str(self.root), errs)
+        return errs
+
+    def test_matching_table_passes(self):
+        self.assertEqual(self.check(), [])
+
+    def test_repo_readme_passes(self):
+        errs = []
+        lint.check_readme_upstreams(str(helpers.REPO_ROOT), errs)
+        self.assertEqual(errs, [])
+
+    def test_license_mismatch_detected(self):
+        errs = self.check(self.readme.replace(
+            "| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | 未声明 | AI |",
+            "| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | MIT | AI |"))
+        self.assertTrue(any("kelee.one/Tool 许可写作" in e for e in errs), errs)
+
+    def test_used_sets_mismatch_and_missing_row_detected(self):
+        errs = self.check(self.readme.replace("| 未声明 | AI |", "| 未声明 | AI / Direct |"))
+        self.assertTrue(any("kelee.one/Tool 的「用于」列" in e for e in errs), errs)
+        errs = self.check(self.readme.replace(
+            "| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | 未声明 | AI |\n", ""))
+        self.assertTrue(any("许可表缺少上游 kelee.one/Tool" in e for e in errs), errs)
+
+    def test_unknown_upstream_row_detected(self):
+        errs = self.check(self.readme.replace(
+            "| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | 未声明 | AI |",
+            "| [kelee.one/Tool](https://git.repcz.link/kelee.one/Tool) | 未声明 | AI |\n"
+            "| [Someone/Else](https://example.com) | MIT | AI |"))
+        self.assertTrue(any("未在 sources/sources.yaml 登记" in e for e in errs), errs)
+
+    def test_invalid_sources_yaml_reported(self):
+        helpers.write(self.root / "sources" / "sources.yaml", "schema: 2\n")
+        errs = self.check()
+        self.assertTrue(any("sources/sources.yaml" in e for e in errs), errs)
+
+
 class LintFullRepoTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

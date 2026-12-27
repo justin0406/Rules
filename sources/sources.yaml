@@ -1,0 +1,118 @@
+# 上游规则源唯一源表（Merge.yml 的下载步骤由 scripts/fetch_sources.py 读取）。
+#
+# 为什么集中在这里：集合 → 源 URL 的顺序决定产物头部「# 来源:」与拼接顺序（必须确定），
+# 许可信息写在产物的「# 许可:」头部并随订阅文件流通（上游多为 AGPL/GPL 要求保留署名）。
+# 之前同一份信息散落在 Merge.yml 的 urls_for()/license_for() 与 README 许可表三处，
+# 现在以本文件为准：README 的「许可与上游署名」表由 Lint（scripts/lint_artifacts.py）
+# 逐项核对，不一致直接失败。
+#
+# 字段说明：
+#   schema     固定为 1
+#   upstreams  上游许可表：name = 上游项目名（与 README 许可表行首链接文字一致）；
+#              license = 原样写入产物头部的许可字段；readme: false 的本地源不列入 README 表
+#   sets       集合 → 源列表（顺序即拼接顺序）；每条源是 url（远程，https）或
+#              local（相对仓库根的路径，以 local:<path> 记入头部来源），upstream 指向上表
+schema: 1
+
+upstreams:
+  sukka:
+    name: SukkaW/Surge
+    license: "AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)"
+  loyalsoldier:
+    name: Loyalsoldier/surge-rules
+    license: "GPL-3.0"
+  acl4ssr:
+    name: ACL4SSR/ACL4SSR
+    license: "CC BY-SA 4.0"
+  elysian:
+    name: Elysian-Realme/FuGfConfig
+    license: "MIT"
+  fmz200:
+    name: fmz200/wool_scripts
+    license: "GPL-3.0"
+  ealyce:
+    name: EAlyce/conf
+    license: "MIT"
+  kelee:
+    name: kelee.one/Tool
+    license: "未声明"
+  local:
+    name: 本仓库
+    license: "本仓库 (AGPL-3.0)"
+    readme: false
+
+sets:
+  Direct:
+    - url: https://ruleset.skk.moe/List/non_ip/direct.conf
+      upstream: sukka
+    - local: sources/Direct.list
+      upstream: local
+    - local: sources/Direct-CDN.list
+      upstream: local
+  CN:
+    - url: https://ruleset.skk.moe/List/non_ip/domestic.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/ip/domestic.conf
+      upstream: sukka
+  CDN:
+    - url: https://ruleset.skk.moe/List/domainset/cdn.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/non_ip/cdn.conf
+      upstream: sukka
+  ChinaIP:
+    - url: https://ruleset.skk.moe/List/ip/china_ip.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/ip/china_ip_ipv6.conf
+      upstream: sukka
+    - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt
+      upstream: loyalsoldier
+  TG:
+    - url: https://ruleset.skk.moe/List/non_ip/telegram.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/ip/telegram.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/ip/telegram_asn.conf
+      upstream: sukka
+  GFW:
+    - url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+      upstream: acl4ssr
+    - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt
+      upstream: loyalsoldier
+    - url: https://ruleset.skk.moe/List/non_ip/global.conf
+      upstream: sukka
+  Speedtest:
+    - url: https://ruleset.skk.moe/List/domainset/speedtest.conf
+      upstream: sukka
+    - url: https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
+      upstream: kelee
+    - local: sources/Speedtest.list
+      upstream: local
+  AI:
+    - url: https://ruleset.skk.moe/List/non_ip/ai.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf
+      upstream: sukka
+    - url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list
+      upstream: fmz200
+    - url: https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list
+      upstream: ealyce
+    - url: https://git.repcz.link/kelee.one/Tool/Loon/Lsr/AI.lsr
+      upstream: kelee
+  AppleProxy:
+    - url: https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/no-cn-cdn-domain.list
+      upstream: elysian
+  AppleCN:
+    - url: https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/update-domain.list
+      upstream: elysian
+    - url: https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/api-domain.list
+      upstream: elysian
+    - url: https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/cdn-domain.list
+      upstream: elysian
+    - url: https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/domain.list
+      upstream: elysian
+    - url: https://ruleset.skk.moe/List/non_ip/apple_cn.conf
+      upstream: sukka
+    - url: https://ruleset.skk.moe/List/domainset/apple_cdn.conf
+      upstream: sukka
+    - local: sources/AppleCN.list
+      upstream: local

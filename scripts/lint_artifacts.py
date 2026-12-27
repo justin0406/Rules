@@ -571,6 +571,7 @@ def lint_repo(repo_root, work_dir, out=sys.stdout, git_show=None, exempt=None):
             if not os.path.exists(os.path.join(repo_root, f"{p}", f"{name}.{ext}")):
                 errs.append(f"{p}/{name}.{ext} 缺失")
 
+    check_readme_upstreams(repo_root, errs)
     return errs
 
 

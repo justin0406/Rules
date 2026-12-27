@@ -156,7 +156,7 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 | 上游 | 许可 | 用于 |
 |---|---|---|
-| [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0；`ip/china_ip.conf` 为 CC BY-SA 2.0 | CN / CDN / ChinaIP / TG / GFW / Speedtest / AI / AppleCN / Direct |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge)（ruleset.skk.moe） | AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0) | CN / CDN / ChinaIP / TG / GFW / Speedtest / AI / AppleCN / Direct |
 | [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) | GPL-3.0 | ChinaIP / GFW |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | CC BY-SA 4.0 | GFW |
 | [Elysian-Realme/FuGfConfig](https://github.com/Elysian-Realme/FuGfConfig) | MIT | AppleCN / AppleProxy |
@@ -171,7 +171,7 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 > 其 AI.lsr 另有 38 条 Sukka 未收录的条目，而 GitHub 上没有等价镜像（Repcz/Tool 无 Speedtest 文件、
 > luestr/ProxyResource 无该文件）。上游停止服务时这两个集合会大幅缩水，回归闸门会拦下发布。
 
-每个产物头部都写有 `# 许可:` 与 `# 来源:`，订阅文件离开本仓库后仍可溯源。新增或更换上游时，同步修改 `Merge.yml` 的 `license_for()` 与本表。
+每个产物头部都写有 `# 许可:` 与 `# 来源:`，订阅文件离开本仓库后仍可溯源。新增或更换上游时只改 `sources/sources.yaml`（源表与许可的唯一来源）；本表由 Lint（`scripts/lint_artifacts.py`）逐项核对与 `sources/sources.yaml` 一致，不一致直接构建失败。
 
 ## 构建流水线
 
@@ -200,7 +200,7 @@ Lint 会把本次产物与 `HEAD`（上一版）逐文件比对条目数：
 
 ### 产物 Lint
 
-推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**。
+由 `scripts/lint_artifacts.py` 执行，推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**、README 许可表与 `sources/sources.yaml` 一致。
 
 ### 只读 CI（`.github/workflows/ci.yml`）
 
@@ -239,15 +239,17 @@ VERIFY_SINGBOX_TARBALL=<官方 tarball> scripts/verify.sh --offline -q   # 连 s
 
 ## 本地规则源
 
-上游没有、但需要长期存在的条目，写成 `sources/<名称>.list`，然后在 `Merge.yml` 对应集合的源表里加一行 `local:` 引用：
+上游没有、但需要长期存在的条目，写成 `sources/<名称>.list`，然后在 `sources/sources.yaml` 对应集合的源列表里加一条 `local:` 条目（`upstream: local`）：
 
-```
-Speedtest)
-  cat <<'EOF'
-https://ruleset.skk.moe/List/domainset/speedtest.conf
-https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
-local:sources/Speedtest.list
-EOF
+```yaml
+sets:
+  Speedtest:
+    - url: https://ruleset.skk.moe/List/domainset/speedtest.conf
+      upstream: sukka
+    - url: https://git.repcz.link/kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr
+      upstream: kelee
+    - local: sources/Speedtest.list
+      upstream: local
 ```
 
 `local:` 路径相对仓库根。它和上游源走**同一条**流水线：一样参与标准化、去重、排序，重复条目不会产生冗余；区别只是不下载、不进 `upstream-cache` 快照——内容本来就跟 git 一起版本化。文件不存在或为空会直接构建失败，不会静默略过。
@@ -272,6 +274,6 @@ EOF
 
 改 `.github/workflows/Merge.yml` 即可。bash 基线为 4.3+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
 
-产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时记得同步 `Merge.yml` 的 `license_for()` 与本文档的许可表。
+产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时改 `sources/sources.yaml` 并同步本仓库 README 的许可表（Lint 会核对两者一致）。
 
 `actions/checkout` / `Mattraks/delete-workflow-runs` 等 Action 由 Dependabot 每日检查更新（`.github/dependabot.yml`），均以 commit SHA 固定。
