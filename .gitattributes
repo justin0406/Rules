@@ -1,0 +1,12 @@
+# 构建自动生成的产物：GitHub 折叠 diff、语言统计不计入（由 Merge.yml 生成，勿手改）
+Surge/** linguist-generated=true
+Loon/** linguist-generated=true
+QuantumultX/** linguist-generated=true
+mihomo/** linguist-generated=true
+Egern/** linguist-generated=true
+singbox/SOURCES.md linguist-generated=true
+providers/rule-providers.yaml linguist-generated=true
+.github/upstream-cache/** linguist-generated=true
+
+# sing-box rule-set 是二进制，diff 视为二进制避免行级噪音
+*.srs binary linguist-generated=true

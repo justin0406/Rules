@@ -9,7 +9,7 @@
 # 维护提示：
 #   * 新增/删除平台：改 Step 4「初始化平台目录」与对应的 Platform 步骤
 #   * 平台能力差异集中体现为「删哪些规则类型」，均在各 Platform 步骤开头注明依据
-#   * 任何格式/字段/计数问题由 Step 10「Lint artifacts」在推送前拦截
+#   * 格式/字段/计数/重复/provider 兼容性问题由 Step 10「Lint artifacts」在推送前拦截
 #   * bash 基线：CI 用 ubuntu-24.04 自带的 bash 5.x；本地复跑建议用
 #     /opt/homebrew/bin/bash（macOS 自带仍是 3.2）。因此可以使用 bash 4+ 特性，
 #     但仍避免 GNU sed -i / gsed 之类跨平台差异大的写法，保证本地能跑通
@@ -38,8 +38,8 @@ jobs:
     # 固定 24.04 而不是 ubuntu-latest：GitHub 正把 ubuntu-latest 从 24.04 迁往 26.04
     # （2026-10-19 起，2026-11-19 前完成），awk/sed/sort 行为变化会破坏构建确定性。
     runs-on: ubuntu-24.04
-    # 最坏耗时推导：curl --retry 3 = 最多 4 次尝试 × max-time 60s + 2×retry-delay
-    # = 244s/源；AppleCN 有 7 个上游且集合内串行下载 = 约 28.5 分钟。job 上限必须
+    # 最坏耗时推导：curl --retry 3 = 最多 4 次尝试 × max-time 60s + 3×retry-delay
+    # = 246s/源；AppleCN 有 7 个上游且集合内串行下载 = 约 28.7 分钟。job 上限必须
     # 覆盖它，否则全源故障时 job 被砍在半途，快照/manifest 处于半更新状态。
     timeout-minutes: 35
     env:
@@ -213,7 +213,7 @@ jobs:
             return 0
           }
 
-          # 从旧 manifest 里取该源「最近一次成功抓取」的时间
+          # 从旧 manifest 里取该源「最近一次内容变化（抓取成功且内容有更新）」的时间
           last_ok_of() {
             local slug="$1" ts
             [ -f "$CACHE_DIR/manifest.tsv" ] || return 0
@@ -496,27 +496,22 @@ jobs:
             add_header "$out" "$fname" "$WORK/$fname.meta"
           done
 
-          # rule-provider 模板：behavior 由集合内容判定，省掉用户自己数 IP 行。
-          # 判据用 repo/Ruleset（归一化后的原始形态），此时各平台产物尚未生成。
+          # rule-provider 模板：url 指向的 mihomo/*.list 是经典规则文本
+          # （每行 DOMAIN-SUFFIX,... / IP-CIDR,...），因此 behavior 一律 classical。
+          # 不可按集合内容标成 domain / ipcidr：mihomo 的 domain 策略会把整行
+          # 当作字面量域名（静默永不命中），ipcidr 策略用 ParsePrefix 解析整行
+          # 会失败并跳过全部条目（IP 集合直接失效）。classical 按行解析类型前缀。
+          # interval 43200（12h）与仓库更新节奏一致。
           {
             echo '# 由构建自动生成，勿手改（下次构建会覆盖）。'
-            echo '# behavior 判定：纯域名 -> domain；纯 IP -> ipcidr；两者都有 -> classical。'
+            echo '# behavior 一律 classical：url 指向的 mihomo/*.list 是经典规则文本（带类型前缀）；'
+            echo '# 标成 domain/ipcidr 会导致 mihomo 按裸域名/裸 CIDR 解析整行而静默失效。'
             echo '# 用法：把需要的条目粘进 mihomo 配置的 rule-providers: 下。'
             echo 'rule-providers:'
             for file in repo/Ruleset/*.list; do
               fname=$(basename "$file" .list)
-              total=$(grep -cvE '^[[:space:]]*(#|$)' "$file" || true)
-              ip=$(grep -cE '^(IP-CIDR|IP-CIDR6|IP-ASN|GEOIP),' "$file" || true)
-              # 90% 阈值：「纯 IP」集合里混入个别域名（如 skk 的水印条目）不应改判 classical
-              if [ "$ip" -eq 0 ]; then
-                behavior=domain
-              elif [ "$ip" -ge $(( total * 9 / 10 )) ]; then
-                behavior=ipcidr
-              else
-                behavior=classical
-              fi
-              printf '  %s:\n    type: http\n    behavior: %s\n    format: text\n    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/%s.list"\n    path: ./ruleset/%s.list\n    interval: 86400\n' \
-                "$fname" "$behavior" "$fname" "$fname"
+              printf '  %s:\n    type: http\n    behavior: classical\n    format: text\n    url: "https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/%s.list"\n    path: ./ruleset/%s.list\n    interval: 43200\n' \
+                "$fname" "$fname" "$fname"
             done
           } > repo/providers/rule-providers.yaml
 
@@ -720,7 +715,11 @@ jobs:
               else if (type == "DOMAIN-WILDCARD") type = "HOST-WILDCARD"
               else if (type == "IP-CIDR6")       type = "IP6-CIDR"
 
-              print type, $2, policy
+              line = type "," $2 "," policy
+              # 剥掉尾部选项（no-resolve / extended-matching）并改写类型后，同一规则
+              # 可能与已有行完全重复（Surge 里 extended-matching 语义不同，此处已无区别），去重
+              if (seen[line]++) next
+              print line
             }' "$file" > "$out"
 
             add_header "$out" "$fname" "$WORK/$fname.meta"
@@ -788,16 +787,26 @@ jobs:
           export RULES_TMP="$WORK"
           cd repo
 
+          # PyYAML：不用运行期 pip 装未固定版本的包（供应链风险、os.system 还会吞掉失败）。
+          # ubuntu-24.04 runner 的系统包 python3-yaml 随镜像固定；缺失时才装并显式报错。
+          if ! python3 -c 'import yaml' >/dev/null 2>&1; then
+            if command -v apt-get >/dev/null 2>&1; then
+              sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-yaml
+            fi
+          fi
+          if ! python3 -c 'import yaml' >/dev/null 2>&1; then
+            echo "::error::Lint 需要 PyYAML：CI 由 apt 安装 python3-yaml，本地请先安装 python3-yaml / pyyaml"
+            exit 1
+          fi
+
           python3 - <<'PY'
-          import glob, os, re, subprocess, sys
+          import glob, ipaddress, json, os, re, subprocess, sys
 
           try:
               import yaml
           except ImportError:
-              # ubuntu-24.04 的 Python 是 externally-managed（PEP 668），
-              # 不加 --break-system-packages 会直接报错
-              os.system("python3 -m pip install --quiet --break-system-packages pyyaml")
-              import yaml
+              sys.exit("::error::Lint 需要 PyYAML：CI 由 apt 安装 python3-yaml，本地请先安装 python3-yaml / pyyaml")
 
           errs = []
           platforms = ["Surge", "Loon", "QuantumultX", "mihomo", "Egern"]
@@ -808,6 +817,8 @@ jobs:
           ip_types = {"IP-CIDR", "IP-CIDR6", "IP6-CIDR", "IP-ASN", "GEOIP"}
           bad_domain = re.compile(r"[^A-Za-z0-9._\-]")
           bad_wildcard = re.compile(r"[^A-Za-z0-9._\-\*\?]")
+          expected_sets = ["AI", "AppleCN", "AppleProxy", "CDN", "CN", "ChinaIP",
+                           "Direct", "GFW", "Speedtest", "TG"]
 
           for p in platforms + binary_platforms:
               if not glob.glob(f"{p}/*"):
@@ -829,6 +840,7 @@ jobs:
               for f in sorted(glob.glob(f"{p}/*.list")):
                   base = os.path.basename(f)[:-len(".list")]
                   declared, body = None, 0
+                  seen_lines = set()
                   for i, line in enumerate(open(f, encoding="utf-8"), 1):
                       line = line.rstrip("\n")
                       if not line:
@@ -839,6 +851,9 @@ jobs:
                               declared = int(m.group(1))
                           continue
                       body += 1
+                      if line in seen_lines:
+                          errs.append(f"{f}:{i} 重复条目: {line}")
+                      seen_lines.add(line)
                       parts = line.split(",")
                       t = parts[0]
                       if is_qx:
@@ -875,19 +890,32 @@ jobs:
 
           for f in sorted(glob.glob("Egern/*.yaml")):
               declared, body = None, 0
-              for line in open(f, encoding="utf-8"):
+              current_set, seen_by_set = None, {}
+              for i, line in enumerate(open(f, encoding="utf-8"), 1):
                   line = line.rstrip("\n")
                   if line.startswith("#"):
                       m = re.search(r"规则统计[:：]\s*(\d+)", line)
                       if m:
                           declared = int(m.group(1))
                       continue
+                  if re.match(r"^[a-z_]+:\s*$", line):
+                      current_set = line[:-1].rstrip(":")
+                      seen_by_set.setdefault(current_set, set())
+                      continue
                   if line.startswith("  - "):
                       body += 1
+                      # 不同 set 间同值合法（如 domain_set 与 domain_suffix_set 各有同域名），
+                      # 只校验同一个 set 内不重复
+                      if line in seen_by_set.setdefault(current_set, set()):
+                          errs.append(f"{f}:{i} 重复条目: {line.strip()}")
+                      seen_by_set[current_set].add(line)
               if declared is not None and declared != body:
                   errs.append(f"{f}: 头部计数 {declared} 与实际 {body} 不一致")
 
           # sing-box rule-set 魔数：SRS + uint8 version + uint32 rule count
+          # 2.x 版本头为 3 字节魔数 + uint8 version + uint32 rule count；
+          # 用同步骤下载的 sing-box 反编译回 JSON，校验每个字段桶内无重复值
+          singbox_tool = os.path.join(os.environ.get("RULES_TMP", ""), "sing-box")
           for f in sorted(glob.glob("singbox/*.srs")):
               size = os.path.getsize(f)
               with open(f, "rb") as fh:
@@ -896,6 +924,97 @@ jobs:
                   errs.append(f"{f}: 不是 sing-box rule-set（魔数 {magic!r}）")
               elif size < 16:
                   errs.append(f"{f}: 体积异常（{size} B）")
+              if not os.access(singbox_tool, os.X_OK):
+                  errs.append(f"{f}: sing-box 工具不可用（{singbox_tool}），无法校验 .srs 内容与重复")
+                  continue
+              tmp_json = os.path.join(os.environ.get("RULES_TMP", "/tmp"), "lint-srs.json")
+              r = subprocess.run([singbox_tool, "rule-set", "decompile", f, "-o", tmp_json],
+                                 capture_output=True, text=True)
+              if r.returncode != 0:
+                  errs.append(f"{f}: .srs 反编译失败: {r.stderr.strip()[:200]}")
+                  continue
+              try:
+                  data = json.load(open(tmp_json, encoding="utf-8"))
+              except Exception as e:
+                  errs.append(f"{f}: .srs 反编译输出不是合法 JSON: {e}")
+                  continue
+              finally:
+                  if os.path.exists(tmp_json):
+                      os.remove(tmp_json)
+              for rule in data.get("rules", []):
+                  for field, values in rule.items():
+                      if isinstance(values, list):
+                          seen_vals = set()
+                          for v in values:
+                              key = json.dumps(v, sort_keys=True)
+                              if key in seen_vals:
+                                  errs.append(f"{f}: 规则字段 {field} 存在重复值: {v}")
+                              seen_vals.add(key)
+
+          # ---- mihomo rule-providers 模板闸门：behavior 必须与目标文本格式兼容 ----
+          # mihomo/*.list 是经典规则文本（带类型前缀）；behavior 标成 domain/ipcidr
+          # 会被 mihomo 按裸域名/裸 CIDR 解析整行而静默失效，这里逐集合校验。
+          provider_file = "providers/rule-providers.yaml"
+          providers = {}
+          if not os.path.exists(provider_file):
+              errs.append(f"{provider_file} 缺失")
+          else:
+              try:
+                  doc = yaml.safe_load(open(provider_file, encoding="utf-8"))
+                  providers = doc.get("rule-providers", {}) if isinstance(doc, dict) else {}
+                  if not isinstance(providers, dict) or not providers:
+                      errs.append(f"{provider_file}: 缺少 rule-providers 映射")
+                      providers = {}
+              except Exception as e:
+                  errs.append(f"{provider_file}: YAML 解析失败: {str(e).splitlines()[0]}")
+          valid_typed = {
+              "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "DOMAIN-REGEX",
+              "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "PROCESS-NAME",
+              "USER-AGENT", "URL-REGEX", "AND", "OR", "NOT", "DEST-PORT",
+          }
+          for name in expected_sets:
+              entry = providers.get(name)
+              if not isinstance(entry, dict):
+                  errs.append(f"{provider_file}: 缺少集合 {name}")
+                  continue
+              if entry.get("type") != "http":
+                  errs.append(f"{provider_file}: {name}.type 应为 http")
+              if entry.get("format") != "text":
+                  errs.append(f"{provider_file}: {name}.format 应为 text")
+              expected_url = f"https://raw.githubusercontent.com/justin0406/Rules/main/mihomo/{name}.list"
+              if entry.get("url") != expected_url:
+                  errs.append(f"{provider_file}: {name}.url 异常: {entry.get('url')!r}")
+              if entry.get("path") != f"./ruleset/{name}.list":
+                  errs.append(f"{provider_file}: {name}.path 异常: {entry.get('path')!r}")
+              if entry.get("interval") != 43200:
+                  errs.append(f"{provider_file}: {name}.interval 应为 43200")
+              behavior = entry.get("behavior")
+              if behavior not in ("classical", "domain", "ipcidr"):
+                  errs.append(f"{provider_file}: {name}.behavior 非法: {behavior!r}")
+              target = f"mihomo/{name}.list"
+              if not os.path.exists(target):
+                  errs.append(f"{provider_file}: {name} 指向的 {target} 不存在")
+                  continue
+              lines = [ln.strip() for ln in open(target, encoding="utf-8")
+                       if ln.strip() and not ln.startswith("#")]
+              for ln in lines:
+                  if behavior == "classical":
+                      t = ln.split(",", 1)[0]
+                      if "," not in ln or t not in valid_typed:
+                          errs.append(f"{provider_file}: {name} behavior=classical 但 {target} 行非经典规则: {ln[:80]}")
+                          break
+                  elif behavior == "domain":
+                      if "," in ln or not re.fullmatch(r"[A-Za-z0-9._*?+\-]+", ln):
+                          errs.append(f"{provider_file}: {name} behavior=domain 但 {target} 行不是裸域名: {ln[:80]}")
+                          break
+                  elif behavior == "ipcidr":
+                      try:
+                          ipaddress.ip_network(ln, strict=False)
+                      except ValueError:
+                          errs.append(f"{provider_file}: {name} behavior=ipcidr 但 {target} 行不是 CIDR: {ln[:80]}")
+                          break
+          for extra in sorted(set(providers) - set(expected_sets)):
+              errs.append(f"{provider_file}: 未预期的集合 {extra}")
 
           for p in platforms:
               for f in glob.glob(f"{p}/*"):
@@ -989,16 +1108,13 @@ jobs:
                       seen.add(line)
               return dup
 
-          # 一次性豁免（2026-12-09 人工确认放行）：
-          # blackmatrix7/ios_rule_script 已 archived（最后提交 2026-10-27），其
-          # AppleProxy.list 更是自 2025-06 起冻结，故整体移除该源、不做替代。
-          # 移除后 AppleProxy 只剩 FuGfConfig 单源：域名规则的 extended-matching
-          # 严格版仍在，丢掉的是同名的「宽松版」兜底，以及 8 条独有条目
-          # （digicert.com 后缀、PROCESS-NAME LookupViewService 等）。
-          # 键为 (集合名, 本次条目数)：各平台剥离 extended-matching 后行数不同，
-          # 故按平台实测值分别登记；本次发布后基线即更新，不会再命中。
-          ONE_TIME_EXEMPT = {("ChinaIP", 5802),
-                             ("AppleProxy", 43), ("AppleProxy", 38)}
+          # 一次性迁移豁免：键为 (集合名, 上一版条目数, 本次条目数)，只匹配精确的
+          # prev → cur 跳变。发布后基线更新为 prev == cur，三元组自然不再命中
+          # （自动失效，无需手工清理），不会像旧版只判 (集合, cur) 那样永久把集合
+          # 排除在合计闸门外、每轮刷 warning。
+          # 2026-12-09 移除 blackmatrix7 后的 AppleProxy 43/38 与 ChinaIP 5802 迁移
+          # 已被当前基线吸收，故当前无需豁免；将来若再做单次迁移，按三元组登记。
+          ONE_TIME_EXEMPT = set()
 
           deltas = open(os.path.join(os.environ["RULES_TMP"], "deltas.tsv"), "w", encoding="utf-8")
           for p in platforms:
@@ -1011,7 +1127,9 @@ jobs:
                                f"{'' if prev is None else prev}\t{cur}\n")
                   if prev is None:
                       continue
-                  if (os.path.splitext(os.path.basename(f))[0], cur) in ONE_TIME_EXEMPT:
+                  if prev != cur and (
+                      os.path.splitext(os.path.basename(f))[0], prev, cur
+                  ) in ONE_TIME_EXEMPT:
                       print(f"::warning:: 一次性豁免：{f} 条目数 {prev} → {cur}，本次不计入跌幅闸门")
                       exempt_paths.append(f)
                       continue
@@ -1060,11 +1178,9 @@ jobs:
                         f"引用该集合会吞掉整个 TLD")
 
           # 每个集合都必须在每个平台产出 —— 少生成一个平台很难被逐行校验发现
-          expected = ["AI", "AppleCN", "AppleProxy", "CDN", "CN", "ChinaIP",
-                      "Direct", "GFW", "Speedtest", "TG"]
           for p in platforms + binary_platforms:
               ext = "yaml" if p == "Egern" else ("srs" if p == "singbox" else "list")
-              for name in expected:
+              for name in expected_sets:
                   if not os.path.exists(f"{p}/{name}.{ext}"):
                       errs.append(f"{p}/{name}.{ext} 缺失")
 

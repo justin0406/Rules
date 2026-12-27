@@ -29,20 +29,20 @@ https://cdn.jsdelivr.net/gh/justin0406/Rules@main/<平台>/<集合>.<后缀>
 
 例：`https://raw.githubusercontent.com/justin0406/Rules/main/Surge/AI.list`
 
-### 集合规模与构成（2026-11-14 实测值）
+### 集合规模与构成（2026-12-27 实测值）
 
 | 集合 | 条目数 | 说明 |
 |---|---:|---|
-| `ChinaIP` | 11,996 | 中国大陆 IPv4/IPv6 网段 |
-| `Speedtest` | 19,296 | 各国 ISP 测速端点，**95.9% 来自 kelee 的 `SpeedtestInternational.lsr`**（其中 81.9% 为该源独有，其余与 skk 重合）。只为常规测速需求可跳过此集合 |
-| `GFW` | 8,257 | 常见被墙域名 |
-| `CDN` | 4,786 | 全球 CDN 域名；约 1/3 在国内直连不可达（见 `Direct-CDN`） |
-| `Direct` | 1,992 | 直连集合，含 skk 上游 + 本仓库本地源 |
-| `CN` | 878 | 国内常用域名 |
-| `AI` | 330 | AI 服务域名（走代理） |
-| `AppleCN` | 298 | Apple 中国区服务 |
+| `ChinaIP` | 5,810 | 中国大陆 IPv4/IPv6 网段 |
+| `Speedtest` | 19,385 | 各国 ISP 测速端点，**95.9% 来自 kelee 的 `SpeedtestInternational.lsr`**（其中 81.9% 为该源独有，其余与 skk 重合）。只为常规测速需求可跳过此集合 |
+| `GFW` | 8,318 | 常见被墙域名 |
+| `CDN` | 4,792 | 全球 CDN 域名；约 1/3 在国内直连不可达（见 `Direct-CDN`） |
+| `Direct` | 2,423 | 直连集合，含 skk 上游 + 本仓库本地源 |
+| `CN` | 885 | 国内常用域名 |
+| `AI` | 766 | AI 服务域名（走代理） |
+| `AppleCN` | 297 | Apple 中国区服务 |
 | `AppleProxy` | 43 | Apple 需代理的服务（Private Relay / News 等） |
-| `TG` | 34 | Telegram |
+| `TG` | 32 | Telegram |
 
 ## 平台能力差异
 
@@ -77,9 +77,8 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 `providers/rule-providers.yaml` 在构建时按集合内容生成，可直接粘进配置的 `rule-providers:` 下（放在 `providers/` 而不是 `mihomo/`，避免和规则产物混在一个目录）：
 
-- `behavior: domain` —— 纯域名集合（`AppleCN` `AppleProxy` `CDN` `Direct`）
-- `behavior: classical` —— 含 IP 规则的混合集合（`AI` `CN` `GFW` `Speedtest` `TG`）
-- `behavior: ipcidr` —— 纯 IP 集合（`ChinaIP`）
+- 全部集合 `behavior: classical` —— `url` 指向的 `mihomo/<集合>.list` 是经典规则文本（每行带 `DOMAIN-SUFFIX,...` / `IP-CIDR,...` 类型前缀）。mihomo 的 `domain` / `ipcidr` behavior 只接受裸域名 / 裸 CIDR：`ipcidr` 用 `ParsePrefix` 解析整行会失败并跳过全部条目，`domain` 会把整行当作字面量域名导致静默永不命中，因此不能按集合内容改标 `domain` / `ipcidr`
+- `interval: 43200`（12 小时，与仓库更新节奏一致；客户端可按需调整）
 
 本仓库**不产出 `.mrs` 二进制**：mihomo 首次加载文本规则集后会在 `ruleset cache` 目录自行生成 `.mrs`
 缓存，之后启动直接读缓存，服务端预编译只省掉第一次的解析。而 mihomo 的 `convert-ruleset` 不支持
@@ -112,11 +111,11 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | 顺序要求 | 原因 |
 |---|---|
 | **`Direct` 在 `AI` 之前** | 上游 `AI` 也有 `DOMAIN-SUFFIX,z.ai`（走代理），与本仓库 `Direct` 的同一条目冲突；`Direct` 的 `mchost.guru` / `longcat.chat` 后缀还会捕获 `AI` 里的 `trae-api-sg` / `api.longcat.chat` |
-| **`Direct` 在 `CDN` 之前** | `Direct-CDN` 本地源（2,183 条实测可直连的 CDN 域名）与 CDN 集合天然重叠；Direct 在前时这部分走直连，其余 CDN 条目继续走 CDN 策略 |
+| **`Direct` 在 `CDN` 之前** | `Direct-CDN` 本地源（2,213 条实测可直连的 CDN 域名）与 CDN 集合天然重叠；Direct 在前时这部分走直连，其余 CDN 条目继续走 CDN 策略 |
 | **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 28 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
 
 每次构建会跑 `scripts/conflict.py`，把重叠量化后写进 job summary（只报告、不阻断发布），
-调整引用顺序前后可直接对比数字。当前基线（2026-12-10）：精确重复 2,433 组、后缀覆盖 7,642 条、过宽后缀 109 条。
+调整引用顺序前后可直接对比数字。当前基线（2026-12-27）：精确重复 2,433 组、后缀覆盖 7,705 条、过宽后缀 109 条。
 
 过宽后缀里最需要注意的是 `GFW` 的 101 条：上游 `global.conf` 含 `DOMAIN-SUFFIX,de`、`,ai`、`,is`
 这类单标签 TLD 级条目，一旦引用会吞掉整个 TLD。`Direct` 的 `lan` / `local` / `router` 等则是有意为之
@@ -179,12 +178,12 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 ### 上游降级（`.github/upstream-cache/`）
 
-每个上游 URL 在 `.github/upstream-cache/` 有一份「最近一次成功」的快照，由 `manifest.tsv` 记录状态：
+每个上游 URL 在 `.github/upstream-cache/` 有一份「最近一次确认可用」的快照，由 `manifest.tsv` 记录状态（第三列时间戳语义是**最近一次内容变化时间**，即抓取成功且内容有更新；内容未变时保留旧值，不代表最近一次抓取成功的时间）：
 
-- 抓取成功 → 覆盖快照，更新时间戳
+- 抓取成功且内容变化 → 覆盖快照，更新时间戳
+- 抓取成功但内容未变 → 保留旧快照与旧时间戳，避免产生「只改时间」的空提交
 - 抓取失败 / 返回 HTML 挑战页 → 沿用快照继续构建，源在 manifest 中标记降级，并在 job summary 与提交消息里留痕
 - 抓取失败且**没有**快照（新增源从未成功过）→ 直接失败，不猜内容
-- 内容未变则保留旧时间戳，避免产生「只改时间」的空提交
 
 ### 回归闸门
 
@@ -197,7 +196,7 @@ Lint 会把本次产物与 `HEAD`（上一版）逐文件比对条目数：
 
 ### 产物 Lint
 
-推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**。
+推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**。
 
 ### 历史清理
 
@@ -218,7 +217,7 @@ scripts/verify.sh -q    # 只看结论
 scripts/verify.sh -k    # 保留临时目录，排查用
 ```
 
-依赖：`bash` 4+、`actionlint`、`shellcheck`、`curl`、`python3`（Lint 需要 PyYAML，缺失时脚本自建 venv）。
+依赖：`bash` 4+、`actionlint`、`shellcheck`、`curl`、`python3`（Lint 需要 PyYAML：CI 用系统包 `python3-yaml`，本地缺失时脚本自建 venv）。
 
 ## 本地规则源
 
@@ -242,7 +241,7 @@ EOF
 | `sources/Speedtest.list` | 2 | `DOMAIN,speed.skk.moe`（skk 自建测速页）+ `DOMAIN-SUFFIX,radar.cloudflare.com`（Cloudflare Radar 测速）——上游均未收录 |
 | `sources/AppleCN.list` | 5 | Apple ID 认证域名（`appleid` / `gsa` / `idmsa` / `account` / `albert`）。上游已有 `DOMAIN-SUFFIX,apple.com` 覆盖，此处作兜底与显式化 |
 | `sources/Direct.list` | 21 | 中国 AI 服务商国内站（全为 `DOMAIN-SUFFIX`），判定依据见上节 |
-| `sources/Direct-CDN.list` | 2,183 | CDN 集合中「直连安全」子集。2026-11-14 双轮实测建立（1,751 条），2026-11-21 复核：移除 9 条已转为污染/被墙的条目、新增 448 条新晋双轮确认域名。另有 87 条变慢但可达（1.5~3.5s）与 363 条抖动，均保留。2026-12-10 剔除 7 条共享托管域（`pages.dev` `netlify.app` `web.app` `firebaseapp.com` `now.sh` `onrender.com` `codeberg.page`）：这类后缀任何人可部署内容，单人实测不能外推，且与 CDN/GFW 集合主张冲突 |
+| `sources/Direct-CDN.list` | 2,213 | CDN 集合中「直连安全」子集。2026-11-14 双轮实测建立（1,751 条），2026-11-21 复核：移除 9 条已转为污染/被墙的条目、新增 448 条新晋双轮确认域名。另有 87 条变慢但可达（1.5~3.5s）与 363 条抖动，均保留。2026-12-10 剔除 7 条共享托管域（`pages.dev` `netlify.app` `web.app` `firebaseapp.com` `now.sh` `onrender.com` `codeberg.page`）：这类后缀任何人可部署内容，单人实测不能外推，且与 CDN/GFW 集合主张冲突 |
 
 > `Direct-CDN.list` 是网络实测快照，会随时间与网络环境过期。建议每隔一两个月用同样方法（国内 DNS 与国外 DNS 对比 + 大陆宽带直连实测）复核。
 

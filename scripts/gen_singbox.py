@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """把归一化后的规则集转成 sing-box rule-set JSON（version 2）。
 
-只做格式转换，不做能力裁剪决策：规则类型映射不上的（进程名、UA、URL 正则）
-直接丢弃，并在 stderr 汇总每集合丢弃条数，方便核对产出规模。
+只做格式转换与桶内保序去重，不做能力裁剪决策：规则类型映射不上的（进程名、
+UA、URL 正则）直接丢弃，并在 stderr 汇总每集合丢弃条数，方便核对产出规模。
 
 用法：
     python3 scripts/gen_singbox.py <输入目录> <输出目录>
@@ -46,9 +46,16 @@ def glob2regex(pattern: str) -> str:
 
 def convert(path: Path) -> tuple[dict, dict[str, int]]:
     buckets: dict[str, list[str]] = {}
+    seen: dict[str, set[str]] = {}
     dropped: dict[str, int] = {}
 
     def add(field: str, value: str) -> None:
+        # 同一 field 桶内保序去重：剥离 no-resolve 后可能与已有 CIDR 重复，
+        # 逻辑规则转换/不同顺序导入也应在进入 rule-set 前收敛为唯一值
+        bucket_seen = seen.setdefault(field, set())
+        if value in bucket_seen:
+            return
+        bucket_seen.add(value)
         buckets.setdefault(field, []).append(value)
 
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():

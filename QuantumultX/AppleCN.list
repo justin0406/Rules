@@ -1,5 +1,5 @@
 # 规则名称: AppleCN
-# 规则统计: 297
+# 规则统计: 284
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/MIT/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/main/ConfigFile/Surge/Apple/update-domain.list (MIT)
@@ -16,7 +16,6 @@ HOST,aod.itunes.apple.com,AppleCN
 HOST,api-edge.apps.apple.com,AppleCN
 HOST,api.apps.apple.com,AppleCN
 HOST,api.smoot.apple.cn,AppleCN
-HOST,api.smoot.apple.cn,AppleCN
 HOST,api.smoot.apple.com,AppleCN
 HOST,app-site-association.cdn-apple.com,AppleCN
 HOST,appldnld.apple.com,AppleCN
@@ -29,7 +28,6 @@ HOST,captive.apple.com,AppleCN
 HOST,configuration.apple.com,AppleCN
 HOST,download.developer.apple.com,AppleCN
 HOST,downloaddispatch.itunes.apple.com,AppleCN
-HOST,gs-loc-cn.apple.com,AppleCN
 HOST,gs-loc-cn.apple.com,AppleCN
 HOST,gs-loc.apple.com,AppleCN
 HOST,guzzoni.apple.com,AppleCN
@@ -78,16 +76,13 @@ HOST-SUFFIX,amp-api.media.apple.com,AppleCN
 HOST-SUFFIX,app-site-association.cdn-apple.com,AppleCN
 HOST-SUFFIX,appldnld-lb.apple.com.akadns.net,AppleCN
 HOST-SUFFIX,appldnld.apple.com,AppleCN
-HOST-SUFFIX,appldnld.apple.com,AppleCN
 HOST-SUFFIX,appldnld.apple.com.akadns.net,AppleCN
-HOST-SUFFIX,appldnld.g.aaplimg.com,AppleCN
 HOST-SUFFIX,appldnld.g.aaplimg.com,AppleCN
 HOST-SUFFIX,apple-cloudkit.com,AppleCN
 HOST-SUFFIX,apple-mapkit.com,AppleCN
 HOST-SUFFIX,apple.co,AppleCN
 HOST-SUFFIX,apple.com,AppleCN
 HOST-SUFFIX,apple.com.akadns.net,AppleCN
-HOST-SUFFIX,apple.com.cn,AppleCN
 HOST-SUFFIX,apple.com.cn,AppleCN
 HOST-SUFFIX,apple.com.download.ks-cdn.com,AppleCN
 HOST-SUFFIX,apple.com.m.alikunlun.net,AppleCN
@@ -177,7 +172,6 @@ HOST-SUFFIX,iadsdk.apple.com,AppleCN
 HOST-SUFFIX,icloud-content.com,AppleCN
 HOST-SUFFIX,icloud.com,AppleCN
 HOST-SUFFIX,icloud.com.cn,AppleCN
-HOST-SUFFIX,icloud.com.cn,AppleCN
 HOST-SUFFIX,idms-apple.com.akadns.net,AppleCN
 HOST-SUFFIX,images.apple.com.edgekey.net.globalredir.akadns.net,AppleCN
 HOST-SUFFIX,init-kt.apple.com,AppleCN
@@ -203,8 +197,6 @@ HOST-SUFFIX,is4.mzstatic.com,AppleCN
 HOST-SUFFIX,is5-ssl.mzstatic.com,AppleCN
 HOST-SUFFIX,is5.mzstatic.com,AppleCN
 HOST-SUFFIX,itunes-apple.com.akadns.net,AppleCN
-HOST-SUFFIX,itunes-apple.com.akadns.net,AppleCN
-HOST-SUFFIX,itunes.apple.com,AppleCN
 HOST-SUFFIX,itunes.apple.com,AppleCN
 HOST-SUFFIX,itunes.com,AppleCN
 HOST-SUFFIX,itunesconnect.apple.com,AppleCN
@@ -215,18 +207,14 @@ HOST-SUFFIX,ls.apple.com.edgesuite.net,AppleCN
 HOST-SUFFIX,me.com,AppleCN
 HOST-SUFFIX,mensura.cdn-apple.com,AppleCN
 HOST-SUFFIX,mesu-cdn.apple.com.akadns.net,AppleCN
-HOST-SUFFIX,mesu-cdn.apple.com.akadns.net,AppleCN
 HOST-SUFFIX,mesu-cdn.origin-apple.com.akadns.net,AppleCN
 HOST-SUFFIX,mesu-china.apple.com.akadns.net,AppleCN
-HOST-SUFFIX,mesu.apple.com,AppleCN
 HOST-SUFFIX,mesu.apple.com,AppleCN
 HOST-SUFFIX,mesu.g.aaplimg.com,AppleCN
 HOST-SUFFIX,ml.cdn-apple.com,AppleCN
 HOST-SUFFIX,music.apple.com,AppleCN
-HOST-SUFFIX,music.apple.com,AppleCN
 HOST-SUFFIX,mzstatic.com,AppleCN
 HOST-SUFFIX,ocsp-lb.apple.com.akadns.net,AppleCN
-HOST-SUFFIX,ocsp.apple.com,AppleCN
 HOST-SUFFIX,ocsp.apple.com,AppleCN
 HOST-SUFFIX,ocsp.g.aaplimg.com,AppleCN
 HOST-SUFFIX,ocsp2.apple.com,AppleCN
@@ -270,7 +258,6 @@ HOST-SUFFIX,swdist.apple.com,AppleCN
 HOST-SUFFIX,swdist.apple.com.akadns.net,AppleCN
 HOST-SUFFIX,swquery.apple.com,AppleCN
 HOST-SUFFIX,swscan-cdn.apple.com.akadns.net,AppleCN
-HOST-SUFFIX,swscan.apple.com,AppleCN
 HOST-SUFFIX,swscan.apple.com,AppleCN
 HOST-SUFFIX,sylvan.apple.com,AppleCN
 HOST-SUFFIX,tj-pod1-smp-device.apple.com,AppleCN
