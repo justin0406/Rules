@@ -12,8 +12,8 @@
 #
 # 做的事：
 #   1. 静态检查：actionlint（含 run 块 shellcheck）、bash -n、shellcheck scripts/*.sh、
-#      python3 -m py_compile scripts/*.py
-#   2. 把仓库复制到临时目录，抽出 Merge.yml 的各步骤按顺序本地跑一遍
+#      python3 -m py_compile scripts/*.py、tests/ 单元测试（unittest discover）
+#   2. 把仓库复制到临时目录，用 PyYAML 解析 Merge.yml 并按顺序本地跑一遍各 run 步骤
 #      （RUNNER_TEMP 隔离在临时目录内，不再共用全局 /tmp/dl）
 #   3. 报告「这次构建会产生哪些产物变更」——等于 CI 推上去会提交什么
 #
@@ -95,6 +95,9 @@ if ! python3 -c 'import yaml' >/dev/null 2>&1; then
   fi
 fi
 
+PY3="python3"
+if [[ -n "$OTHER_PY" ]]; then PY3="$OTHER_PY/python3"; fi
+
 REAL_CURL=$(command -v curl)
 
 say "bash        $BASH_VER  ($BASH_BIN)"
@@ -140,11 +143,23 @@ fi
 rm -rf scripts/__pycache__
 say "✅ py_compile scripts/*.py 通过"
 
+# 单元测试（tests/，纯 unittest；不写 __pycache__）
+if [[ -d tests ]]; then
+  if ! TEST_OUT=$(PYTHONDONTWRITEBYTECODE=1 "$PY3" -m unittest discover -s tests -q 2>&1); then
+    rm -rf tests/__pycache__ scripts/__pycache__
+    say "$TEST_OUT"
+    say "❌ tests/ 单元测试未通过"
+    exit 1
+  fi
+  rm -rf tests/__pycache__ scripts/__pycache__
+  say "✅ unittest tests/ 通过"
+fi
+
 # ── 2. 临时副本里按顺序跑构建步骤 ─────────────────────────────────────────
 step "2/3  本地构建"
 WORK_ROOT=$(mktemp -d)
 cleanup() {
-  rm -rf "$REPO_DIR/scripts/__pycache__"
+  rm -rf "$REPO_DIR/scripts/__pycache__" "$REPO_DIR/tests/__pycache__"
   if [[ "$KEEP" == "1" ]]; then
     say ""
     say "临时目录已保留：$WORK_ROOT"
@@ -164,29 +179,25 @@ git -C "$COPY" add -A >/dev/null 2>&1 || true
 git -C "$COPY" -c user.name=verify -c user.email=verify@local \
   commit -q --allow-empty -m "verify baseline" >/dev/null 2>&1 || true
 
-# 从 Merge.yml 抽出各步骤的 run 块（跳过 checkout / push / 清理运行记录）
-python3 - "$COPY" "$WORK_ROOT/steps.sh" <<'PY'
-import re, sys
+# 从 Merge.yml 抽出各步骤的 run 块（YAML 解析；跳过 checkout / push / 清理运行记录）
+"$PY3" - "$COPY" "$WORK_ROOT/steps.sh" <<'PY'
+import sys, yaml
+
 repo, out = sys.argv[1], sys.argv[2]
-wf = open(f"{repo}/.github/workflows/Merge.yml", encoding="utf-8").read()
-body = wf[wf.index("\n    steps:\n"):]
-blocks = re.split(r"\n      - name: ", body)[1:]
+with open(f"{repo}/.github/workflows/Merge.yml", encoding="utf-8") as fh:
+    wf = yaml.safe_load(fh)
+steps = wf["jobs"]["Build"]["steps"]
 SKIP = {"Checkout Repository", "Push Update", "Cleanup Workflow"}
 with open(out, "w", encoding="utf-8") as f:
-    for blk in blocks:
-        name = blk.split("\n")[0].strip()
-        if name in SKIP:
+    for step in steps:
+        name = step.get("name", "")
+        if name in SKIP or "run" not in step:
             continue
-        m = re.search(r"^        run: \|\n((?:          .*\n|\n)*)", blk, re.M)
-        if not m:
-            continue
+        f.write(f"# ==== {name}\n")
         # CI 里每个 step 是独立 shell，起点都是工作区根；拼成单个脚本后
         # 前面步骤的 `cd repo` 会泄漏，这里显式复位，否则后续步骤路径全错
-        f.write(f"# ==== {name}\n")
         f.write('cd "$(cd "$(dirname "$0")" && pwd)"\n')
-        f.write("\n".join(l[10:] if l.startswith("          ") else l
-                          for l in m.group(1).split("\n")))
-        f.write("\n")
+        f.write(step["run"].rstrip("\n") + "\n")
 PY
 
 # workflow 里有「必须在 Rules 仓库运行」的护栏，这里按 origin 推断 owner/repo
