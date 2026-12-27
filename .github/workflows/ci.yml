@@ -1,0 +1,81 @@
+# =============================================================================
+# 只读 CI：PR / push 到 main 时的静态检查 + 离线重建校验（F-13）
+#
+# 与 Merge.yml 的分工：Merge 负责「抓上游 → 构建 → 推送」；本 workflow 只做
+# 合并前的闸门，权限只有 contents: read，不写仓库、不删运行记录、不触发其它 workflow。
+# concurrency group 刻意与 Merge/ClearCommits 的 repo-write 分开：只读检查不占用
+# 写队列，也不会被写队列「新 pending 挤掉旧 pending」的语义影响。
+# =============================================================================
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # 与 Merge.yml 一致钉 ubuntu-24.04，避免 ubuntu-latest 迁移带来的工具差异
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 只读 CI 不需要把 token 持久化进 .git/config
+          persist-credentials: false
+
+      - name: Install check tools
+        run: |
+          set -euo pipefail
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            shellcheck python3-yaml jq
+          # actionlint 固定版本 + sha256（官方 release checksums.txt，linux-amd64）
+          ACTIONLINT_VERSION=1.7.12
+          ACTIONLINT_SHA256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          TARBALL="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -fsSL --retry 2 --retry-delay 2 \
+            --connect-timeout 10 --max-time 60 --max-filesize 10485760 \
+            --proto '=https' --proto-redir '=https' --max-redirs 3 \
+            -o "$TARBALL" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  ${TARBALL}" | sha256sum -c -
+          tar xzf "$TARBALL" -C "$RUNNER_TEMP" actionlint
+          sudo install -m 0755 "$RUNNER_TEMP/actionlint" /usr/local/bin/actionlint
+          actionlint -version
+          shellcheck --version | sed -n "1,2p"
+          python3 -c 'import yaml'
+
+      - name: Static checks
+        run: |
+          set -euo pipefail
+          actionlint -no-color .github/workflows/*.yml
+          bash -n scripts/*.sh
+          shellcheck scripts/*.sh
+          python3 -m py_compile scripts/*.py
+          rm -rf scripts/__pycache__
+
+      - name: Offline verify (deterministic rebuild)
+        run: |
+          set -euo pipefail
+          # sing-box 资产与 Merge.yml 使用同一版本与同一份固定 sha256
+          # （升级版本时两处同步更新）；下载后再次校验摘要，verify.sh --offline
+          # 用 VERIFY_SINGBOX_TARBALL 读取它，全程不访问上游规则源
+          SINGBOX_VERSION=1.14.8
+          SINGBOX_SHA256=6e8f1df4be5a483351e55a2e6ab24e21b7a2c804d2d787a7899c7a969ee9f9b7
+          TARBALL="$RUNNER_TEMP/sing-box.tar.gz"
+          curl -fsSL --retry 3 --retry-delay 2 --retry-connrefused \
+            --connect-timeout 10 --max-time 60 --max-filesize 67108864 \
+            --proto '=https' --proto-redir '=https' --max-redirs 3 \
+            -o "$TARBALL" \
+            "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz"
+          echo "${SINGBOX_SHA256}  ${TARBALL}" | sha256sum -c -
+          VERIFY_SINGBOX_TARBALL="$TARBALL" scripts/verify.sh --offline -q

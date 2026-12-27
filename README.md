@@ -115,7 +115,8 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 | **`AppleCN` 在 `AppleProxy` 之前** | AppleProxy 有 28 条 iTunes/开发者 CDN 条目会被 AppleCN 覆盖（顺序对则直连，符合设计）；反向地 AppleCN 里 `apps` / `updates.cdn-apple` 等 20 条也会被 AppleProxy 后缀覆盖——顺序错了 Apple 国内服务会绕道代理（认证/激活对出口 IP 敏感，走代理实测 503） |
 
 每次构建会跑 `scripts/conflict.py`，把重叠量化后写进 job summary（只报告、不阻断发布），
-调整引用顺序前后可直接对比数字。当前基线（2026-12-27）：精确重复 2,433 组、后缀覆盖 7,705 条、过宽后缀 109 条。
+调整引用顺序前后可直接对比数字。当前基线（2026-12-27）：精确重复 2,420 组（只统计跨集合重叠；同一集合内 `extended-matching` 变体与普通行同值属集合内部问题，不计入）、
+后缀覆盖 2,051 条（只统计多标签后缀；单标签后缀派生覆盖 5,654 条单列，不计入顺序竞争基线）、过宽后缀 109 条。
 
 过宽后缀里最需要注意的是 `GFW` 的 101 条：上游 `global.conf` 含 `DOMAIN-SUFFIX,de`、`,ai`、`,is`
 这类单标签 TLD 级条目，一旦引用会吞掉整个 TLD。`Direct` 的 `lan` / `local` / `router` 等则是有意为之
@@ -182,8 +183,11 @@ Loon 的 `DOMAIN-WILDCARD` 支持 `*`、`?`、`[...]`（build 1008+），原样�
 
 - 抓取成功且内容变化 → 覆盖快照，更新时间戳
 - 抓取成功但内容未变 → 保留旧快照与旧时间戳，避免产生「只改时间」的空提交
-- 抓取失败 / 返回 HTML 挑战页 → 沿用快照继续构建，源在 manifest 中标记降级，并在 job summary 与提交消息里留痕
+- 抓取失败 / 返回 HTML 挑战页或 JSON 错误体 / 非空行不足 3 行 → 沿用快照继续构建，源在 manifest 中标记降级，并在 job summary 与提交消息里留痕（提交消息逐条列出降级源与原因，最多 5 条）
+- 抓取返回 HTTP 200 但不像规则集 / 疑似截断 → 对同一 URL 带 `Cache-Control: no-cache` 重试 1 次，仍失败才降级
+- 响应疑似截断（非空行数 < 旧快照的 90%，阈值 `SNAPSHOT_MIN_RATIO` 可调）→ 视为可疑响应，沿用旧快照并在 manifest 标 `响应疑似截断`，**不覆盖快照**
 - 抓取失败且**没有**快照（新增源从未成功过）→ 直接失败，不猜内容
+- curl 带硬上限：仅 https（重定向也是）、最多 3 次重定向、单响应 ≤ 5 MiB、单次 `max-time 30s`；所有上游源摊平为唯一 URL 限流并发（并发 8），集合内不再串行；同一 URL 重复登记会在下载前被断言拦下
 
 ### 回归闸门
 
@@ -198,9 +202,21 @@ Lint 会把本次产物与 `HEAD`（上一版）逐文件比对条目数：
 
 推送前校验：字段结构与平台越权选项、域名/WILDCARD 字符集、头部计数与实际条目数一致、Egern YAML 可解析、各平台产物重复条目/重复规则值 = 0、`providers/rule-providers.yaml` 的 behavior/url 与对应文件格式匹配、每个集合在每个平台都有产出、**`# 许可:` / `# 来源:` 缺失即失败**。
 
+### 只读 CI（`.github/workflows/ci.yml`）
+
+PR 与 push 到 `main` 时触发，`permissions: contents: read`，`concurrency` 独立于写队列
+（`repo-write` 只归 Merge / ClearCommits）。依次跑：`actionlint`（含 run 块 shellcheck）、
+`bash -n scripts/*.sh`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`，
+然后 `scripts/verify.sh --offline -q`——用已提交的 `upstream-cache` 快照做离线重建，
+要求产物与 `HEAD` 逐字节一致。Dependabot 的 actions 升级 PR 也会经过这套闸门。
+
 ### 历史清理
 
-`ClearCommits.yml`（仅手动触发，`workflow_dispatch`）把历史重建为单提交，同时删除旧的运行记录。与 `Merge` 共用 `concurrency: repo-write` 排队，避免 force-push 与自动构建竞态。
+`ClearCommits.yml`（仅手动触发，`workflow_dispatch`）把历史重建为单提交，同时删除旧的运行记录。
+
+- **安全守卫**：强推前 `git fetch origin main` 并校验远端 main 仍等于本次检出的提交，不一致直接拒绝；push 使用 `--force-with-lease=refs/heads/main:<核验过的远端 SHA>`，若 fetch 之后远端又被更新（人类提交或未走队列的 push）会被拒绝而不是静默覆盖。
+- **并发/排队语义**：与 `Merge` 共用 `concurrency: repo-write`（`cancel-in-progress: false`）能防止两者同时运行，但 GitHub 的排队语义是「同 group 中新排队的 pending run 会取代先前仍 pending 的 run」。执行前请避开 Merge 的定时点（UTC 00:05 / 12:05），不要同时手动触发两个 workflow；若 ClearCommits 被挤掉或拒绝，确认远端状态后重新触发即可。
+- **强推的不可逆影响**：重建后旧 commit SHA 全部失效（外部引用旧 SHA 的 PR/issue 链接、fork 同步会失效），jsDelivr `@main` 分支缓存也会整体失效并回源一次。确认可以接受再执行。
 
 ## 本地验证
 
@@ -210,14 +226,16 @@ Lint 会把本次产物与 `HEAD`（上一版）逐文件比对条目数：
 scripts/verify.sh
 ```
 
-它做三件事：`actionlint`（含 `shellcheck`，校验 workflow 语义与内嵌脚本）→ 在临时副本里按顺序跑一遍构建 → 报告「推送后 CI 会提交哪些文件」。**不碰当前工作区**：构建在临时目录进行，失败也不会留下半成品。
+它做三件事：静态检查（`actionlint` 含 run 块 shellcheck、`bash -n`、`shellcheck scripts/*.sh`、`python3 -m py_compile scripts/*.py`）→ 在临时副本里按顺序跑一遍构建 → 报告「推送后 CI 会提交哪些文件」。**不碰当前工作区**：构建与 `RUNNER_TEMP` 都隔离在临时目录（不再共用 `/tmp/dl`，可并发运行），失败也不会留下半成品。
 
 ```
-scripts/verify.sh -q    # 只看结论
-scripts/verify.sh -k    # 保留临时目录，排查用
+scripts/verify.sh -q               # 只看结论
+scripts/verify.sh -k               # 保留临时目录，排查用
+scripts/verify.sh --offline        # 离线重建：上游源用 upstream-cache 快照「应答」，产物须与 HEAD 字节级一致
+VERIFY_SINGBOX_TARBALL=<官方 tarball> scripts/verify.sh --offline -q   # 连 sing-box 下载也不出网（CI 用法）
 ```
 
-依赖：`bash` 4+、`actionlint`、`shellcheck`、`curl`、`python3`（Lint 需要 PyYAML：CI 用系统包 `python3-yaml`，本地缺失时脚本自建 venv）。
+依赖：`bash` 4.3+（下载步骤使用 `wait -n`）、`actionlint`、`shellcheck`、`curl`、`python3`（Lint 需要 PyYAML：CI 用系统包 `python3-yaml`，本地缺失时脚本自建 venv）。
 
 ## 本地规则源
 
@@ -252,7 +270,7 @@ EOF
 
 ## 维护
 
-改 `.github/workflows/Merge.yml` 即可。bash 基线为 4+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
+改 `.github/workflows/Merge.yml` 即可。bash 基线为 4.3+：CI 用 ubuntu-24.04 自带的 bash 5.x，本地复跑用 `brew install bash` 后的 `/opt/homebrew/bin/bash`（macOS 自带仍是 3.2）。
 
 产物头部（规则名称 / 统计 / 许可 / 来源）由 `scripts/rulehdr.sh` 统一生成，Surge / Loon / QuantumultX / mihomo / Egern 五个文本平台共用同一份实现——改头部格式只改这一个文件。sing-box 产二进制，带不了文本头，许可与来源改由 `singbox/SOURCES.md` 承载。新增上游源时记得同步 `Merge.yml` 的 `license_for()` 与本文档的许可表。
 
