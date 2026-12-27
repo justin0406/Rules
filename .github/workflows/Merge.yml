@@ -38,10 +38,14 @@ jobs:
     # 固定 24.04 而不是 ubuntu-latest：GitHub 正把 ubuntu-latest 从 24.04 迁往 26.04
     # （2026-10-19 起，2026-11-19 前完成），awk/sed/sort 行为变化会破坏构建确定性。
     runs-on: ubuntu-24.04
-    # 最坏耗时推导：curl --retry 3 = 最多 4 次尝试 × max-time 60s + 3×retry-delay
-    # = 246s/源；AppleCN 有 7 个上游且集合内串行下载 = 约 28.7 分钟。job 上限必须
-    # 覆盖它，否则全源故障时 job 被砍在半途，快照/manifest 处于半更新状态。
-    timeout-minutes: 35
+    # 最坏耗时推导（下载已摊平为唯一 URL 限流并发，MAX_PARALLEL=8）：
+    #   * 单个远程源：curl --retry 3 = 最多 4 次尝试 × max-time 30s + 3 × retry-delay 2s
+    #     = 126s；plausible 失败重试一次（--retry 1、max-time 30s、sleep 1）最坏
+    #     30 + 1 + 2×30 + 1 = 92s，不超过传输层上界
+    #   * 28 个唯一远程 URL ÷ 8 = ceil(28/8)=4 轮 × 126s = 504s ≈ 8.4 分钟
+    #   * sing-box 资产下载同样是硬上限（--retry 3、max-time 60s）= 4×60+3×2 = 246s ≈ 4.1 分钟
+    #   * 其余构建 + Lint 约 1 分钟 → 理论上限约 8.4 + 4.1 + 1 = 13.5 分钟 < 15 分钟
+    timeout-minutes: 15
     env:
       TZ: "Asia/Shanghai"
       LC_ALL: C # 让 sort 的排序结果与 locale 无关
@@ -65,6 +69,9 @@ jobs:
       #   * 抓取失败且没有快照（新增源从未成功过）-> 直接失败，不猜内容
       # 目的：上游偶发 5xx、超时、返回 HTML 挑战页时，订阅不会静默缺规则，
       #       日常构建也不会因为一个第三方源抖动而中断。
+      #
+      # 并发模型：所有集合的远程源摊平成一个任务表，按唯一 URL 限流并发
+      # （MAX_PARALLEL=8），集合内不再串行；下载完成后再按源表顺序拼回各集合。
       # =========================================================================
       - name: Download upstream sources
         run: |
@@ -80,7 +87,7 @@ jobs:
           # 都用 "${RUNNER_TEMP:-/tmp}/dl" 派生同一目录，不写死 /tmp/dl
           WORK="${RUNNER_TEMP:-/tmp}/dl"
           rm -rf "$WORK"
-          mkdir -p "$CACHE_DIR" "$WORK" repo/Ruleset
+          mkdir -p "$CACHE_DIR" "$WORK" "$WORK/failed" repo/Ruleset
 
           RULESET_SETS="Direct CN CDN ChinaIP TG GFW Speedtest AI AppleProxy AppleCN"
 
@@ -199,6 +206,11 @@ jobs:
             esac
           }
 
+          # 非空行数：plausible 与截断护栏共用同一口径
+          nonempty_lines() {
+            grep -cv '^[[:space:]]*$' "$1" 2>/dev/null || true
+          }
+
           # HTML 挑战页、被截断的响应不能写进快照，否则会把垃圾固化成「最近一次成功」。
           # 除 HTML 探测外再加两道校验：整文件合法 JSON 一定是错误响应（规则集从来
           # 不是 JSON）；非空行过少的响应（JSON 错误体、纯文本 5xx）不可信。
@@ -208,9 +220,36 @@ jobs:
             [[ -s "$f" ]] || return 1
             grep -qiE '<!doctype|<html|<head|<body' < <(head -c 400 "$f") && return 1
             jq -e . "$f" >/dev/null 2>&1 && return 1
-            lines=$(grep -cv '^[[:space:]]*$' "$f" 2>/dev/null || true)
+            lines=$(nonempty_lines "$f")
             [[ "${lines:-0}" -ge 3 ]] || return 1
             return 0
+          }
+
+          # 截断护栏：旧快照存在且新响应非空行数不足旧快照的 90% 时，视为疑似被
+          # CDN/代理截断，走降级快照并在 manifest 标「响应疑似截断」，不覆盖旧快照。
+          # 阈值 SNAPSHOT_MIN_RATIO（百分数）默认 90，可用环境变量临时调整。
+          # 用乘法比较避免浮点：nl*100 >= ol*pct
+          snapshot_guard() { # $1=新响应 $2=旧快照；0=通过（或无旧快照） 1=疑似截断
+            local new="$1" old="$2" nl ol pct="${SNAPSHOT_MIN_RATIO:-90}"
+            [[ -f "$old" ]] || return 0
+            nl=$(nonempty_lines "$new"); nl=${nl:-0}
+            ol=$(nonempty_lines "$old"); ol=${ol:-0}
+            if (( ol == 0 )); then
+              return 0
+            fi
+            if (( nl * 100 >= ol * pct )); then
+              return 0
+            fi
+            return 1
+          }
+
+          # 校验下载结果：返回空串=可用，否则输出降级原因（与 manifest 第 4 列一致）
+          check_response() { # $1=响应文件 $2=旧快照
+            if ! plausible "$1"; then
+              printf '%s' "响应不是规则集"
+            elif ! snapshot_guard "$1" "$2"; then
+              printf '%s' "响应疑似截断"
+            fi
           }
 
           # 从旧 manifest 里取该源「最近一次内容变化（抓取成功且内容有更新）」的时间
@@ -221,79 +260,150 @@ jobs:
             printf '%s' "$ts"
           }
 
-          pids=""
+          # curl 硬上限（F-04）：
+          #   --proto/--proto-redir '=https'  只允许 https，重定向也不能降级到 http（本地源不走 curl）
+          #   --max-redirs 3                  限制重定向链，防循环
+          #   --max-filesize 5242880          单响应 5 MiB 上限（当前最大源 ~0.63 MB），防异常大响应写满临时盘
+          #   --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 2 --retry-connrefused
+          #     单源最坏 4 次尝试 × 30s + 3 × 2s = 126s（推导见 job timeout-minutes 注释）
+          # CURL_RETRY_OPTS 用于「HTTP 200 但不是规则集/疑似截断」时对同一 URL 重试一次：
+          # 带 Cache-Control: no-cache 绕开中间缓存，只重试 1 次（最坏 2×30s+1s）
+          CURL_OPTS=(
+            -fsSL
+            --retry 3 --retry-delay 2 --retry-connrefused
+            --connect-timeout 10 --max-time 30
+            --max-filesize 5242880
+            --proto '=https' --proto-redir '=https' --max-redirs 3
+          )
+          CURL_RETRY_OPTS=(
+            -fsSL
+            -H 'Cache-Control: no-cache'
+            --retry 1 --retry-delay 1 --retry-connrefused
+            --connect-timeout 10 --max-time 30
+            --max-filesize 5242880
+            --proto '=https' --proto-redir '=https' --max-redirs 3
+          )
+
+          # 摊平任务表：url<TAB>set（按 RULESET_SETS 与 urls_for 顺序，保持确定性）
+          # 同时生成每集合的 meta（来源与许可）与空输出文件
+          URL_MAP="$WORK/urls.tab"
+          : > "$URL_MAP"
           for name in $RULESET_SETS; do
-            (
-              output_file="repo/Ruleset/${name}.list"
-              : > "$output_file"
-              # 该集合的来源与许可，写进产物头部（见各 Platform 步骤的 add_header）
-              meta_file="$WORK/${name}.meta"
-              : > "$meta_file"
-              while IFS= read -r url; do
-                url="${url#"${url%%[![:space:]]*}"}"   # 去前导空白（heredoc 缩进）
-                [ -n "$url" ] || continue
-
-                printf '%s\t%s\n' "$url" "$(license_for "$url")" >> "$meta_file"
-
-                # 本地源：写成 local:<repo 内路径>。不下载、不进快照（内容本来就跟着 git 走），
-                # 其余流程与上游源完全一样——同一条去重排序流水线，没有旁路
-                case "$url" in
-                  local:*)
-                    src="repo/${url#local:}"
-                    if [[ ! -s "$src" ]]; then
-                      echo "::error::本地源不存在或为空：$url"
-                      exit 1
-                    fi
-                    cat "$src" >> "$output_file"
-                    printf '\n' >> "$output_file"
-                    continue
-                    ;;
-                esac
-
-                slug=$(slug_for "$url")
-                cache="$CACHE_DIR/${slug}.txt"
-                part="$WORK/${slug}.part"
-                reason=""
-
-                if ! curl -fsSL --retry 3 --retry-delay 2 --retry-connrefused \
-                     --connect-timeout 10 --max-time 60 -o "$part" "$url"; then
-                  reason="下载失败"
-                elif ! plausible "$part"; then
-                  reason="响应不是规则集"
-                fi
-
-                if [[ -z "$reason" ]]; then
-                  # 内容没变就保留旧时间戳：否则每次运行都会产生一个「只改了 manifest 时间」
-                  # 的空提交，历史里全是噪音
-                  if [[ -f "$cache" ]] && cmp -s "$part" "$cache"; then
-                    ts="$(last_ok_of "$slug")"
-                  else
-                    mv "$part" "$cache"
-                    ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-                  fi
-                  printf '%s\t%s\t%s\tok\n' \
-                    "$slug" "$url" "$ts" > "$WORK/${slug}.tsv"
-                elif [[ -f "$cache" ]]; then
-                  # 沿用最近一次成功的内容；时间戳保持旧值，一眼能看出快照有多旧
-                  printf '%s\t%s\t%s\t%s\n' \
-                    "$slug" "$url" "$(last_ok_of "$slug")" "$reason" > "$WORK/${slug}.tsv"
-                else
-                  printf '%s\t%s\t%s\t%s\n' "$slug" "$url" "" "$reason" > "$WORK/${slug}.tsv"
-                  echo "::error::上游不可用且没有可沿用的历史快照：${url}（${reason}）"
-                  exit 1
-                fi
-
-                # 新抓与沿用都从快照读取内容：两条路径产出的中间文件格式完全一致
-                cat "$cache" >> "$output_file"
-                printf '\n' >> "$output_file"
-              done <<< "$(urls_for "$name")"
-            ) &
-            pids="$pids $!"
+            : > "repo/Ruleset/${name}.list"
+            meta_file="$WORK/${name}.meta"
+            : > "$meta_file"
+            while IFS= read -r url; do
+              url="${url#"${url%%[![:space:]]*}"}"   # 去前导空白（heredoc 缩进）
+              [ -n "$url" ] || continue
+              printf '%s\t%s\n' "$url" "$(license_for "$url")" >> "$meta_file"
+              printf '%s\t%s\n' "$url" "$name" >> "$URL_MAP"
+            done <<< "$(urls_for "$name")"
           done
 
-          hard_fail=""
-          for p in $pids; do wait "$p" || hard_fail=1; done
-          [[ -z "$hard_fail" ]] || exit 1
+          # 断言 URL 全局唯一：同一 URL 登记两次会在并发下载时争抢
+          # $WORK/<slug>.part 与对应快照文件，输出不可预测
+          DUP_URLS=$(cut -f1 "$URL_MAP" | LC_ALL=C sort | uniq -d)
+          if [[ -n "$DUP_URLS" ]]; then
+            echo "::error::同一上游 URL 在源表中重复登记（会导致并发写同一 .part/快照，已中止）："
+            printf '%s\n' "$DUP_URLS"
+            exit 1
+          fi
+
+          # 本地源先做存在性检查（缺失即失败，不静默略过）
+          while IFS=$'\t' read -r url _set; do
+            case "$url" in
+              local:*)
+                src="repo/${url#local:}"
+                if [[ ! -s "$src" ]]; then
+                  echo "::error::本地源不存在或为空：$url"
+                  exit 1
+                fi
+                ;;
+            esac
+          done < "$URL_MAP"
+
+          # 下载单个远程 URL（后台并发执行）：
+          #   * 成功且内容未变 -> 保留旧时间戳；否则覆盖快照并写当前时间
+          #   * 失败/不可用 -> 有旧快照则写降级行；没有旧快照写 failed 标记（整轮失败）
+          # 注意：函数在子 shell 中运行，硬失败通过 $WORK/failed/<slug> 标记回传
+          download_one() {
+            local url="$1" slug cache part reason ts
+            slug=$(slug_for "$url")
+            cache="$CACHE_DIR/${slug}.txt"
+            part="$WORK/${slug}.part"
+            reason=""
+
+            if ! curl "${CURL_OPTS[@]}" -o "$part" "$url"; then
+              reason="下载失败"
+            else
+              reason=$(check_response "$part" "$cache")
+              if [[ -n "$reason" ]]; then
+                # 200 但不是规则集（HTML 挑战页等）/ 疑似截断：短暂停顿后带 no-cache 重试一次
+                sleep 1
+                if curl "${CURL_RETRY_OPTS[@]}" -o "$part" "$url"; then
+                  reason=$(check_response "$part" "$cache")
+                else
+                  reason="下载失败"
+                fi
+              fi
+            fi
+
+            if [[ -z "$reason" ]]; then
+              # 内容没变就保留旧时间戳：否则每次运行都会产生一个「只改了 manifest 时间」
+              # 的空提交，历史里全是噪音
+              if [[ -f "$cache" ]] && cmp -s "$part" "$cache"; then
+                ts=$(last_ok_of "$slug")
+                # 旧 manifest 缺行/时间戳为空时兜底为当前时间（2026-12-27 修复：避免永久写空时间戳）
+                if [[ -z "$ts" ]]; then ts=$(date -u +%Y-%m-%dT%H:%M:%SZ); fi
+              else
+                mv "$part" "$cache"
+                ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+              fi
+              printf '%s\t%s\t%s\tok\n' "$slug" "$url" "$ts" > "$WORK/${slug}.tsv"
+            elif [[ -f "$cache" ]]; then
+              # 沿用最近一次成功的内容；时间戳保持旧值，一眼能看出快照有多旧
+              printf '%s\t%s\t%s\t%s\n' \
+                "$slug" "$url" "$(last_ok_of "$slug")" "$reason" > "$WORK/${slug}.tsv"
+            else
+              printf '%s\t%s\t%s\t%s\n' "$slug" "$url" "" "$reason" > "$WORK/${slug}.tsv"
+              echo "::error::上游不可用且没有可沿用的历史快照：${url}（${reason}）"
+              : > "$WORK/failed/${slug}"
+              return 1
+            fi
+            rm -f "$part"
+            return 0
+          }
+
+          # 唯一 URL 有限并发：最多同时跑 MAX_PARALLEL 个下载。
+          # wait -n 需 bash 4.3+（CI 为 bash 5.x，本地 verify.sh 用 brew bash）。
+          MAX_PARALLEL=8
+          mapfile -t REMOTE_URLS < <(awk -F'\t' '$1 !~ /^local:/ { print $1 }' "$URL_MAP")
+          running=0
+          for url in "${REMOTE_URLS[@]}"; do
+            download_one "$url" &
+            running=$((running + 1))
+            if (( running >= MAX_PARALLEL )); then
+              wait -n || true
+              running=$((running - 1))
+            fi
+          done
+          wait || true
+          if compgen -G "$WORK/failed/*" >/dev/null; then
+            echo "::error::$(find "$WORK/failed" -type f | wc -l | tr -d ' ') 个上游源不可用且没有可沿用的历史快照，构建失败"
+            exit 1
+          fi
+
+          # 按源表顺序把各源内容拼回集合输出（本地源直读，远程源读下载后的快照）
+          while IFS=$'\t' read -r url set; do
+            if [[ "$url" == local:* ]]; then
+              src="repo/${url#local:}"
+              cat "$src" >> "repo/Ruleset/${set}.list"
+            else
+              slug=$(slug_for "$url")
+              cat "$CACHE_DIR/${slug}.txt" >> "repo/Ruleset/${set}.list"
+            fi
+            printf '\n' >> "repo/Ruleset/${set}.list"
+          done < "$URL_MAP"
 
           # 重建 manifest（按 slug 排序，diff 才稳定）
           cat "$WORK"/*.tsv | sort -t "$(printf '\t')" -k1,1 > "$CACHE_DIR/manifest.tsv"
@@ -534,21 +644,59 @@ jobs:
           TOOL="$WORK/sing-box"
 
           # 按平台取资产：CI 是 linux-amd64，本地复跑（scripts/verify.sh）可能是
-          # macOS arm64。判据用「能不能跑」而不是「文件在不在」——RUNNER_TEMP 复用时
-          # 会残留上一次架构的二进制，只判存在会拿到跑不动的文件。
-          if ! "$TOOL" version >/dev/null 2>&1; then
+          # macOS arm64。判据用「能不能跑且版本一致」而不是「文件在不在」——RUNNER_TEMP
+          # 复用时可能残留上一次架构或旧版本的二进制，只判存在会拿到跑不动/不一致的文件。
+          TOOL_VERSION=""
+          if [[ -x "$TOOL" ]]; then
+            TOOL_VERSION=$("$TOOL" version 2>/dev/null || true)
+          fi
+          if [[ "$TOOL_VERSION" != *"version ${SINGBOX_VERSION}"* ]]; then
+            # 供应链完整性（F-08）：固定 4 个平台官方 release 资产的 sha256。
+            # 官方 v1.14.8 release 未提供 checksums 文件（资产清单里没有校验和），
+            # 因此在此写死 2026-12-27 从官方 release 下载后计算的摘要；
+            # 升级 SINGBOX_VERSION 时必须同步更新这 4 个摘要。
             case "$(uname -s)/$(uname -m)" in
-              Linux/x86_64)  PLAT=linux-amd64 ;;
-              Linux/aarch64) PLAT=linux-arm64 ;;
-              Darwin/arm64)  PLAT=darwin-arm64 ;;
-              Darwin/x86_64) PLAT=darwin-amd64 ;;
-              *) echo "::error::不支持的平台 $(uname -s)/$(uname -m)"; exit 1 ;;
+              Linux/x86_64)
+                PLAT=linux-amd64
+                EXPECTED_SHA256=6e8f1df4be5a483351e55a2e6ab24e21b7a2c804d2d787a7899c7a969ee9f9b7
+                ;;
+              Linux/aarch64)
+                PLAT=linux-arm64
+                EXPECTED_SHA256=26f6c5b2d0b5aa6d7397e55dfe594bdcd4cdb2a40e196bbe01c2acacd111fd70
+                ;;
+              Darwin/arm64)
+                PLAT=darwin-arm64
+                EXPECTED_SHA256=89026ec3dc441b8d0c78f2ca80c7d01629e89b389324eec21d1273902ce564f6
+                ;;
+              Darwin/x86_64)
+                PLAT=darwin-amd64
+                EXPECTED_SHA256=9b17083faf6a9641653f2ad40e21397061cff2268b2d6937b36406f37d26dad7
+                ;;
+              *)
+                echo "::error::不支持的平台 $(uname -s)/$(uname -m)"
+                exit 1
+                ;;
             esac
             mkdir -p "$WORK"
-            curl -fsSL --retry 3 -o "$WORK/sing-box.tar.gz" \
+            SB_TARBALL="$WORK/sing-box.tar.gz"
+            curl -fsSL --retry 3 --retry-delay 2 --retry-connrefused \
+              --connect-timeout 10 --max-time 60 --max-filesize 67108864 \
+              --proto '=https' --proto-redir '=https' --max-redirs 3 \
+              -o "$SB_TARBALL" \
               "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-${PLAT}.tar.gz"
-            tar xzf "$WORK/sing-box.tar.gz" -C "$WORK"
+            if command -v sha256sum >/dev/null 2>&1; then
+              ACTUAL_SHA256=$(sha256sum "$SB_TARBALL" | awk '{print $1}')
+            else
+              ACTUAL_SHA256=$(shasum -a 256 "$SB_TARBALL" | awk '{print $1}')
+            fi
+            if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
+              echo "::error::sing-box ${SINGBOX_VERSION} (${PLAT}) sha256 校验失败：期望 ${EXPECTED_SHA256}，实际 ${ACTUAL_SHA256}"
+              exit 1
+            fi
+            rm -rf "$WORK/sing-box-${SINGBOX_VERSION}-${PLAT}"
+            tar xzf "$SB_TARBALL" -C "$WORK"
             install -m 0755 "$WORK/sing-box-${SINGBOX_VERSION}-${PLAT}/sing-box" "$TOOL"
+            rm -f "$SB_TARBALL"
           fi
           "$TOOL" version
 
@@ -1251,13 +1399,20 @@ jobs:
 
           CURRENT_DATE=$(TZ='Asia/Shanghai' date +'%Y-%m-%d')
 
-          # 有上游降级时，提交消息里留痕，事后翻历史能直接看出哪次是降级发布的
+          # 有上游降级时，提交消息里留痕，事后翻历史能直接看出哪次是降级发布的；
+          # 明细列出降级源与原因（最多 5 条，超出截断，完整列表见 job summary），
+          # 这样 git log 就能自解释（F-19）
           {
             echo "Update Rulesets:"
             echo "$CHANGED_SETS"
             echo "---"
             if [[ -s "$WORK/degraded.md" ]]; then
-              echo "Upstream fallback: $(wc -l < "$WORK/degraded.tsv" | tr -d ' ') source(s) reused from cache"
+              DEGRADED_N=$(wc -l < "$WORK/degraded.tsv" | tr -d ' ')
+              echo "Upstream fallback: ${DEGRADED_N} source(s) reused from cache"
+              awk -F'\t' 'NR <= 5 { printf "- %s %s — %s\n", $1, $2, $4 }' "$WORK/degraded.tsv"
+              if [[ "$DEGRADED_N" -gt 5 ]]; then
+                echo "- … 其余 $((DEGRADED_N - 5)) 个降级源见本次运行 job summary"
+              fi
             fi
             echo "Time: $CURRENT_DATE"
           } > "$WORK/commit_msg.txt"
@@ -1276,7 +1431,23 @@ jobs:
             fi
             echo "推送被拒绝，与 origin/main 合入后重试（第 ${attempt} 次）"
             git fetch --quiet origin main
-            git rebase --quiet origin/main
+            # rebase 会写多条 reflog（start/pick/finish），HEAD@{1} 指向 rebase 过程中的
+            # 中间提交而非 rebase 前 HEAD，所以在 rebase 前显式记录旧 HEAD
+            PRE_REBASE_HEAD=$(git rev-parse HEAD)
+            if ! git rebase --quiet origin/main; then
+              git rebase --abort 2>/dev/null || true
+              echo "::error::rebase 与 origin/main 冲突，已中止 rebase（未推送）；请重新触发 workflow"
+              exit 1
+            fi
+            # F-17：rebase 可能「无冲突地」把基于旧脚本/旧本地源构建的产物叠到新 main 上。
+            # 比较 rebase 前后（旧 HEAD → 新 HEAD）在构建逻辑路径上的差异：若 origin/main
+            # 在本次构建期间改过脚本 / 本地源 / workflow，本地产物已过期，必须中止，等下一轮重建。
+            CHANGED_LOGIC=$(git diff --name-only "${PRE_REBASE_HEAD}..HEAD" -- scripts sources .github/workflows)
+            if [[ -n "$CHANGED_LOGIC" ]]; then
+              echo "::error::origin/main 在本次构建期间更新了构建脚本/源表/workflow，本次产物基于旧版本，已中止推送（请等待下一次构建）："
+              printf '%s\n' "$CHANGED_LOGIC"
+              exit 1
+            fi
             if [[ -n "$(git status --porcelain)" ]]; then
               echo "::error::rebase 后仍有未提交改动，中止"
               exit 1
@@ -1369,13 +1540,14 @@ jobs:
       # =========================================================================
       # Step 13: 清理历史运行记录
       #
-      # keep_minimum_runs: 2 的含义是「当前这次之外再保留 2 次」，实际结果是最多 3 条。
+      # keep_minimum_runs: 19 的含义是「当前这次之外再保留 19 次已完成运行」，
+      # 加上当前这次实际最多保留 20 条（动作只统计已完成运行，当前运行在运行中不算）。
+      # 之前只留 3 条，连续失败或长期降级时排障窗口太短（F-19）。
       # 只清理本工作流的运行记录；Dependabot 的运行记录不在此列。
-      # =========================================================================
       # =========================================================================
       - name: Cleanup Workflow
         if: always()
         uses: Mattraks/delete-workflow-runs@b3018382ca039b53d238908238bd35d1fb14f8ee # v2.1.0
         with:
           retain_days: 0
-          keep_minimum_runs: 2
+          keep_minimum_runs: 19

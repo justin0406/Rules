@@ -14,6 +14,9 @@ permissions:
 
 # 与 Merge.yml 共用同一个 group：本工作流会 force-push 重建历史，
 # 若与 Merge 并发，Merge 的推送会落在被覆盖的分支上。
+# 注意 GitHub 的排队语义：cancel-in-progress: false 只保证「正在运行」的不被取消，
+# 同 group 中新排队的 pending run 会取代先前仍 pending 的 run。执行本工作流前
+# 请避开 Merge 的定时点，也不要同时手动触发两个 workflow（详见 README「历史清理」）。
 concurrency:
   group: repo-write
   cancel-in-progress: false
@@ -51,11 +54,26 @@ jobs:
             echo "::error::确认词不正确：请在 workflow_dispatch 的 confirm 输入框填写 Rules"
             exit 1
           fi
+          # F-10：强推前先确认远端 main 仍等于本次检出的提交。
+          # 若期间有人类提交或其它未走 repo-write 队列的 push，直接拒绝而不是静默覆盖。
+          BASE_SHA=$(git rev-parse HEAD)
+          git fetch --quiet origin main
+          REMOTE_SHA=$(git rev-parse FETCH_HEAD)
+          if [[ "$REMOTE_SHA" != "$BASE_SHA" ]]; then
+            echo "::error::origin/main 已从本次检出的 ${BASE_SHA} 前进到 ${REMOTE_SHA}，拒绝强推；请确认后重新触发本工作流"
+            exit 1
+          fi
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::工作区不干净，拒绝重建历史"
+            exit 1
+          fi
           git checkout --orphan clean-main
           git rm -rf --cached . >/dev/null
           git add .
           git commit -m "Rebuild"
-          git push -f -u origin clean-main:main
+          # --force-with-lease 绑定刚刚核验过的远端 main SHA：fetch 之后远端若又被更新，
+          # push 会被拒绝而不是覆盖别人的提交（比裸 -f 安全）
+          git push --force-with-lease=refs/heads/main:"$REMOTE_SHA" -u origin clean-main:main
 
       - name: Cleanup Workflow
         if: always()
