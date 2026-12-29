@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 763
+# 规则统计: 765
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -331,6 +331,7 @@ domain_set:
   - 'static-oiioii-sg.hogiai.cn'
   - 'static.aiquickdraw.com'
   - 'static.cloudflareinsights.com'
+  - 'stitch.googleapis.com'
   - 'storage.googleapis.com'
   - 'sydney.bing.com'
   - 'tempfile.aiquickdraw.com'
@@ -707,6 +708,7 @@ domain_suffix_set:
   - 'stableaudio.com'
   - 'starling.zijieapi.com'
   - 'statsigapi.net'
+  - 'stitch.google.com'
   - 'stitch.withgoogle.com'
   - 'stripe.com'
   - 'suno.ai'

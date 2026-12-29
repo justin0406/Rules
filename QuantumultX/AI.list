@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 762
+# 规则统计: 764
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -329,6 +329,7 @@ HOST,speech.microsoft.com,AI
 HOST,static-oiioii-sg.hogiai.cn,AI
 HOST,static.aiquickdraw.com,AI
 HOST,static.cloudflareinsights.com,AI
+HOST,stitch.googleapis.com,AI
 HOST,storage.googleapis.com,AI
 HOST,sydney.bing.com,AI
 HOST,tempfile.aiquickdraw.com,AI
@@ -704,6 +705,7 @@ HOST-SUFFIX,stability.ai,AI
 HOST-SUFFIX,stableaudio.com,AI
 HOST-SUFFIX,starling.zijieapi.com,AI
 HOST-SUFFIX,statsigapi.net,AI
+HOST-SUFFIX,stitch.google.com,AI
 HOST-SUFFIX,stitch.withgoogle.com,AI
 HOST-SUFFIX,stripe.com,AI
 HOST-SUFFIX,suno.ai,AI
