@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19387
+# 规则统计: 19388
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -3990,6 +3990,7 @@ HOST,sp1.vianetitz.com.br,Speedtest
 HOST,sp1.vilanetce.com.br,Speedtest
 HOST,sp1.virtualnet.log.br,Speedtest
 HOST,sp1.vlink.net.br,Speedtest
+HOST,sp1.vmofiber.com,Speedtest
 HOST,sp1.voice-net.pl,Speedtest
 HOST,sp1.voyageurinternet.ca,Speedtest
 HOST,sp1.weblinetelecom.com.br,Speedtest
