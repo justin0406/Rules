@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19388
+# 规则统计: 19390
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -87,6 +87,7 @@ DOMAIN,airnte.deenetservices.net
 DOMAIN,airspeed.airwavesinternet.com
 DOMAIN,airtel.radiuspk.online
 DOMAIN,ajkst.npisp.pk
+DOMAIN,ak.dropmail.icu
 DOMAIN,akl.speedtest.gslnetworks.com
 DOMAIN,akl1.linetest.nz
 DOMAIN,aklbroadbandcheck.sky.co.nz
@@ -5573,6 +5574,7 @@ DOMAIN,speedn.conectados.net.br
 DOMAIN,speedn.infonetc.com.np
 DOMAIN,speednag2.chircalnetwifi.com.ve
 DOMAIN,speednet-atn.brsserver.com.br
+DOMAIN,speednet-jutaitelecom.brsserver.com.br
 DOMAIN,speednet.brsserver.com.br
 DOMAIN,speednet.isp.krutarth.network
 DOMAIN,speednet.linet-sy.com

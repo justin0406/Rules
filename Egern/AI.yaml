@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 765
+# 规则统计: 769
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -35,6 +35,7 @@ domain_set:
   - 'anthropic-com.ghost.io'
   - 'anthropic.auth0.com'
   - 'anthropic.com.cdn.cloudflare.net'
+  - 'antigravity-cli-auto-updater-974169037036.us-central1.run.app'
   - 'antigravity-pa.googleapis.com'
   - 'antigravity-unleash.goog'
   - 'antigravity.google'
@@ -250,6 +251,7 @@ domain_set:
   - 'inference.tinfoil.sh'
   - 'inference.us-west.modal.direct'
   - 'integrate.api.nvidia.com'
+  - 'jetski-webchannel.googleapis.com'
   - 'js.stripe.com'
   - 'jules.google'
   - 'jules.google.com'
@@ -257,6 +259,7 @@ domain_set:
   - 'kieai.redpandaai.co'
   - 'labs.google'
   - 'labstailwind.pa.googleapis.com'
+  - 'lh3.googleusercontent.com'
   - 'llama.developer.meta.com'
   - 'llm.chutes.ai'
   - 'llm.submodel.ai'
@@ -526,6 +529,7 @@ domain_suffix_set:
   - 'generativelanguage.googleapis.com'
   - 'genspark.ai'
   - 'githubcopilot.com'
+  - 'google.ai'
   - 'gpustack.ai'
   - 'grammarly.com'
   - 'grazie.ai'

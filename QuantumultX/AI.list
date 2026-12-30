@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 764
+# 规则统计: 768
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -33,6 +33,7 @@ HOST,alkalimakersuiteapplets.pa.clients6.google.com,AI
 HOST,anthropic-com.ghost.io,AI
 HOST,anthropic.auth0.com,AI
 HOST,anthropic.com.cdn.cloudflare.net,AI
+HOST,antigravity-cli-auto-updater-974169037036.us-central1.run.app,AI
 HOST,antigravity-pa.googleapis.com,AI
 HOST,antigravity-unleash.goog,AI
 HOST,antigravity.google,AI
@@ -248,6 +249,7 @@ HOST,inference.poolside.ai,AI
 HOST,inference.tinfoil.sh,AI
 HOST,inference.us-west.modal.direct,AI
 HOST,integrate.api.nvidia.com,AI
+HOST,jetski-webchannel.googleapis.com,AI
 HOST,js.stripe.com,AI
 HOST,jules.google,AI
 HOST,jules.google.com,AI
@@ -255,6 +257,7 @@ HOST,kenari.id,AI
 HOST,kieai.redpandaai.co,AI
 HOST,labs.google,AI
 HOST,labstailwind.pa.googleapis.com,AI
+HOST,lh3.googleusercontent.com,AI
 HOST,llama.developer.meta.com,AI
 HOST,llm.chutes.ai,AI
 HOST,llm.submodel.ai,AI
@@ -523,6 +526,7 @@ HOST-SUFFIX,generativeai.google,AI
 HOST-SUFFIX,generativelanguage.googleapis.com,AI
 HOST-SUFFIX,genspark.ai,AI
 HOST-SUFFIX,githubcopilot.com,AI
+HOST-SUFFIX,google.ai,AI
 HOST-SUFFIX,gpustack.ai,AI
 HOST-SUFFIX,grammarly.com,AI
 HOST-SUFFIX,grazie.ai,AI
