@@ -1,11 +1,12 @@
 # 规则名称: CN
-# 规则统计: 927
+# 规则统计: 932
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://ruleset.skk.moe/List/ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 
 DOMAIN,acg.tv
+DOMAIN,api.deepseek.com
 DOMAIN,app.jianguoyun.com
 DOMAIN,app.viayoo.com
 DOMAIN,assets1.xboxlive.cn
@@ -455,6 +456,7 @@ DOMAIN-SUFFIX,huanqiucdn.cn
 DOMAIN-SUFFIX,huawei.cn
 DOMAIN-SUFFIX,huawei.com
 DOMAIN-SUFFIX,huaweistatic.com
+DOMAIN-SUFFIX,huazhu.com
 DOMAIN-SUFFIX,huolala.cn
 DOMAIN-SUFFIX,huoshan.com
 DOMAIN-SUFFIX,huoshanstatic.com
@@ -466,10 +468,12 @@ DOMAIN-SUFFIX,huya.com
 DOMAIN-SUFFIX,hwccpc.cn
 DOMAIN-SUFFIX,hwccpc.com
 DOMAIN-SUFFIX,hwht.com
+DOMAIN-SUFFIX,hworld.com
 DOMAIN-SUFFIX,hwtrip.com
 DOMAIN-SUFFIX,hwwt8.com
 DOMAIN-SUFFIX,hycdn.cn
 DOMAIN-SUFFIX,hycdn.com
+DOMAIN-SUFFIX,hypergryph.com
 DOMAIN-SUFFIX,i4.cn
 DOMAIN-SUFFIX,ialicdn.com
 DOMAIN-SUFFIX,ibreader.com
@@ -733,6 +737,7 @@ DOMAIN-SUFFIX,sandai.net
 DOMAIN-SUFFIX,sankuai.com
 DOMAIN-SUFFIX,saxyit.com
 DOMAIN-SUFFIX,segmentfault.com
+DOMAIN-SUFFIX,servicewechat.com
 DOMAIN-SUFFIX,sevencdn.com
 DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,sharepoint.cn

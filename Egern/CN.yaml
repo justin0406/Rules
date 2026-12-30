@@ -1,5 +1,5 @@
 # 规则名称: CN
-# 规则统计: 930
+# 规则统计: 935
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -8,6 +8,7 @@
 no_resolve: true
 domain_set:
   - 'acg.tv'
+  - 'api.deepseek.com'
   - 'app.jianguoyun.com'
   - 'app.viayoo.com'
   - 'assets1.xboxlive.cn'
@@ -458,6 +459,7 @@ domain_suffix_set:
   - 'huawei.cn'
   - 'huawei.com'
   - 'huaweistatic.com'
+  - 'huazhu.com'
   - 'huolala.cn'
   - 'huoshan.com'
   - 'huoshanstatic.com'
@@ -469,10 +471,12 @@ domain_suffix_set:
   - 'hwccpc.cn'
   - 'hwccpc.com'
   - 'hwht.com'
+  - 'hworld.com'
   - 'hwtrip.com'
   - 'hwwt8.com'
   - 'hycdn.cn'
   - 'hycdn.com'
+  - 'hypergryph.com'
   - 'i4.cn'
   - 'ialicdn.com'
   - 'ibreader.com'
@@ -736,6 +740,7 @@ domain_suffix_set:
   - 'sankuai.com'
   - 'saxyit.com'
   - 'segmentfault.com'
+  - 'servicewechat.com'
   - 'sevencdn.com'
   - 'shangri-la.com'
   - 'sharepoint.cn'

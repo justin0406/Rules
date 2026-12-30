@@ -1,11 +1,12 @@
 # 规则名称: CN
-# 规则统计: 930
+# 规则统计: 935
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 #   - https://ruleset.skk.moe/List/ip/domestic.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
 
 HOST,acg.tv,CN
+HOST,api.deepseek.com,CN
 HOST,app.jianguoyun.com,CN
 HOST,app.viayoo.com,CN
 HOST,assets1.xboxlive.cn,CN
@@ -455,6 +456,7 @@ HOST-SUFFIX,huanqiucdn.cn,CN
 HOST-SUFFIX,huawei.cn,CN
 HOST-SUFFIX,huawei.com,CN
 HOST-SUFFIX,huaweistatic.com,CN
+HOST-SUFFIX,huazhu.com,CN
 HOST-SUFFIX,huolala.cn,CN
 HOST-SUFFIX,huoshan.com,CN
 HOST-SUFFIX,huoshanstatic.com,CN
@@ -466,10 +468,12 @@ HOST-SUFFIX,huya.com,CN
 HOST-SUFFIX,hwccpc.cn,CN
 HOST-SUFFIX,hwccpc.com,CN
 HOST-SUFFIX,hwht.com,CN
+HOST-SUFFIX,hworld.com,CN
 HOST-SUFFIX,hwtrip.com,CN
 HOST-SUFFIX,hwwt8.com,CN
 HOST-SUFFIX,hycdn.cn,CN
 HOST-SUFFIX,hycdn.com,CN
+HOST-SUFFIX,hypergryph.com,CN
 HOST-SUFFIX,i4.cn,CN
 HOST-SUFFIX,ialicdn.com,CN
 HOST-SUFFIX,ibreader.com,CN
@@ -733,6 +737,7 @@ HOST-SUFFIX,sandai.net,CN
 HOST-SUFFIX,sankuai.com,CN
 HOST-SUFFIX,saxyit.com,CN
 HOST-SUFFIX,segmentfault.com,CN
+HOST-SUFFIX,servicewechat.com,CN
 HOST-SUFFIX,sevencdn.com,CN
 HOST-SUFFIX,shangri-la.com,CN
 HOST-SUFFIX,sharepoint.cn,CN
