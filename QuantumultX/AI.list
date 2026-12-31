@@ -1,5 +1,5 @@
 # 规则名称: AI
-# 规则统计: 768
+# 规则统计: 799
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/GPL-3.0/MIT/未声明
 # 来源:
 #   - https://ruleset.skk.moe/List/non_ip/ai.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -150,6 +150,7 @@ HOST,ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com,AI
 HOST,ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com,AI
 HOST,ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com,AI
 HOST,ark.ap-southeast.bytepluses.com,AI
+HOST,arpeggi-prod-public.s3.us-west-2.amazonaws.com,AI
 HOST,asia-northeast1-texttospeech.googleapis.com,AI
 HOST,asia-southeast1-texttospeech.googleapis.com,AI
 HOST,assets.msn.com,AI
@@ -194,6 +195,10 @@ HOST,copilot.microsoft.com,AI
 HOST,copilotprodattachments.blob.core.windows.net,AI
 HOST,cp4.cloudflare.com,AI
 HOST,crof.ai,AI
+HOST,d-id-animations-prod.s3.us-west-2.amazonaws.com,AI
+HOST,d-id-clips-prod.s3.us-west-2.amazonaws.com,AI
+HOST,d-id-public-bucket.s3.us-west-2.amazonaws.com,AI
+HOST,d-id-talks-prod.s3.us-west-2.amazonaws.com,AI
 HOST,daily-cloudcode-pa.googleapis.com,AI
 HOST,daily-cloudcode-pa.sandbox.googleapis.com,AI
 HOST,daoxe.com,AI
@@ -314,6 +319,8 @@ HOST,production-copilot-host.webpubsub.azure.com,AI
 HOST,production-openaicom-storage.azureedge.net,AI
 HOST,prompt-to-audio.lovable.app,AI
 HOST,q-developer-integration.us-east-1.api.aws,AI
+HOST,rh-hk-canvas-files.xiaoyaoyou.com,AI
+HOST,rh-hk-images.xiaoyaoyou.com,AI
 HOST,robinfrontend-pa.googleapis.com,AI
 HOST,routellm.abacus.ai,AI
 HOST,router.huggingface.co,AI
@@ -351,6 +358,7 @@ HOST,us-central1-texttospeech.googleapis.com,AI
 HOST,us-texttospeech.googleapis.com,AI
 HOST,v16-cc.capcut.com,AI
 HOST,vancine.com,AI
+HOST,weave.figma.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI
 HOST,workos.imgix.net,AI
@@ -361,6 +369,7 @@ HOST,zed-us-east-1-zed-production.c15t.dev,AI
 HOST,zenmux.ai,AI
 HOST-SUFFIX,302.ai,AI
 HOST-SUFFIX,abtestvm-sg.bytedance.com,AI
+HOST-SUFFIX,acestudio.ai,AI
 HOST-SUFFIX,agentclientprotocol.com,AI
 HOST-SUFFIX,agnes-ai.com,AI
 HOST-SUFFIX,ai.azure.com,AI
@@ -376,6 +385,7 @@ HOST-SUFFIX,aihubmix.com,AI
 HOST-SUFFIX,aisandbox-pa.googleapis.com,AI
 HOST-SUFFIX,aistudio.google.com,AI
 HOST-SUFFIX,aiva.ai,AI
+HOST-SUFFIX,akool.com,AI
 HOST-SUFFIX,algolia.net,AI
 HOST-SUFFIX,ampcode.com,AI
 HOST-SUFFIX,ampworkers.com,AI
@@ -393,7 +403,9 @@ HOST-SUFFIX,api.statsig.com,AI
 HOST-SUFFIX,apis.google.com,AI
 HOST-SUFFIX,apple-relay.fastly-edge.com,AI
 HOST-SUFFIX,apps.mzstatic.com,AI
+HOST-SUFFIX,arcads.ai,AI
 HOST-SUFFIX,arena.ai,AI
+HOST-SUFFIX,arpeggi.io,AI
 HOST-SUFFIX,artificialanalysis.ai,AI
 HOST-SUFFIX,atmeta.com,AI
 HOST-SUFFIX,augmentcode.com,AI
@@ -405,8 +417,11 @@ HOST-SUFFIX,bard.google.com,AI
 HOST-SUFFIX,beatoven.ai,AI
 HOST-SUFFIX,bfl.ai,AI
 HOST-SUFFIX,bolt.new,AI
+HOST-SUFFIX,boomy.com,AI
 HOST-SUFFIX,bytegate-sg.byteintlapi.com,AI
 HOST-SUFFIX,byteoversea.com,AI
+HOST-SUFFIX,captions-cdn.xyz,AI
+HOST-SUFFIX,captions.ai,AI
 HOST-SUFFIX,cartesia.ai,AI
 HOST-SUFFIX,cdn-luma.com,AI
 HOST-SUFFIX,cerebras.ai,AI
@@ -461,6 +476,7 @@ HOST-SUFFIX,copilot.com,AI
 HOST-SUFFIX,copilot.microsoft.com,AI
 HOST-SUFFIX,coze.com,AI
 HOST-SUFFIX,cp4.cloudflare.com,AI
+HOST-SUFFIX,creatify.ai,AI
 HOST-SUFFIX,crewai.com,AI
 HOST-SUFFIX,crixet.com,AI
 HOST-SUFFIX,cursor-cdn.com,AI
@@ -470,6 +486,7 @@ HOST-SUFFIX,cursorapi.com,AI
 HOST-SUFFIX,cursorvm.com,AI
 HOST-SUFFIX,customer.prod.willow606.com,AI
 HOST-SUFFIX,customvoice.api.speech.microsoft.com,AI
+HOST-SUFFIX,d-id.com,AI
 HOST-SUFFIX,deepgram.com,AI
 HOST-SUFFIX,deepinfra.com,AI
 HOST-SUFFIX,deepmind.com,AI
@@ -509,6 +526,8 @@ HOST-SUFFIX,firefly.adobe.com,AI
 HOST-SUFFIX,firefly.adobe.io,AI
 HOST-SUFFIX,fireworks.ai,AI
 HOST-SUFFIX,fish.audio,AI
+HOST-SUFFIX,flora.ai,AI
+HOST-SUFFIX,florafauna.ai,AI
 HOST-SUFFIX,flova.ai,AI
 HOST-SUFFIX,flow.google,AI
 HOST-SUFFIX,flow.google.com,AI
@@ -544,6 +563,7 @@ HOST-SUFFIX,h2o.ai,AI
 HOST-SUFFIX,hailuoai.video,AI
 HOST-SUFFIX,happyhorse.com,AI
 HOST-SUFFIX,happywan.com,AI
+HOST-SUFFIX,hedra.com,AI
 HOST-SUFFIX,hermes-agent.nousresearch.com,AI
 HOST-SUFFIX,heygen.ai,AI
 HOST-SUFFIX,heygen.com,AI
@@ -570,6 +590,8 @@ HOST-SUFFIX,kilo.ai,AI
 HOST-SUFFIX,kilo.codes,AI
 HOST-SUFFIX,kimi.ai,AI
 HOST-SUFFIX,kiro.dev,AI
+HOST-SUFFIX,kits.ai,AI
+HOST-SUFFIX,kitsstorage.com,AI
 HOST-SUFFIX,kling.ai,AI
 HOST-SUFFIX,krea.ai,AI
 HOST-SUFFIX,labs.google,AI
@@ -579,7 +601,6 @@ HOST-SUFFIX,launchdarkly.com,AI
 HOST-SUFFIX,lcicat.org,AI
 HOST-SUFFIX,lcicollections.org,AI
 HOST-SUFFIX,leonardo.ai,AI
-HOST-SUFFIX,lf3-static.bytednsdoc.com,AI
 HOST-SUFFIX,livekit.cloud,AI
 HOST-SUFFIX,liveperson.net,AI
 HOST-SUFFIX,llama.com,AI
@@ -608,6 +629,7 @@ HOST-SUFFIX,metaaiusercontent.com,AI
 HOST-SUFFIX,metaaivm.com,AI
 HOST-SUFFIX,midjourney.com,AI
 HOST-SUFFIX,minimax.io,AI
+HOST-SUFFIX,mirage.app,AI
 HOST-SUFFIX,mistral.ai,AI
 HOST-SUFFIX,modelcontextprotocol.com,AI
 HOST-SUFFIX,modelcontextprotocol.io,AI
@@ -615,6 +637,7 @@ HOST-SUFFIX,modelcontextprotocol.net,AI
 HOST-SUFFIX,modelcontextprotocol.org,AI
 HOST-SUFFIX,moonshot.ai,AI
 HOST-SUFFIX,mozilla.ai,AI
+HOST-SUFFIX,mubert.com,AI
 HOST-SUFFIX,mureka.ai,AI
 HOST-SUFFIX,murf.ai,AI
 HOST-SUFFIX,muse.ai,AI
@@ -652,6 +675,7 @@ HOST-SUFFIX,openclaw.ai,AI
 HOST-SUFFIX,opencode.ai,AI
 HOST-SUFFIX,openrouter.ai,AI
 HOST-SUFFIX,openspec.dev,AI
+HOST-SUFFIX,opus.pro,AI
 HOST-SUFFIX,otter.ai,AI
 HOST-SUFFIX,oystermercury.top,AI
 HOST-SUFFIX,perplexity.ai,AI
@@ -663,6 +687,7 @@ HOST-SUFFIX,pixverse.ai,AI
 HOST-SUFFIX,plannotator.ai,AI
 HOST-SUFFIX,poe.com,AI
 HOST-SUFFIX,poecdn.net,AI
+HOST-SUFFIX,pollo.ai,AI
 HOST-SUFFIX,pool.ntp.org,AI
 HOST-SUFFIX,pplx.ai,AI
 HOST-SUFFIX,proactivebackend-pa.googleapis.com,AI
@@ -684,6 +709,7 @@ HOST-SUFFIX,replit.app,AI
 HOST-SUFFIX,replit.com,AI
 HOST-SUFFIX,replit.dev,AI
 HOST-SUFFIX,riffusion.com,AI
+HOST-SUFFIX,runninghub.ai,AI
 HOST-SUFFIX,runway.com,AI
 HOST-SUFFIX,runwayml.com,AI
 HOST-SUFFIX,seaart.ai,AI
@@ -707,11 +733,12 @@ HOST-SUFFIX,spicywriter.com,AI
 HOST-SUFFIX,sso.amazonaws.com,AI
 HOST-SUFFIX,stability.ai,AI
 HOST-SUFFIX,stableaudio.com,AI
-HOST-SUFFIX,starling.zijieapi.com,AI
 HOST-SUFFIX,statsigapi.net,AI
 HOST-SUFFIX,stitch.google.com,AI
 HOST-SUFFIX,stitch.withgoogle.com,AI
 HOST-SUFFIX,stripe.com,AI
+HOST-SUFFIX,submagic.co,AI
+HOST-SUFFIX,submagic.pro,AI
 HOST-SUFFIX,suno.ai,AI
 HOST-SUFFIX,suno.com,AI
 HOST-SUFFIX,synthesia.io,AI
@@ -721,6 +748,7 @@ HOST-SUFFIX,tabnine.com,AI
 HOST-SUFFIX,talkai.info,AI
 HOST-SUFFIX,tapnow.ai,AI
 HOST-SUFFIX,tapnow.plus,AI
+HOST-SUFFIX,tdacestudio.com,AI
 HOST-SUFFIX,themeforest.net,AI
 HOST-SUFFIX,together.ai,AI
 HOST-SUFFIX,together.xyz,AI
@@ -729,6 +757,7 @@ HOST-SUFFIX,topview.ai,AI
 HOST-SUFFIX,topviewai.app,AI
 HOST-SUFFIX,trae-api-sg.mchost.guru,AI
 HOST-SUFFIX,trae.ai,AI
+HOST-SUFFIX,traecdn.ai,AI
 HOST-SUFFIX,treblo.com,AI
 HOST-SUFFIX,tripo3d.ai,AI
 HOST-SUFFIX,tron-sg.bytelemon.com,AI
@@ -752,8 +781,10 @@ HOST-SUFFIX,voice.speech.microsoft.com,AI
 HOST-SUFFIX,voyageai.com,AI
 HOST-SUFFIX,wan.video,AI
 HOST-SUFFIX,wavespeed.ai,AI
+HOST-SUFFIX,weavy.ai,AI
 HOST-SUFFIX,windsurf.build,AI
 HOST-SUFFIX,windsurf.com,AI
+HOST-SUFFIX,workbuddy.ai,AI
 HOST-SUFFIX,x.ai,AI
 HOST-SUFFIX,you.com,AI
 HOST-SUFFIX,youmind.ai,AI
