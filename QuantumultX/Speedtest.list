@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19390
+# 规则统计: 19391
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -13967,6 +13967,7 @@ HOST,speedtest.xknet.mx,Speedtest
 HOST,speedtest.xlinetelecom.com,Speedtest
 HOST,speedtest.xmission.com,Speedtest
 HOST,speedtest.xn--a2conectividadeserviodns-fec.com.br,Speedtest
+HOST,speedtest.xn--netcastrotelecomunicao-x4b9g.com.br,Speedtest
 HOST,speedtest.xnet.rs,Speedtest
 HOST,speedtest.xnethn.com,Speedtest
 HOST,speedtest.xnetspeedtest.com.br,Speedtest
