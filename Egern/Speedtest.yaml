@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19391
+# 规则统计: 19394
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2494,6 +2494,7 @@ domain_set:
   - 'ookla.jginfonet.com.br'
   - 'ookla.jmfibra.com.br'
   - 'ookla.jspnet.inf.br'
+  - 'ookla.kalafunga.net'
   - 'ookla.kayroslink.com.br'
   - 'ookla.kernwifi.com.au'
   - 'ookla.kgwifi.com'
@@ -7957,6 +7958,7 @@ domain_set:
   - 'speedtest.clickconnect.com.br'
   - 'speedtest.clickconnect.net.br'
   - 'speedtest.clickenter.com.br'
+  - 'speedtest.clickinformatica.net'
   - 'speedtest.clicklinetelecon.com.br'
   - 'speedtest.clicknconnect.co.in'
   - 'speedtest.clicknet-telecom.net.br'
@@ -16106,6 +16108,7 @@ domain_set:
   - 'speedtestserver.brain.net.pk'
   - 'speedtestserver.globalnetca.com'
   - 'speedtestserver.ibw.com.ni'
+  - 'speedtestserver.nntitalia.it'
   - 'speedtestserver.varnion.net.id'
   - 'speedtestserver.xcessnet.com'
   - 'speedtestsfdigital.swfi.de'

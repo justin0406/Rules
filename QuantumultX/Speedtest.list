@@ -1,5 +1,5 @@
 # 规则名称: Speedtest
-# 规则统计: 19391
+# 规则统计: 19394
 # 许可: AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0)/未声明/本仓库 (AGPL-3.0)
 # 来源:
 #   - https://ruleset.skk.moe/List/domainset/speedtest.conf (AGPL-3.0 (SukkaW/Surge；ip/china_ip.conf 为 CC BY-SA 2.0))
@@ -2492,6 +2492,7 @@ HOST,ookla.jgainterlinktelecom.com.br,Speedtest
 HOST,ookla.jginfonet.com.br,Speedtest
 HOST,ookla.jmfibra.com.br,Speedtest
 HOST,ookla.jspnet.inf.br,Speedtest
+HOST,ookla.kalafunga.net,Speedtest
 HOST,ookla.kayroslink.com.br,Speedtest
 HOST,ookla.kernwifi.com.au,Speedtest
 HOST,ookla.kgwifi.com,Speedtest
@@ -7955,6 +7956,7 @@ HOST,speedtest.clickcom.md,Speedtest
 HOST,speedtest.clickconnect.com.br,Speedtest
 HOST,speedtest.clickconnect.net.br,Speedtest
 HOST,speedtest.clickenter.com.br,Speedtest
+HOST,speedtest.clickinformatica.net,Speedtest
 HOST,speedtest.clicklinetelecon.com.br,Speedtest
 HOST,speedtest.clicknconnect.co.in,Speedtest
 HOST,speedtest.clicknet-telecom.net.br,Speedtest
@@ -16104,6 +16106,7 @@ HOST,speedtestsegui.nodonorte.net.ar,Speedtest
 HOST,speedtestserver.brain.net.pk,Speedtest
 HOST,speedtestserver.globalnetca.com,Speedtest
 HOST,speedtestserver.ibw.com.ni,Speedtest
+HOST,speedtestserver.nntitalia.it,Speedtest
 HOST,speedtestserver.varnion.net.id,Speedtest
 HOST,speedtestserver.xcessnet.com,Speedtest
 HOST,speedtestsfdigital.swfi.de,Speedtest
